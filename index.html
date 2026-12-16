@@ -75,18 +75,41 @@
       color: var(--cream);
       border: 1px solid var(--border-light);
       border-radius: 999px;
-      padding: 9px 15px;
+      padding: 8px 14px;
       display: inline-flex;
       align-items: center;
       gap: 9px;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
       transition: transform 180ms var(--ease);
     }
     .music-pill:hover { transform: translateY(-2px); }
+    .music-pill button, .music-pill label {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .music-mp3-chip {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 0.66rem;
+    }
     html[data-theme="dark"] .music-pill { background: #f2ede9; color: #171515; }
+    html[data-theme="dark"] .music-mp3-chip { background: rgba(23, 21, 21, 0.12); }
+
+    @media print {
+      .site-header, .music-pill, .scroll-progress, .upload-float, .toast, #contactForm { display: none !important; }
+      body { background: #ffffff; color: #000000; }
+      section { padding: 24px 0 !important; }
+    }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
@@ -939,6 +962,7 @@
         </p>
         <div class="hero-social-row">
           <a class="btn-cream" style="background:var(--black); color:var(--white);" href="#my-work">Explore My Work &rarr;</a>
+          <button type="button" id="downloadCvBtn" class="btn-cream" style="background:var(--white); color:var(--black); border:1.5px solid var(--black);">Download CV (PDF)</button>
           <a class="social-icon-btn" href="https://github.com/glory2107" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
           </a>
@@ -1248,10 +1272,16 @@
     </div>
   </div>
 
-  <button class="music-pill" id="musicToggleBtn" type="button" aria-label="Toggle background music">
-    <span id="musicIcon">&#9654;</span>
-    <span id="musicLabel">Play Music</span>
-  </button>
+  <div class="music-pill">
+    <button id="musicToggleBtn" type="button" aria-label="Toggle background music">
+      <span id="musicIcon">&#9654;</span>
+      <span id="musicLabel">TWICE - Likey</span>
+    </button>
+    <label class="music-mp3-chip" title="Load Likey.mp3 from your device">
+      + MP3
+      <input type="file" accept="audio/*" hidden id="musicFileInput" />
+    </label>
+  </div>
   <audio id="bgAudio" src="assets/music.mp3" loop preload="none"></audio>
 
   <div id="toast" class="toast"></div>
@@ -1678,11 +1708,39 @@
         });
       }
 
+      // Download CV (uses assets/CV_Glory_Gratia_Geraldine.pdf if uploaded, else opens Print/Save PDF)
+      document.getElementById("downloadCvBtn").addEventListener("click", async () => {
+        const pdfPath = "assets/CV_Glory_Gratia_Geraldine.pdf";
+        try {
+          const res = await fetch(pdfPath, { method: "HEAD" });
+          if (res.ok) {
+            const a = document.createElement("a");
+            a.href = pdfPath;
+            a.download = "CV_Glory_Gratia_Geraldine.pdf";
+            a.click();
+            showToast("Downloading CV...");
+            return;
+          }
+        } catch {}
+        window.print();
+      });
+
+      document.getElementById("musicFileInput").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        bgAudio.src = URL.createObjectURL(file);
+        bgAudio.play();
+        isPlaying = true;
+        musicIcon.innerHTML = "&#10074;&#10074;";
+        musicLabel.textContent = file.name.replace(/\.[^/.]+$/, "");
+        showToast("Playing " + musicLabel.textContent);
+      });
+
       musicBtn.addEventListener("click", async () => {
         if (!isPlaying) {
           isPlaying = true;
           musicIcon.innerHTML = "&#10074;&#10074;";
-          musicLabel.textContent = "Pause Music";
+          musicLabel.textContent = "Pause";
           try {
             await bgAudio.play();
           } catch {
@@ -1695,7 +1753,7 @@
         } else {
           isPlaying = false;
           musicIcon.innerHTML = "&#9654;";
-          musicLabel.textContent = "Play Music";
+          musicLabel.textContent = "TWICE - Likey";
           bgAudio.pause();
           if (chordTimer) { clearInterval(chordTimer); chordTimer = null; }
         }
