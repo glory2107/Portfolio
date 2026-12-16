@@ -30,6 +30,64 @@
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    html[data-theme="dark"] {
+      --cream: #1b1919;
+      --beige: #252222;
+      --charcoal: #2e2a2a;
+      --taupe: #b8aeaa;
+      --white: #221f1f;
+      --black: #f2ede9;
+      --border-dark: rgba(242, 237, 233, 0.14);
+      --border-light: rgba(242, 237, 233, 0.18);
+    }
+    html[data-theme="dark"] .site-header { background: rgba(27, 25, 25, 0.9); }
+    html[data-theme="dark"] .hero-section { background: radial-gradient(circle at 72% 45%, #2b2727 0%, #1d1a1a 55%, #151313 100%); }
+    html[data-theme="dark"] .hero-mega-portfolio,
+    html[data-theme="dark"] .hero-role-title { color: #e6dfd9; }
+    html[data-theme="dark"] .hero-intro,
+    html[data-theme="dark"] .nav-links a { color: #d9ceca; }
+    html[data-theme="dark"] .sec-charcoal { background: #141212; color: #f2ede9; }
+    html[data-theme="dark"] .edu-box { background: #141212; color: #f2ede9; border: 1px solid var(--border-light); }
+    html[data-theme="dark"] .sec-charcoal .btn-cream { background: #f2ede9; color: #171515; }
+
+    .theme-btn {
+      background: transparent;
+      border: 1.5px solid var(--black);
+      color: var(--black);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 180ms var(--ease), color 180ms var(--ease);
+    }
+    .theme-btn:hover { background: var(--black); color: var(--cream); }
+
+    .music-pill {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 100;
+      background: var(--black);
+      color: var(--cream);
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      padding: 9px 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      transition: transform 180ms var(--ease);
+    }
+    .music-pill:hover { transform: translateY(-2px); }
+    html[data-theme="dark"] .music-pill { background: #f2ede9; color: #171515; }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 
@@ -852,7 +910,13 @@
           <li><a href="#contact">CONTACT</a></li>
         </ul>
       </nav>
-      <button class="mobile-toggle" id="mobileMenuBtn" type="button">MENU</button>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button class="theme-btn" id="themeToggleBtn" type="button" aria-label="Toggle dark and light mode">
+          <span id="themeIcon">◐</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <button class="mobile-toggle" id="mobileMenuBtn" type="button">MENU</button>
+      </div>
     </div>
     <div class="mobile-drawer" id="mobileDrawer">
       <a href="#my-work">MY WORK</a>
@@ -918,16 +982,16 @@
             <div class="info-block-val">Tapanuli Utara, North Sumatera</div>
           </div>
           <div class="info-block">
-            <div class="info-block-label">Education</div>
-            <div class="info-block-val">D3 IT &bull; Institut Teknologi Del (5th Sem)</div>
+            <div class="info-block-label">Education &amp; IPK</div>
+            <div class="info-block-val">D3 IT &bull; Institut Teknologi Del (IPK 3,24 / 4.00)</div>
           </div>
           <div class="info-block">
             <div class="info-block-label">Internship Focus</div>
             <div class="info-block-val">UI/UX Designer Intern</div>
           </div>
           <div class="info-block">
-            <div class="info-block-label">English Proficiency</div>
-            <div class="info-block-val">TOEFL ITP 480 (June 2026)</div>
+            <div class="info-block-label">Languages</div>
+            <div class="info-block-val">Indonesian &amp; English (TOEFL ITP 480)</div>
           </div>
         </div>
       </div>
@@ -975,6 +1039,7 @@
           <article class="editorial-card">
             <h3>Design &amp; AI Tools</h3>
             <div class="pill-wrap">
+              <span class="skill-pill"><span class="tool-dot"></span>Google Stitch</span>
               <span class="skill-pill"><span class="tool-dot"></span>Figma</span>
               <span class="skill-pill"><span class="tool-dot"></span>FigJam</span>
               <span class="skill-pill"><span class="tool-dot"></span>v0 by Vercel</span>
@@ -1018,16 +1083,16 @@
           <div class="edu-box">
             <div class="eyebrow" style="color:var(--beige);">Education</div>
             <h3>Institut Teknologi Del</h3>
-            <p><strong>Diploma (D3) in Information Technology</strong><br/>August 2024 &ndash; September 2027 (5th Semester)</p>
+            <p><strong>Diploma (D3) in Information Technology</strong><br/>August 2024 &ndash; September 2027 (5th Semester) &bull; <strong>IPK: 3,24 / 4.00</strong></p>
             <p style="margin-top:10px;">
               <strong>Tugas Akhir (Final Project):</strong> Face Anti-Spoofing using a hybrid ConvNeXt&ndash;Vision Transformer architecture with statistical adapters for local&ndash;global feature fusion.
             </p>
           </div>
 
           <div class="editorial-card">
-            <h3>English Proficiency</h3>
+            <h3>Languages</h3>
             <p style="font-size:0.88rem; color:var(--taupe);">
-              <strong>TOEFL ITP: 480</strong> (Test Date: June 2026)<br/>
+              <strong>Indonesian</strong> (Native) &bull; <strong>English</strong> (TOEFL ITP: 480 &mdash; June 2026)<br/>
               Listening: 54 &bull; Structure &amp; Written Expression: 46 &bull; Reading: 44
             </p>
           </div>
@@ -1061,116 +1126,45 @@
     </div>
   </section>
 
-  <!-- 5. CASE STUDY SECTION (RELOOP FEATURED) -->
-  <section class="sec-charcoal" id="case-study">
+  <!-- 5. EXPERIENCE & ORGANIZATIONAL ACTIVITIES -->
+  <section class="sec-charcoal" id="experience">
     <div class="container reveal-el">
-      <div class="eyebrow">04 / Featured Case Study</div>
-      <h2 class="display-title">CASE STUDY: RELOOP</h2>
-      <p style="max-width:64ch; color:var(--beige); font-size:0.95rem;">
-        Mobile Recommerce Application &mdash; ITCC 2026 UX Design Competition &bull; Team TriCraft &bull; Role: UI/UX Designer (2026).
-      </p>
-
-      <div class="case-split">
-        <div class="case-steps">
-          <div class="case-block">
-            <h4>Problem Statement</h4>
-            <p>Secondhand buyers and sellers face information asymmetry regarding actual product condition, making trust and condition transparency difficult in preloved commerce.</p>
-          </div>
-          <div class="case-block">
-            <h4>Design Process</h4>
-            <p>Collaborated in a 3-person team (Team TriCraft) using Figma and FigJam to research, structure user flows, build a design system, and deliver a complete design process report.</p>
-          </div>
-          <div class="case-block">
-            <h4>Research &amp; User Needs</h4>
-            <p>Users needed transparent condition verification, convenient discovery of nearby preloved items, and safer transactions supporting circular economy principles.</p>
-          </div>
-          <div class="case-block">
-            <h4>Design Solutions</h4>
-            <ul>
-              <li>Integrated two transaction modes: <strong>buy/sell</strong> and <strong>rent</strong>.</li>
-              <li>Designed a <strong>Checklist Accuracy</strong> score to improve product condition transparency.</li>
-              <li>Implemented <strong>radius filtering</strong> to help users find nearby products.</li>
-              <li>Designed an <strong>escrow system</strong> with buyer protection.</li>
-            </ul>
-          </div>
-          <div class="case-block">
-            <h4>Wireframes, Prototypes &amp; Outcomes</h4>
-            <p>Delivered a Figma design system, interactive mobile prototype, and complete design process report for ITCC 2026.</p>
-            <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
-              <a class="btn-cream" style="padding:8px 14px; font-size:0.78rem;" href="https://www.figma.com/design/mNW5mI23MBtZSf5tuhZZia/Kelompok-3-HUHA?node-id=0-1&t=IJXUHoLcbmWQe53U-1" target="_blank" rel="noopener noreferrer">Open Figma Design</a>
-              <a class="btn-cream" style="padding:8px 14px; font-size:0.78rem;" href="https://github.com/glory2107/UI-UX-Reloop-Mobile" target="_blank" rel="noopener noreferrer">View GitHub Repo</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="case-visuals">
-          <div class="case-main-frame">
-            <img src="assets/projects/reloop.png" alt="Reloop Final UI Design" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="placeholder-slot" style="display:none; color:var(--beige);">Reloop Final UI Showcase<br/>Drop image at assets/projects/reloop.png</div>
-            <label class="upload-float">+ Image<input type="file" accept="image/*" hidden data-upload-id="reloop" /></label>
-          </div>
-
-          <div class="case-phones-3">
-            <div class="phone-frame">
-              <img src="assets/projects/reloop.png" alt="Reloop Screen 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-slot" style="display:none; color:var(--beige);">9:16 Screen 01<br/>Reloop</div>
-              <label class="upload-float">+<input type="file" accept="image/*" hidden data-upload-id="cs-1" /></label>
-            </div>
-            <div class="phone-frame">
-              <img src="assets/projects/laporkota.png" alt="LaporKota Screen" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-slot" style="display:none; color:var(--beige);">9:16 Screen 02<br/>LaporKota</div>
-              <label class="upload-float">+<input type="file" accept="image/*" hidden data-upload-id="cs-2" /></label>
-            </div>
-            <div class="phone-frame">
-              <img src="assets/projects/proyek-pam.png" alt="Project PAM Screen" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-slot" style="display:none; color:var(--beige);">9:16 Screen 03<br/>Project PAM</div>
-              <label class="upload-float">+<input type="file" accept="image/*" hidden data-upload-id="cs-3" /></label>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. EXPERIENCE & ORGANIZATIONAL ACTIVITIES -->
-  <section class="sec-cream" id="experience">
-    <div class="container reveal-el">
-      <div class="eyebrow">05 / Experience &amp; Leadership</div>
+      <div class="eyebrow">04 / Experience &amp; Leadership</div>
       <h2 class="display-title">EXPERIENCE &amp; ORGANIZATIONS</h2>
 
       <div class="exp-grid">
-        <article class="editorial-card">
+        <article class="editorial-card" style="color:var(--black);">
           <div class="exp-date">February 2026 &ndash; June 2026</div>
           <h3>Project Manager &ndash; Library Information System Website</h3>
           <p style="font-size:0.84rem; font-weight:700; color:var(--taupe); margin-bottom:8px;">Akademi Keperawatan HKBP Balige</p>
-          <p style="font-size:0.88rem; color:var(--charcoal);">
+          <p style="font-size:0.88rem; color:var(--taupe);">
             Led the development of a Library Information System website. Managed project planning, organized task allocation, coordinated team activities, and monitored project development progress.
           </p>
         </article>
 
-        <article class="editorial-card">
+        <article class="editorial-card" style="color:var(--black);">
           <div class="exp-date">February 2025 &ndash; June 2025</div>
           <h3>System Analyst &ndash; School Website Development</h3>
           <p style="font-size:0.84rem; font-weight:700; color:var(--taupe); margin-bottom:8px;">SMP Negeri 1 Siantar Narumonda &bull; Laravel</p>
-          <p style="font-size:0.88rem; color:var(--charcoal);">
+          <p style="font-size:0.88rem; color:var(--taupe);">
             Contributed to a Laravel-based CRUD website with seven functions. Prepared product and functional testing documentation using the Waterfall method, supported design validation, and contributed to QA before official launch.
           </p>
         </article>
 
-        <article class="editorial-card">
+        <article class="editorial-card" style="color:var(--black);">
           <div class="exp-date">September 2025 &ndash; Present</div>
           <h3>Public Relations Division &ndash; Design Staff</h3>
           <p style="font-size:0.84rem; font-weight:700; color:var(--taupe); margin-bottom:8px;">HIMATIF, Institut Teknologi Del</p>
-          <p style="font-size:0.88rem; color:var(--charcoal);">
+          <p style="font-size:0.88rem; color:var(--taupe);">
             Served as a member of the Public Relations Division (Design) of HIMATIF for the 2025/2026 term.
           </p>
         </article>
 
-        <article class="editorial-card">
+        <article class="editorial-card" style="color:var(--black);">
           <div class="exp-date">September 2025 &ndash; Present</div>
           <h3>Visualization Division Staff</h3>
           <p style="font-size:0.84rem; font-weight:700; color:var(--taupe); margin-bottom:8px;">Institut Teknologi Del</p>
-          <p style="font-size:0.88rem; color:var(--charcoal);">
+          <p style="font-size:0.88rem; color:var(--taupe);">
             Participated in the Visualization Division for institutional events, including Inauguration, Dies Natalis, and Graduation Ceremony.
           </p>
         </article>
@@ -1178,19 +1172,19 @@
     </div>
   </section>
 
-  <!-- 7. CERTIFICATIONS SECTION -->
-  <section class="sec-beige" id="certifications">
+  <!-- 6. CERTIFICATIONS SECTION -->
+  <section class="sec-cream" id="certifications">
     <div class="container reveal-el">
-      <div class="eyebrow">06 / Licenses &amp; Certifications</div>
+      <div class="eyebrow">05 / Licenses &amp; Certifications</div>
       <h2 class="display-title">CERTIFICATIONS (9)</h2>
       <div class="certs-grid" id="certsGrid"></div>
     </div>
   </section>
 
-  <!-- 8. CONTACT SECTION -->
+  <!-- 7. CONTACT SECTION -->
   <section class="sec-charcoal" id="contact">
     <div class="container reveal-el">
-      <div class="eyebrow">07 / Contact</div>
+      <div class="eyebrow">06 / Contact</div>
       <h2 class="display-title">LET&rsquo;S WORK TOGETHER</h2>
       <p style="max-width:56ch; color:var(--beige); font-size:0.95rem;">
         Open to UI/UX Designer internship opportunities and collaborative digital product projects. Let&rsquo;s connect and build meaningful user experiences.
@@ -1203,8 +1197,11 @@
             <button type="button" class="pill-mini" id="copyEmailBtn">Copy</button>
           </div>
           <div class="contact-item">
-            <span><strong>Phone:</strong> 081314328583</span>
-            <button type="button" class="pill-mini" id="copyPhoneBtn">Copy</button>
+            <span><strong>WhatsApp / Phone:</strong> 081314328583</span>
+            <div style="display:flex; gap:6px;">
+              <a class="pill-mini" href="https://wa.me/6281314328583?text=Halo%20Glory%2C%20saya%20melihat%20portfolio%20UI%2FUX%20Anda" target="_blank" rel="noopener noreferrer">Chat WA</a>
+              <button type="button" class="pill-mini" id="copyPhoneBtn">Copy</button>
+            </div>
           </div>
           <div class="contact-item">
             <span><strong>GitHub:</strong> github.com/glory2107</span>
@@ -1214,8 +1211,9 @@
             <span><strong>LinkedIn:</strong> linkedin.com/in/glory-gratia-875221330</span>
             <a class="pill-mini" href="https://www.linkedin.com/in/glory-gratia-875221330/" target="_blank" rel="noopener noreferrer">Open</a>
           </div>
-          <div style="margin-top:18px;">
-            <a href="mailto:glorygratia21@gmail.com?subject=UI/UX%20Designer%20Internship%20Inquiry" class="btn-cream">Contact Me via Email &rarr;</a>
+          <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="https://wa.me/6281314328583?text=Halo%20Glory%2C%20saya%20tertarik%20untuk%20berkolaborasi%20UI%2FUX" target="_blank" rel="noopener noreferrer" class="btn-cream">Chat via WhatsApp &rarr;</a>
+            <a href="mailto:glorygratia21@gmail.com?subject=UI/UX%20Designer%20Internship%20Inquiry" class="btn-cream">Email Me &rarr;</a>
           </div>
         </div>
 
@@ -1249,6 +1247,12 @@
       <div id="modalActions" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
     </div>
   </div>
+
+  <button class="music-pill" id="musicToggleBtn" type="button" aria-label="Toggle background music">
+    <span id="musicIcon">&#9654;</span>
+    <span id="musicLabel">Play Music</span>
+  </button>
+  <audio id="bgAudio" src="assets/music.mp3" loop preload="none"></audio>
 
   <div id="toast" class="toast"></div>
 
@@ -1625,6 +1629,77 @@
         }, { threshold: 0.08 });
         document.querySelectorAll(".reveal-el").forEach(el => obs.observe(el));
       }
+
+      // Theme Toggle (Light / Dark Mode)
+      const themeBtn = document.getElementById("themeToggleBtn");
+      const themeLabel = document.getElementById("themeLabel");
+      const savedTheme = localStorage.getItem("portfolio-theme") || "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      themeLabel.textContent = savedTheme === "dark" ? "Light" : "Dark";
+
+      themeBtn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("portfolio-theme", next);
+        themeLabel.textContent = next === "dark" ? "Light" : "Dark";
+      });
+
+      // Ambient Music Player (uses assets/music.mp3 if present, else gentle Web Audio lo-fi chords)
+      const musicBtn = document.getElementById("musicToggleBtn");
+      const musicIcon = document.getElementById("musicIcon");
+      const musicLabel = document.getElementById("musicLabel");
+      const bgAudio = document.getElementById("bgAudio");
+      let isPlaying = false, audioCtx = null, chordTimer = null;
+
+      const chords = [
+        [261.63, 311.13, 392.00, 466.16],
+        [207.65, 261.63, 311.13, 392.00],
+        [174.61, 207.65, 261.63, 349.23],
+        [196.00, 246.94, 293.66, 349.23]
+      ];
+      let chordStep = 0;
+      function playSoftChord() {
+        if (!audioCtx) return;
+        const freqs = chords[chordStep % chords.length];
+        chordStep++;
+        const now = audioCtx.currentTime;
+        freqs.forEach(f => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.025, now + 0.6);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 3.3);
+        });
+      }
+
+      musicBtn.addEventListener("click", async () => {
+        if (!isPlaying) {
+          isPlaying = true;
+          musicIcon.innerHTML = "&#10074;&#10074;";
+          musicLabel.textContent = "Pause Music";
+          try {
+            await bgAudio.play();
+          } catch {
+            audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === "suspended") await audioCtx.resume();
+            playSoftChord();
+            chordTimer = setInterval(playSoftChord, 3400);
+          }
+          showToast("Music playing");
+        } else {
+          isPlaying = false;
+          musicIcon.innerHTML = "&#9654;";
+          musicLabel.textContent = "Play Music";
+          bgAudio.pause();
+          if (chordTimer) { clearInterval(chordTimer); chordTimer = null; }
+        }
+      });
 
       renderPriority();
       renderSecondary();
