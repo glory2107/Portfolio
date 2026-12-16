@@ -1274,7 +1274,7 @@
 
   <button class="music-pill" id="musicToggleBtn" type="button" aria-label="Toggle background music">
     <span id="musicIcon">&#9654;</span>
-    <span id="musicLabel">Play Music</span>
+    <span id="musicLabel">Play</span>
   </button>
   <audio id="bgAudio" src="assets/music.mp3" loop preload="none"></audio>
 
@@ -1723,7 +1723,7 @@
         if (!isPlaying) {
           isPlaying = true;
           musicIcon.innerHTML = "&#10074;&#10074;";
-          musicLabel.textContent = "Pause Music";
+          musicLabel.textContent = "Pause";
           try {
             await bgAudio.play();
           } catch {
@@ -1736,7 +1736,7 @@
         } else {
           isPlaying = false;
           musicIcon.innerHTML = "&#9654;";
-          musicLabel.textContent = "Play Music";
+          musicLabel.textContent = "Play";
           bgAudio.pause();
           if (chordTimer) { clearInterval(chordTimer); chordTimer = null; }
         }
