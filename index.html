@@ -763,7 +763,7 @@
     }
     .cert-thumb {
       position: relative;
-      height: 118px;
+      height: 195px;
       background: var(--beige);
       border-bottom: 1px dashed var(--border-dark);
       display: flex;
@@ -771,7 +771,8 @@
       justify-content: center;
       overflow: hidden;
     }
-    .cert-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .cert-thumb img,
+    .cert-thumb canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     /* 8. CONTACT SECTION */
     .contact-grid {
@@ -1282,6 +1283,7 @@
 
   <div id="toast" class="toast"></div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1542,6 +1544,25 @@
         });
       }
 
+      function renderPdfThumbs() {
+        if (!window.pdfjsLib) return;
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        document.querySelectorAll("canvas[data-pdf-url]").forEach(async (canvas) => {
+          const url = canvas.getAttribute("data-pdf-url");
+          try {
+            const pdf = await pdfjsLib.getDocument(url).promise;
+            const page = await pdf.getPage(1);
+            const vp = page.getViewport({ scale: 1.1 });
+            canvas.width = vp.width;
+            canvas.height = vp.height;
+            await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+            canvas.style.display = "block";
+            const ph = canvas.parentElement.querySelector(".placeholder-slot");
+            if (ph) ph.style.display = "none";
+          } catch {}
+        });
+      }
+
       function renderCerts() {
         const grid = document.getElementById("certsGrid");
         grid.innerHTML = "";
@@ -1558,8 +1579,9 @@
             <div class="cert-thumb">
               <img src="${imgSrc}" alt="${c.title}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
               <div class="placeholder-slot" style="display:none;">
-                ${c.pdfUrl ? `<strong>PDF Certificate Available</strong><br/>${c.issuer}` : `Certificate Thumbnail<br/>${c.img}`}
+                ${c.pdfUrl ? `<strong>PDF Certificate</strong><br/>${c.issuer}` : `Certificate Thumbnail<br/>${c.img}`}
               </div>
+              ${(!previewCache[key] && c.pdfUrl) ? `<canvas data-pdf-url="${c.pdfUrl}" style="display:none;"></canvas>` : ""}
               <label class="upload-float">+ Cert<input type="file" accept="image/*" hidden data-upload-id="${key}" /></label>
             </div>
             <div style="padding:18px; flex:1; display:flex; flex-direction:column;">
@@ -1576,6 +1598,7 @@
           `;
           grid.appendChild(card);
         });
+        renderPdfThumbs();
       }
 
       const modal = document.getElementById("projectModal");
