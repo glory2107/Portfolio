@@ -196,7 +196,7 @@
       gap: 16px;
       position: relative;
       z-index: 3;
-      margin-bottom: -22px;
+      margin-bottom: 24px;
     }
     .hero-script-name {
       font-family: var(--font-script);
@@ -245,12 +245,12 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 9:16 Portrait Overlapping Typography */
+    /* 9:16 Portrait Overlapping Typography (Transparent / Object-Focus, No Text Overlay) */
     .hero-portrait-wrap {
       position: relative;
       z-index: 4;
       width: 245px;
-      margin: -180px auto 18px;
+      margin: -145px auto 18px;
       transform-style: preserve-3d;
       transition: transform 180ms var(--ease);
     }
@@ -258,18 +258,19 @@
       position: relative;
       width: 100%;
       aspect-ratio: 9 / 16;
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
-      border: 3px solid var(--black);
-      background: var(--beige);
-      box-shadow: 0 28px 60px rgba(23, 21, 21, 0.28);
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      filter: drop-shadow(0 22px 34px rgba(23, 21, 21, 0.25));
     }
     .portrait-916 img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 20%;
-      transition: transform 400ms var(--ease), object-position 240ms var(--ease);
+      transition: transform 400ms var(--ease);
     }
     .hero-portrait-wrap:hover .portrait-916 img { transform: scale(1.04); }
     .portrait-glare {
@@ -885,23 +886,16 @@
 
       <h1 class="hero-mega-portfolio">PORTFOLIO</h1>
 
-      <!-- 9:16 Portrait Overlapping Typography -->
+      <!-- 9:16 Clean Object-Focused Portrait Overlapping PORTFOLIO -->
       <div class="hero-portrait-wrap" id="heroTiltCard">
         <div class="portrait-916">
           <img
             id="heroPortraitImg"
-            src="assets/profile.jpg"
-            alt="Glory Gratia Geraldine — UI/UX Designer"
-            onerror="this.src='https://avatars.githubusercontent.com/u/194934091?v=4';"
+            src="assets/profile.png"
+            alt="Glory Gratia Geraldine"
+            onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='assets/profile.jpg';}else{this.src='https://avatars.githubusercontent.com/u/194934091?v=4';}"
           />
           <div class="portrait-glare"></div>
-          <div class="portrait-bar">
-            <button type="button" class="pill-mini" id="cropToggleBtn">Focus: Top</button>
-            <label class="pill-mini">
-              + Photo 9:16
-              <input type="file" accept="image/*" hidden id="heroPhotoInput" />
-            </label>
-          </div>
         </div>
       </div>
 
@@ -955,22 +949,14 @@
       </div>
 
       <div class="about-portrait-box">
-        <div class="portrait-916" style="border-color: var(--cream);">
+        <div class="portrait-916">
           <img
             id="aboutPortraitImg"
-            src="assets/profile.jpg"
+            src="assets/profile.png"
             alt="Glory Gratia Geraldine"
-            onerror="this.src='https://avatars.githubusercontent.com/u/194934091?v=4';"
+            onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='assets/profile.jpg';}else{this.src='https://avatars.githubusercontent.com/u/194934091?v=4';}"
           />
-          <div class="portrait-bar">
-            <span style="font-family:var(--font-mono); font-size:0.65rem; color:var(--cream);">9:16 Portrait</span>
-            <label class="pill-mini">
-              + Photo
-              <input type="file" accept="image/*" hidden id="aboutPhotoInput" />
-            </label>
-          </div>
         </div>
-        <div class="script-overlay">get to know me</div>
       </div>
     </div>
   </section>
@@ -1617,30 +1603,6 @@
           tiltCard.style.transform = "perspective(850px) rotateX(0deg) rotateY(0deg)";
         });
       }
-
-      const crops = [
-        { label: "Focus: Top", pos: "center 18%" },
-        { label: "Focus: Center", pos: "center center" },
-        { label: "Focus: Bottom", pos: "center 82%" }
-      ];
-      let cropIdx = 0;
-      document.getElementById("cropToggleBtn").addEventListener("click", () => {
-        cropIdx = (cropIdx + 1) % crops.length;
-        document.getElementById("heroPortraitImg").style.objectPosition = crops[cropIdx].pos;
-        document.getElementById("cropToggleBtn").textContent = crops[cropIdx].label;
-      });
-      document.getElementById("heroPhotoInput").addEventListener("change", (e) => {
-        if (e.target.files[0]) {
-          document.getElementById("heroPortraitImg").src = URL.createObjectURL(e.target.files[0]);
-          showToast("Hero portrait updated!");
-        }
-      });
-      document.getElementById("aboutPhotoInput").addEventListener("change", (e) => {
-        if (e.target.files[0]) {
-          document.getElementById("aboutPortraitImg").src = URL.createObjectURL(e.target.files[0]);
-          showToast("About portrait updated!");
-        }
-      });
 
       document.getElementById("projectSearch").addEventListener("input", (e) => renderSecondary(e.target.value));
       document.getElementById("modalClose").addEventListener("click", () => modal.classList.remove("open"));
