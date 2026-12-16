@@ -1193,7 +1193,6 @@
           <p style="font-size:0.88rem; color:var(--taupe);">
             Participated in the Visualization Division for institutional events, including Inauguration, Dies Natalis, and Graduation Ceremony.
           </p>
-          <a href="assets/certs/itdel-visualization.pdf" target="_blank" rel="noopener noreferrer" class="btn-link" style="font-size:0.78rem; margin-top:8px; display:inline-block;">View Certificate (PDF) &rarr;</a>
         </article>
       </div>
     </div>
@@ -1283,7 +1282,6 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1462,12 +1460,12 @@
       const ALL_PROJECTS = [...PRIORITY_PROJECTS, ...SECONDARY_PROJECTS];
 
       const CERTS = [
-        { title: "UI/UX Training – You RISE", issuer: "DBS Foundation Holdings", date: "August 2026", detail: "Completed UI/UX Training in the You RISE Programme (28 hours), powered by DBS Foundation & Plan Indonesia.", img: "assets/certs/you-rise-uiux.png", pdfUrl: "assets/certs/you-rise-uiux.pdf" },
-        { title: "You RISE Capstone Project – Dinoestadio Football Shirts", issuer: "RevoU", date: "July 2026", detail: "Final Grade: A · No: RVCT/YOURISE/03/258 · Held 2 April – 5 May 2026.", img: "assets/certs/revou-dinoestadio.png", pdfUrl: "assets/certs/revou-dinoestadio.pdf", extraUrl: "assets/certs/capstone-review-dinoestadio.pdf", extraLabel: "Capstone Review (PDF)" },
-        { title: "Graphic Design Staff – Inisiatif Edukasi Profesional Indonesia Batch 8", issuer: "Inisiatif Edukasi Profesional Indonesia", date: "August 2026", detail: "Credential ID: 051/PGR/IEPINDONESIA/VIII/2026", img: "assets/certs/iepi-graphic.png", pdfUrl: "assets/certs/iepi-graphic.pdf", extraUrl: "assets/certs/sop-graphic-design-iep.pdf", extraLabel: "SOP Graphic Design (PDF)" },
-        { title: "AWS Academy Graduate – Data Engineering", issuer: "Amazon Web Services (AWS)", date: "December 2026", detail: "40 hours completed · Credly: credly.com/go/sAW6dEym", img: "assets/certs/aws-data-engineering.png", pdfUrl: "assets/certs/aws-data-engineering.pdf" },
-        { title: "AWS Certified AI Practitioner (Practice Exam)", issuer: "Amazon Web Services (AWS)", date: "November 2026 (Exp. Nov 2029)", detail: "Credential ID: 84809b83df5048baad9eac3080f0a32d", img: "assets/certs/aws-ai.png", pdfUrl: "assets/certs/aws-ai.pdf" },
-        { title: "AWS Certified Cloud Practitioner (Practice Exam)", issuer: "Amazon Web Services (AWS)", date: "November 2026", detail: "Official Practice Exam: CLF-C02 (English)", img: "assets/certs/aws-cloud-practitioner.png", pdfUrl: "assets/certs/aws-cloud-practitioner.pdf" },
+        { title: "UI/UX Training – You RISE", issuer: "DBS Foundation Holdings", date: "August 2026", detail: "Completed UI/UX Training in the You RISE Programme (28 hours), powered by DBS Foundation & Plan Indonesia.", img: "assets/certs/you-rise-uiux.png" },
+        { title: "You RISE Capstone Project – Dinoestadio Football Shirts", issuer: "RevoU", date: "July 2026", detail: "Final Grade: A · No: RVCT/YOURISE/03/258 · Held 2 April – 5 May 2026.", img: "assets/certs/revou-dinoestadio.png" },
+        { title: "Graphic Design Staff – Inisiatif Edukasi Profesional Indonesia Batch 8", issuer: "Inisiatif Edukasi Profesional Indonesia", date: "August 2026", detail: "Credential ID: 051/PGR/IEPINDONESIA/VIII/2026", img: "assets/certs/iepi-graphic.png" },
+        { title: "AWS Academy Graduate – Data Engineering", issuer: "Amazon Web Services (AWS)", date: "December 2026", detail: "40 hours completed · Credly: credly.com/go/sAW6dEym", img: "assets/certs/aws-data-engineering.png" },
+        { title: "AWS Certified AI Practitioner (Practice Exam)", issuer: "Amazon Web Services (AWS)", date: "November 2026 (Exp. Nov 2029)", detail: "Credential ID: 84809b83df5048baad9eac3080f0a32d", img: "assets/certs/aws-ai.png" },
+        { title: "AWS Certified Cloud Practitioner (Practice Exam)", issuer: "Amazon Web Services (AWS)", date: "November 2026", detail: "Official Practice Exam: CLF-C02 (English)", img: "assets/certs/aws-cloud-practitioner.png" },
         { title: "Smart IT Competition 2026 – UI/UX Design Participant", issuer: "Smart IT Competition 2026", date: "June 2026", detail: "Participant in the UI/UX Design category, collaborating with Team Pixella.", img: "assets/certs/smart-it-2026.png" },
         { title: "Oracle AI Database Certified Foundations Associate", issuer: "Oracle Corporation", date: "October 2026 (Exp. Oct 2028)", detail: "Credential ID: 332163570OCI26DCFA", img: "assets/certs/oracle-ai.png" },
         { title: "Data Science & Analytics", issuer: "HP LIFE", date: "February 2026", detail: "Credential ID: f5a18ce0-a63a-440e-a519-1b1cd3b71944", img: "assets/certs/hplife-data.png" },
@@ -1544,25 +1542,6 @@
         });
       }
 
-      function renderPdfThumbs() {
-        if (!window.pdfjsLib) return;
-        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-        document.querySelectorAll("canvas[data-pdf-url]").forEach(async (canvas) => {
-          const url = canvas.getAttribute("data-pdf-url");
-          try {
-            const pdf = await pdfjsLib.getDocument(url).promise;
-            const page = await pdf.getPage(1);
-            const vp = page.getViewport({ scale: 1.1 });
-            canvas.width = vp.width;
-            canvas.height = vp.height;
-            await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
-            canvas.style.display = "block";
-            const ph = canvas.parentElement.querySelector(".placeholder-slot");
-            if (ph) ph.style.display = "none";
-          } catch {}
-        });
-      }
-
       function renderCerts() {
         const grid = document.getElementById("certsGrid");
         grid.innerHTML = "";
@@ -1578,27 +1557,17 @@
           card.innerHTML = `
             <div class="cert-thumb">
               <img src="${imgSrc}" alt="${c.title}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-slot" style="display:none;">
-                ${c.pdfUrl ? `<strong>PDF Certificate</strong><br/>${c.issuer}` : `Certificate Thumbnail<br/>${c.img}`}
-              </div>
-              ${(!previewCache[key] && c.pdfUrl) ? `<canvas data-pdf-url="${c.pdfUrl}" style="display:none;"></canvas>` : ""}
+              <div class="placeholder-slot" style="display:none;">Certificate Thumbnail<br/>${c.img}</div>
               <label class="upload-float">+ Cert<input type="file" accept="image/*" hidden data-upload-id="${key}" /></label>
             </div>
             <div style="padding:18px; flex:1; display:flex; flex-direction:column;">
               <div class="exp-date">${c.issuer} &bull; ${c.date}</div>
               <h3 style="font-size:1.05rem; margin-bottom:6px;">${c.title}</h3>
               <p style="font-size:0.8rem; color:var(--taupe); word-break:break-word; flex:1;">${c.detail}</p>
-              ${(c.pdfUrl || c.extraUrl) ? `
-                <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:12px; padding-top:10px; border-top:1px solid var(--border-dark); font-family:var(--font-mono); font-size:0.72rem; font-weight:700;">
-                  ${c.pdfUrl ? `<a href="${c.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn-link">View Certificate (PDF) &rarr;</a>` : ""}
-                  ${c.extraUrl ? `<a href="${c.extraUrl}" target="_blank" rel="noopener noreferrer" class="btn-link">${c.extraLabel} &rarr;</a>` : ""}
-                </div>
-              ` : ""}
             </div>
           `;
           grid.appendChild(card);
         });
-        renderPdfThumbs();
       }
 
       const modal = document.getElementById("projectModal");
