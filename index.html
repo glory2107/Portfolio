@@ -1182,6 +1182,7 @@
           <p style="font-size:0.88rem; color:var(--taupe);">
             Served as a member of the Public Relations Division (Design) of HIMATIF for the 2025/2026 term.
           </p>
+          <a href="assets/certs/himatif-design.jpg" target="_blank" rel="noopener noreferrer" class="btn-link" style="font-size:0.78rem; margin-top:8px; display:inline-block;">View Certificate &rarr;</a>
         </article>
 
         <article class="editorial-card" style="color:var(--black);">
@@ -1191,6 +1192,7 @@
           <p style="font-size:0.88rem; color:var(--taupe);">
             Participated in the Visualization Division for institutional events, including Inauguration, Dies Natalis, and Graduation Ceremony.
           </p>
+          <a href="assets/certs/itdel-visualization.pdf" target="_blank" rel="noopener noreferrer" class="btn-link" style="font-size:0.78rem; margin-top:8px; display:inline-block;">View Certificate (PDF) &rarr;</a>
         </article>
       </div>
     </div>
@@ -1200,7 +1202,7 @@
   <section class="sec-cream" id="certifications">
     <div class="container reveal-el">
       <div class="eyebrow">05 / Licenses &amp; Certifications</div>
-      <h2 class="display-title">CERTIFICATIONS (9)</h2>
+      <h2 class="display-title">CERTIFICATIONS (11)</h2>
       <div class="certs-grid" id="certsGrid"></div>
     </div>
   </section>
@@ -1458,15 +1460,17 @@
       const ALL_PROJECTS = [...PRIORITY_PROJECTS, ...SECONDARY_PROJECTS];
 
       const CERTS = [
-        { title: "UI/UX Training – You RISE", issuer: "DBS Foundation Holdings", date: "August 2026", detail: "Completed UI/UX Training in the You RISE Programme, powered by DBS Foundation.", img: "assets/certs/you-rise-uiux.png" },
+        { title: "UI/UX Training – You RISE", issuer: "DBS Foundation Holdings", date: "August 2026", detail: "Completed UI/UX Training in the You RISE Programme (28 hours), powered by DBS Foundation & Plan Indonesia.", img: "assets/certs/you-rise-uiux.png", pdfUrl: "assets/certs/you-rise-uiux.pdf" },
+        { title: "You RISE Capstone Project – Dinoestadio Football Shirts", issuer: "RevoU", date: "July 2026", detail: "Final Grade: A · No: RVCT/YOURISE/03/258 · Held 2 April – 5 May 2026.", img: "assets/certs/revou-dinoestadio.png", pdfUrl: "assets/certs/revou-dinoestadio.pdf", extraUrl: "assets/certs/capstone-review-dinoestadio.pdf", extraLabel: "Capstone Review (PDF)" },
+        { title: "Graphic Design Staff – Inisiatif Edukasi Profesional Indonesia Batch 8", issuer: "Inisiatif Edukasi Profesional Indonesia", date: "August 2026", detail: "Credential ID: 051/PGR/IEPINDONESIA/VIII/2026", img: "assets/certs/iepi-graphic.png", pdfUrl: "assets/certs/iepi-graphic.pdf", extraUrl: "assets/certs/sop-graphic-design-iep.pdf", extraLabel: "SOP Graphic Design (PDF)" },
+        { title: "AWS Academy Graduate – Data Engineering", issuer: "Amazon Web Services (AWS)", date: "December 2026", detail: "40 hours completed · Credly: credly.com/go/sAW6dEym", img: "assets/certs/aws-data-engineering.png", pdfUrl: "assets/certs/aws-data-engineering.pdf" },
+        { title: "AWS Certified AI Practitioner (Practice Exam)", issuer: "Amazon Web Services (AWS)", date: "November 2026 (Exp. Nov 2029)", detail: "Credential ID: 84809b83df5048baad9eac3080f0a32d", img: "assets/certs/aws-ai.png", pdfUrl: "assets/certs/aws-ai.pdf" },
+        { title: "AWS Certified Cloud Practitioner (Practice Exam)", issuer: "Amazon Web Services (AWS)", date: "November 2026", detail: "Official Practice Exam: CLF-C02 (English)", img: "assets/certs/aws-cloud-practitioner.png", pdfUrl: "assets/certs/aws-cloud-practitioner.pdf" },
         { title: "Smart IT Competition 2026 – UI/UX Design Participant", issuer: "Smart IT Competition 2026", date: "June 2026", detail: "Participant in the UI/UX Design category, collaborating with Team Pixella.", img: "assets/certs/smart-it-2026.png" },
-        { title: "You RISE Capstone Project – Dinoestadio Football Shirts", issuer: "RevoU", date: "July 2026", detail: "Final Grade: A · Capstone project conducted from April 2 to May 5, 2026.", img: "assets/certs/revou-dinoestadio.png" },
-        { title: "Graphic Design Staff – Inisiatif Edukasi Profesional Indonesia Batch 8", issuer: "Inisiatif Edukasi Profesional Indonesia", date: "August 2026", detail: "Credential ID: 051/PGR/IEPINDONESIA/VIII/2026", img: "assets/certs/iepi-graphic.png" },
-        { title: "Digital Marketing Certified", issuer: "HubSpot Academy", date: "November 2025 (Exp. Dec 2026)", detail: "Credential ID: e52327d164e742d6b93743952d678ac3", img: "assets/certs/hubspot-dm.png" },
-        { title: "Legacy JavaScript Algorithms and Data Structures V7", issuer: "freeCodeCamp", date: "July 2025", detail: "Credential ID: glorygratia-ljaads", img: "assets/certs/freecodecamp-js.png" },
+        { title: "Oracle AI Database Certified Foundations Associate", issuer: "Oracle Corporation", date: "October 2026 (Exp. Oct 2028)", detail: "Credential ID: 332163570OCI26DCFA", img: "assets/certs/oracle-ai.png" },
         { title: "Data Science & Analytics", issuer: "HP LIFE", date: "February 2026", detail: "Credential ID: f5a18ce0-a63a-440e-a519-1b1cd3b71944", img: "assets/certs/hplife-data.png" },
-        { title: "AWS Certified AI Practitioner", issuer: "Amazon Web Services (AWS)", date: "November 2026 (Exp. Nov 2029)", detail: "Credential ID: 84809b83df5048baad9eac3080f0a32d", img: "assets/certs/aws-ai.png" },
-        { title: "Oracle AI Database Certified Foundations Associate", issuer: "Oracle Corporation", date: "October 2026 (Exp. Oct 2028)", detail: "Credential ID: 332163570OCI26DCFA", img: "assets/certs/oracle-ai.png" }
+        { title: "Legacy JavaScript Algorithms and Data Structures V7", issuer: "freeCodeCamp", date: "July 2025", detail: "Credential ID: glorygratia-ljaads", img: "assets/certs/freecodecamp-js.png" },
+        { title: "Digital Marketing Certified", issuer: "HubSpot Academy", date: "November 2025 (Exp. Dec 2026)", detail: "Credential ID: e52327d164e742d6b93743952d678ac3", img: "assets/certs/hubspot-dm.png" }
       ];
 
       const previewCache = {};
@@ -1548,16 +1552,26 @@
           card.className = "editorial-card";
           card.style.padding = "0";
           card.style.overflow = "hidden";
+          card.style.display = "flex";
+          card.style.flexDirection = "column";
           card.innerHTML = `
             <div class="cert-thumb">
               <img src="${imgSrc}" alt="${c.title}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-slot" style="display:none;">Certificate Thumbnail<br/>${c.img}</div>
+              <div class="placeholder-slot" style="display:none;">
+                ${c.pdfUrl ? `<strong>PDF Certificate Available</strong><br/>${c.issuer}` : `Certificate Thumbnail<br/>${c.img}`}
+              </div>
               <label class="upload-float">+ Cert<input type="file" accept="image/*" hidden data-upload-id="${key}" /></label>
             </div>
-            <div style="padding:18px;">
+            <div style="padding:18px; flex:1; display:flex; flex-direction:column;">
               <div class="exp-date">${c.issuer} &bull; ${c.date}</div>
               <h3 style="font-size:1.05rem; margin-bottom:6px;">${c.title}</h3>
-              <p style="font-size:0.8rem; color:var(--taupe); word-break:break-word;">${c.detail}</p>
+              <p style="font-size:0.8rem; color:var(--taupe); word-break:break-word; flex:1;">${c.detail}</p>
+              ${(c.pdfUrl || c.extraUrl) ? `
+                <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:12px; padding-top:10px; border-top:1px solid var(--border-dark); font-family:var(--font-mono); font-size:0.72rem; font-weight:700;">
+                  ${c.pdfUrl ? `<a href="${c.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn-link">View Certificate (PDF) &rarr;</a>` : ""}
+                  ${c.extraUrl ? `<a href="${c.extraUrl}" target="_blank" rel="noopener noreferrer" class="btn-link">${c.extraLabel} &rarr;</a>` : ""}
+                </div>
+              ` : ""}
             </div>
           `;
           grid.appendChild(card);
