@@ -1272,16 +1272,10 @@
     </div>
   </div>
 
-  <div class="music-pill">
-    <button id="musicToggleBtn" type="button" aria-label="Toggle background music">
-      <span id="musicIcon">&#9654;</span>
-      <span id="musicLabel">TWICE - Likey</span>
-    </button>
-    <label class="music-mp3-chip" title="Load Likey.mp3 from your device">
-      + MP3
-      <input type="file" accept="audio/*" hidden id="musicFileInput" />
-    </label>
-  </div>
+  <button class="music-pill" id="musicToggleBtn" type="button" aria-label="Toggle background music">
+    <span id="musicIcon">&#9654;</span>
+    <span id="musicLabel">Play Music</span>
+  </button>
   <audio id="bgAudio" src="assets/music.mp3" loop preload="none"></audio>
 
   <div id="toast" class="toast"></div>
@@ -1725,22 +1719,11 @@
         window.print();
       });
 
-      document.getElementById("musicFileInput").addEventListener("change", (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        bgAudio.src = URL.createObjectURL(file);
-        bgAudio.play();
-        isPlaying = true;
-        musicIcon.innerHTML = "&#10074;&#10074;";
-        musicLabel.textContent = file.name.replace(/\.[^/.]+$/, "");
-        showToast("Playing " + musicLabel.textContent);
-      });
-
       musicBtn.addEventListener("click", async () => {
         if (!isPlaying) {
           isPlaying = true;
           musicIcon.innerHTML = "&#10074;&#10074;";
-          musicLabel.textContent = "Pause";
+          musicLabel.textContent = "Pause Music";
           try {
             await bgAudio.play();
           } catch {
@@ -1753,7 +1736,7 @@
         } else {
           isPlaying = false;
           musicIcon.innerHTML = "&#9654;";
-          musicLabel.textContent = "TWICE - Likey";
+          musicLabel.textContent = "Play Music";
           bgAudio.pause();
           if (chordTimer) { clearInterval(chordTimer); chordTimer = null; }
         }
