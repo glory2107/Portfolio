@@ -387,41 +387,95 @@
       gap: 6px;
     }
 
-    /* Hero Right: Designer Portrait + Interactive Photo Slot */
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 100;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--accent-3));
+      transition: width 80ms linear;
+    }
+
+    /* Scroll Reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 520ms var(--ease), transform 520ms var(--ease);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero Right: Designer Portrait 9:16 + Interactive 3D Tilt */
     .designer-card {
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow-lg);
       position: relative;
+      max-width: 340px;
+      width: 100%;
+      justify-self: end;
+      transform-style: preserve-3d;
+      transition: transform 180ms var(--ease), box-shadow 220ms var(--ease);
     }
     .designer-card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-dim);
       margin-bottom: 12px;
     }
+    .crop-toggle-btn {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-2);
+    }
+    .crop-toggle-btn:hover { border-color: var(--accent-2); }
     .portrait-slot {
       position: relative;
       border-radius: 16px;
       overflow: hidden;
-      aspect-ratio: 4 / 3;
+      width: 100%;
+      aspect-ratio: 9 / 16;
       background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(56, 189, 248, 0.14));
       border: 1.5px dashed var(--border-strong);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .portrait-slot img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 20%;
+      transition: transform 380ms var(--ease), object-position 260ms var(--ease);
     }
+    .designer-card:hover .portrait-slot img {
+      transform: scale(1.04);
+    }
+    .portrait-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.18), transparent 55%);
+      opacity: 0;
+      transition: opacity 220ms var(--ease);
+    }
+    .designer-card:hover .portrait-glare { opacity: 1; }
     .portrait-overlay-badge {
       position: absolute;
       bottom: 10px;
@@ -472,10 +526,10 @@
       font-family: var(--font-mono);
     }
 
-    /* Design Process Strip */
+    /* Interactive Design Process Strip */
     .process-strip {
-      margin: 26px 0 12px;
-      padding: 14px 20px;
+      margin: 26px 0 0;
+      padding: 12px 14px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -483,16 +537,46 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
     }
     .process-step {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       color: var(--text-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 7px 11px;
+      border-radius: 10px;
+      transition: all 180ms var(--ease);
     }
+    .process-step:hover,
+    .process-step.active {
+      color: var(--text);
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+    }
+    .process-step.active .process-num {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .process-detail-box {
+      margin-top: 10px;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .process-detail-box strong { color: var(--text); }
     .process-num {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -1065,6 +1149,7 @@
 
     @media (max-width: 980px) {
       .hero-grid, .contact-grid { grid-template-columns: 1fr; }
+      .designer-card { justify-self: center; max-width: 320px; }
       .projects-grid, .certs-grid { grid-template-columns: repeat(2, 1fr); }
       .col-7, .col-5, .col-6, .col-4 { grid-column: span 12; }
     }
@@ -1076,6 +1161,7 @@
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="ambient-orbs" aria-hidden="true"></div>
 
   <header class="site-header">
@@ -1157,10 +1243,10 @@
           </div>
         </div>
 
-        <aside class="designer-card" aria-label="Designer visual slot">
+        <aside class="designer-card" id="designerCard" aria-label="Designer visual slot">
           <div class="designer-card-head">
-            <span>ARTBOARD / PORTRAIT SLOT</span>
-            <span>4:3 FRAME</span>
+            <span>PORTRAIT &middot; 9:16</span>
+            <button type="button" class="crop-toggle-btn" id="cropToggleBtn" title="Adjust photo focal point">Focus: Top</button>
           </div>
 
           <div class="portrait-slot" id="heroPortraitSlot">
@@ -1170,8 +1256,9 @@
               alt="Glory Gratia Geraldine — UI/UX Designer"
               onerror="this.src='https://avatars.githubusercontent.com/u/194934091?v=4';"
             />
+            <div class="portrait-glare" aria-hidden="true"></div>
             <div class="portrait-overlay-badge">
-              <span><strong>Glory Gratia Geraldine</strong> &bull; UI/UX Designer</span>
+              <span><strong>Glory Gratia</strong> &bull; UI/UX</span>
               <label class="slot-upload-btn" style="cursor:pointer;">
                 Preview Photo
                 <input type="file" accept="image/*" hidden id="heroPhotoInput" />
@@ -1197,12 +1284,16 @@
       </div>
 
       <div class="container">
-        <div class="process-strip">
-          <div class="process-step"><span class="process-num">01</span> Empathize &amp; User Research</div>
-          <div class="process-step"><span class="process-num">02</span> Define &amp; IA Flow</div>
-          <div class="process-step"><span class="process-num">03</span> Wireframe &amp; Design System</div>
-          <div class="process-step"><span class="process-num">04</span> Interactive Figma Prototype</div>
-          <div class="process-step"><span class="process-num">05</span> Validate &amp; Iterate</div>
+        <div class="process-strip" role="tablist" aria-label="UI/UX Design Process">
+          <button type="button" class="process-step active" data-step="0"><span class="process-num">01</span> Empathize &amp; User Research</button>
+          <button type="button" class="process-step" data-step="1"><span class="process-num">02</span> Define &amp; IA Flow</button>
+          <button type="button" class="process-step" data-step="2"><span class="process-num">03</span> Wireframe &amp; Design System</button>
+          <button type="button" class="process-step" data-step="3"><span class="process-num">04</span> Interactive Figma Prototype</button>
+          <button type="button" class="process-step" data-step="4"><span class="process-num">05</span> Validate &amp; Iterate</button>
+        </div>
+        <div class="process-detail-box" id="processDetailBox">
+          <div><strong>01. Empathize &amp; User Research:</strong> Mapping user pain points, surveys, and problem discovery in FigJam (applied in <em>Reloop</em> &amp; <em>LaporKota</em>).</div>
+          <span class="tech-pill">FigJam &middot; User Research</span>
         </div>
       </div>
     </section>
@@ -2055,6 +2146,112 @@
 
       renderProjects();
       renderCerts();
+
+      // Interactive 3D Tilt & Glare on 9:16 Portrait Card
+      const designerCard = document.getElementById("designerCard");
+      if (designerCard) {
+        designerCard.addEventListener("mousemove", (e) => {
+          const rect = designerCard.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width;
+          const y = (e.clientY - rect.top) / rect.height;
+          const rotY = (x - 0.5) * 10;
+          const rotX = (0.5 - y) * 10;
+          designerCard.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+          designerCard.style.setProperty("--mx", `${x * 100}%`);
+          designerCard.style.setProperty("--my", `${y * 100}%`);
+        });
+        designerCard.addEventListener("mouseleave", () => {
+          designerCard.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+        });
+      }
+
+      // Portrait focal-point switcher (Top / Center / Bottom) so 9:16 never looks cropped badly
+      const cropPositions = [
+        { label: "Focus: Top", pos: "center 18%" },
+        { label: "Focus: Center", pos: "center center" },
+        { label: "Focus: Bottom", pos: "center 80%" }
+      ];
+      let cropIdx = 0;
+      const cropBtn = document.getElementById("cropToggleBtn");
+      const heroImg = document.getElementById("heroPortraitImg");
+      if (cropBtn && heroImg) {
+        cropBtn.addEventListener("click", () => {
+          cropIdx = (cropIdx + 1) % cropPositions.length;
+          heroImg.style.objectPosition = cropPositions[cropIdx].pos;
+          cropBtn.textContent = cropPositions[cropIdx].label;
+        });
+      }
+
+      // Interactive Design Process Steps
+      const PROCESS_DETAILS = [
+        { text: "<strong>01. Empathize &amp; User Research:</strong> Mapping user pain points, surveys, and problem discovery in FigJam (applied in <em>Reloop</em> &amp; <em>LaporKota</em>).", tag: "FigJam · User Research" },
+        { text: "<strong>02. Define &amp; IA Flow:</strong> Structuring information architecture, user flows, and core task journeys before visual design.", tag: "User Flows · IA" },
+        { text: "<strong>03. Wireframe &amp; Design System:</strong> Building low-fi wireframes, reusable Figma components, color tokens, and typography scales.", tag: "Figma · Design System" },
+        { text: "<strong>04. Interactive Figma Prototype:</strong> Connecting clickable mobile &amp; web flows for realistic product walkthroughs (e.g. <em>Project PAM</em>).", tag: "Prototyping · Micro-interactions" },
+        { text: "<strong>05. Validate &amp; Iterate:</strong> Gathering feedback, usability checks, and refining interfaces with AI-assisted iteration (v0, Claude, Gemini).", tag: "Design Validation · QA" }
+      ];
+      const processBox = document.getElementById("processDetailBox");
+      document.querySelectorAll(".process-step[data-step]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".process-step[data-step]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const item = PROCESS_DETAILS[Number(btn.getAttribute("data-step"))];
+          if (item && processBox) {
+            processBox.innerHTML = `<div>${item.text}</div><span class="tech-pill">${item.tag}</span>`;
+          }
+        });
+      });
+
+      // Clickable Skill Tags -> filter/search projects
+      document.querySelectorAll(".skill-tag").forEach(tag => {
+        tag.style.cursor = "pointer";
+        tag.title = "Click to filter projects by this skill";
+        tag.addEventListener("click", () => {
+          const term = tag.textContent.trim();
+          const searchInput = document.getElementById("projectSearch");
+          searchInput.value = term;
+          searchQuery = term;
+          document.querySelectorAll(".filter-btn[data-filter]").forEach(b => b.classList.remove("active"));
+          document.querySelector('.filter-btn[data-filter="all"]').classList.add("active");
+          activeFilter = "all";
+          renderProjects();
+          document.getElementById("projects").scrollIntoView({ behavior: "smooth" });
+          showToast(`Filtered projects by "${term}"`);
+        });
+      });
+
+      // Scroll Progress & Reveal Observer
+      const scrollProg = document.getElementById("scrollProgress");
+      window.addEventListener("scroll", () => {
+        const h = document.documentElement;
+        const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+        if (scrollProg) scrollProg.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      }, { passive: true });
+
+      const revealTargets = document.querySelectorAll(".bento-card, .skill-card, .timeline-item, .contact-panel");
+      if ("IntersectionObserver" in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        revealTargets.forEach(el => {
+          el.classList.add("reveal-item");
+          obs.observe(el);
+        });
+      }
+
+      // Keyboard Shortcuts: Esc closes modal, '/' focuses project search
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") modal.classList.remove("open");
+        if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+          e.preventDefault();
+          document.getElementById("projectSearch").focus();
+        }
+      });
     })();
   </script>
 </body>
