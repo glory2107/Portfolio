@@ -425,16 +425,16 @@
       pointer-events: none;
     }
 
-    /* 2. HERO (Left content + Right 58% gradasi putih ke abu muda, 3 bottom-aligned WebP cutouts) */
+    /* 2. HERO (Unified white→light gray gradient + upright red panel + single almamater cutout) */
     .hero-sec {
       position: relative;
       padding-top: var(--nav-h);
       min-height: 92vh;
       display: grid;
-      grid-template-columns: 42% 58%;
+      grid-template-columns: 44% 56%;
       align-items: stretch;
       overflow: hidden;
-      background: var(--white);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F5F7 48%, #E4E5E9 100%);
     }
 
     .hero-left {
@@ -507,63 +507,56 @@
 
     .hero-right {
       position: relative;
-      background: linear-gradient(180deg, #F4F5F7 0%, #E3E4E8 100%);
-      min-height: 540px;
+      background: transparent;
+      min-height: 560px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
       overflow: visible;
     }
 
-    .hero-cutout {
+    .hero-panel {
       position: absolute;
       bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(64%, 560px);
+      height: 70%;
+      border-radius: 16px 16px 0 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.045) 0px,
+          rgba(255, 255, 255, 0.015) 14px,
+          rgba(0, 0, 0, 0.11) 30px,
+          rgba(0, 0, 0, 0.02) 46px,
+          rgba(255, 255, 255, 0.04) 64px
+        ),
+        linear-gradient(180deg, #C8001E 0%, #4A0510 100%);
+      box-shadow: 0 24px 56px rgba(74, 5, 16, 0.28);
+      z-index: 1;
       pointer-events: none;
+    }
+
+    .hero-cutout {
+      position: relative;
+      height: 94%;
+      z-index: 2;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      will-change: transform;
     }
 
     .hero-cutout img {
       height: 100%;
       width: auto;
-      max-width: none;
+      max-width: min(92%, 620px);
+      object-fit: contain;
+      object-position: bottom center;
       display: block;
-    }
-
-    /* Elliptical soft floor shadow for full-body standing photo */
-    .hero-cutout-1 {
-      left: 4%;
-      height: 58%;
-      z-index: 1;
-    }
-
-    .hero-cutout-1::after {
-      content: "";
-      position: absolute;
-      left: 15%;
-      right: 15%;
-      bottom: -4px;
-      height: 14px;
-      background: radial-gradient(ellipse at center, rgba(11, 10, 12, 0.24) 0%, transparent 72%);
-      z-index: -1;
-    }
-
-    .hero-cutout-2 {
-      left: 24%;
-      height: 70%;
-      z-index: 2;
-    }
-
-    .hero-cutout-2::after {
-      content: "";
-      position: absolute;
-      left: 12%;
-      right: 12%;
-      bottom: -4px;
-      height: 16px;
-      background: radial-gradient(ellipse at center, rgba(11, 10, 12, 0.22) 0%, transparent 72%);
-      z-index: -1;
-    }
-
-    .hero-cutout-3 {
-      right: -4%;
-      height: 92%;
-      z-index: 3;
+      filter: drop-shadow(0 18px 28px rgba(11, 10, 12, 0.22));
     }
 
     /* 3. MARQUEE (Overlapping bottom of hero photos) */
@@ -1577,7 +1570,7 @@
 
     .door-knob { width: 14px; height: 14px; border-radius: 50%; background: var(--white); }
 
-    /* 15. KONTAK (contact.png left bottom-aligned on dark-red glow) */
+    /* 15. KONTAK (almamater.webp left bottom-aligned on dark-red glow) */
     .contact-sec {
       background: var(--dark-red);
       color: var(--white);
@@ -1603,16 +1596,19 @@
     .contact-photo-wrap::before {
       content: "";
       position: absolute;
-      inset: 15% 10% 0 10%;
-      background: radial-gradient(circle at 50% 45%, rgba(200, 0, 30, 0.72), transparent 70%);
+      inset: 12% 8% 0 8%;
+      background: radial-gradient(circle at 50% 45%, rgba(200, 0, 30, 0.78), transparent 70%);
       z-index: 0;
     }
 
     .contact-photo-wrap img {
       position: relative;
       z-index: 1;
-      max-height: 520px;
+      max-height: 540px;
       width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: bottom center;
       display: block;
     }
 
@@ -1733,6 +1729,14 @@
       .fluff-card { min-width: 250px; scroll-snap-align: start; }
 
       .contact-info-col { padding-bottom: 48px; }
+      .contact-photo-wrap {
+        margin-bottom: 12px;
+      }
+      .contact-photo-wrap img {
+        max-height: 360px;
+        -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+      }
     }
 
     @media (max-width: 720px) {
@@ -1793,8 +1797,17 @@
       }
 
       .hero-right {
-        height: 430px;
-        min-height: 430px;
+        height: 440px;
+        min-height: 440px;
+      }
+
+      .hero-panel {
+        width: min(74%, 360px);
+        height: 68%;
+      }
+
+      .hero-cutout {
+        height: 92%;
       }
 
       .think-grid {
@@ -1938,14 +1951,9 @@
       </div>
 
       <div class="hero-right" id="heroRight">
-        <div class="hero-cutout hero-cutout-1" data-depth="6">
-          <img src="assets/me/hero-1.webp" width="451" height="1234" alt="Glory Gratia standing" />
-        </div>
-        <div class="hero-cutout hero-cutout-2" data-depth="14">
-          <img src="assets/me/hero-2.webp" width="620" height="1072" alt="Glory Gratia seated in red chair" />
-        </div>
-        <div class="hero-cutout hero-cutout-3" data-depth="26">
-          <img src="assets/me/hero-3.webp" width="946" height="1213" alt="Glory Gratia portrait close-up" />
+        <div class="hero-panel" aria-hidden="true"></div>
+        <div class="hero-cutout" data-depth="10">
+          <img src="assets/me/almamater.webp" alt="Glory Gratia Geraldine wearing IT Del almamater" />
         </div>
       </div>
     </section>
@@ -2029,8 +2037,8 @@
             <div class="verlet-card-inner">
               <div class="id-face id-front">
                 <div class="id-photo-45">
-                  <img src="assets/me/contact.webp" width="600" height="1266" loading="lazy"
-                    alt="Glory Gratia Geraldine" />
+                  <img src="assets/me/almamater.webp" loading="lazy"
+                    alt="Glory Gratia Geraldine wearing IT Del almamater" />
                 </div>
                 <div class="id-front-foot">
                   <span>Glory Gratia</span>
@@ -2404,8 +2412,8 @@
     <section class="contact-sec" id="contact" data-theme-sec="dark">
       <div class="container contact-grid">
         <div class="contact-photo-wrap">
-          <img src="assets/me/contact.webp" width="600" height="1266" loading="lazy"
-            alt="Glory Gratia Geraldine standing" />
+          <img src="assets/me/almamater.webp" loading="lazy"
+            alt="Glory Gratia Geraldine wearing IT Del almamater" />
         </div>
 
         <div class="contact-info-col">
@@ -3290,8 +3298,10 @@
           hx += (normX - hx) * 0.12;
           hy += (normY - hy) * 0.12;
           for (const c of cutouts) {
-            const d = Number(c.dataset.depth) || 10;
-            c.style.transform = `translate3d(${(hx * d).toFixed(2)}px, ${(hy * d).toFixed(2)}px, 0)`;
+            const d = Math.min(10, Number(c.dataset.depth) || 10);
+            const tx = Math.max(-10, Math.min(10, hx * d));
+            const ty = Math.max(-10, Math.min(10, hy * d));
+            c.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
           }
         }
 
