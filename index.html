@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Mrs+Saint+Delafield&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Mrs+Saint+Delafield&display=swap"
     rel="stylesheet" />
   <style>
     :root {
@@ -25,7 +25,7 @@
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
       --nav-h: 56px;
       --radius-btn: 7px;
-      --max-w: 1240px;
+      --max-w: 1280px;
     }
 
     *,
@@ -53,10 +53,10 @@
     }
 
     @media (pointer: fine) {
-      body:not(.simple-mode),
-      body:not(.simple-mode) a,
-      body:not(.simple-mode) button,
-      body:not(.simple-mode) [data-draggable] {
+      body,
+      body a,
+      body button,
+      body [data-draggable] {
         cursor: none !important;
       }
     }
@@ -91,12 +91,12 @@
       padding: 0 clamp(20px, 4vw, 48px);
     }
 
-    /* Editorial Display Headings */
+    /* Editorial Headings */
     .ed-title {
       font-family: var(--font-display);
       font-weight: 700;
       text-transform: lowercase;
-      letter-spacing: -0.06em;
+      letter-spacing: -0.045em;
       line-height: 0.95;
       font-size: clamp(44px, 6.5vw, 112px);
     }
@@ -116,7 +116,6 @@
       user-select: none;
     }
 
-    /* Buttons (6-8px radius, never round pills) */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -127,8 +126,7 @@
       font-size: 0.88rem;
       font-weight: 600;
       letter-spacing: -0.02em;
-      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
-      will-change: transform;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
     }
 
     .btn-red {
@@ -163,17 +161,6 @@
       background: rgba(11, 10, 12, 0.05);
     }
 
-    .btn-outline-light {
-      background: transparent;
-      color: var(--white);
-      border: 1px solid rgba(244, 245, 247, 0.35);
-    }
-
-    .btn-outline-light:hover {
-      border-color: var(--white);
-      background: rgba(244, 245, 247, 0.08);
-    }
-
     /* Custom Pink Cursor (Desktop Only) */
     .custom-cursor {
       position: fixed;
@@ -183,17 +170,11 @@
       pointer-events: none;
       opacity: 0;
       transform: translate3d(-100px, -100px, 0);
-      transition: opacity 160ms ease;
-      will-change: transform;
-      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.22));
+      transition: opacity 150ms ease;
     }
 
     .custom-cursor.visible {
       opacity: 1;
-    }
-
-    .custom-cursor svg {
-      display: block;
     }
 
     .custom-cursor .cur-hand-open,
@@ -218,35 +199,13 @@
       display: block;
     }
 
-    body.simple-mode .custom-cursor {
-      display: none !important;
-    }
-
     @media (pointer: coarse) {
       .custom-cursor {
         display: none !important;
       }
     }
 
-    /* Right-Edge SVG Red Thread */
-    .red-thread-rail {
-      position: fixed;
-      top: 0;
-      right: 10px;
-      width: 48px;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 45;
-    }
-
-    @media (max-width: 768px) {
-      .red-thread-rail {
-        right: 2px;
-        width: 28px;
-      }
-    }
-
-    /* Sticky 56px Navbar */
+    /* Sticky 56px Navbar (No backdrop-filter for 60fps) */
     .site-nav {
       position: fixed;
       top: 0;
@@ -254,16 +213,14 @@
       right: 0;
       height: var(--nav-h);
       z-index: 70;
-      background: rgba(244, 245, 247, 0.88);
+      background: rgba(244, 245, 247, 0.96);
       color: var(--black);
       border-bottom: 1px solid rgba(11, 10, 12, 0.08);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease;
+      transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
     }
 
     .site-nav.on-dark {
-      background: rgba(11, 10, 12, 0.88);
+      background: rgba(11, 10, 12, 0.96);
       color: var(--white);
       border-bottom-color: rgba(244, 245, 247, 0.12);
     }
@@ -273,22 +230,23 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
     .nav-brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 1.05rem;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 1.02rem;
       letter-spacing: -0.04em;
+      flex-shrink: 0;
     }
 
     .gg-mark {
       display: inline-flex;
       align-items: baseline;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: -0.06em;
     }
 
@@ -304,16 +262,15 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 18px;
       list-style: none;
     }
 
     .nav-links a {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      letter-spacing: -0.01em;
       opacity: 0.78;
-      transition: opacity 180ms ease, color 180ms ease;
+      transition: opacity 160ms ease, color 160ms ease;
     }
 
     .nav-links a:hover {
@@ -325,17 +282,17 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .nav-sound-btn {
       font-family: var(--font-mono);
       font-size: 0.74rem;
       font-weight: 600;
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: var(--radius-btn);
       border: 1px solid currentColor;
-      opacity: 0.78;
-      transition: opacity 180ms ease, background-color 180ms ease;
+      opacity: 0.82;
     }
 
     .nav-sound-btn:hover {
@@ -366,7 +323,7 @@
       background: var(--black);
       color: var(--white);
       padding: 20px 24px 28px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(244, 245, 247, 0.14);
     }
 
     .mobile-drawer.open {
@@ -380,12 +337,44 @@
     }
 
     .mobile-drawer a {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
     }
 
-    /* 1. INTRO SCREEN + RED SWEEP */
+    /* Minimal Music Player Bottom-Left (Vinyl + "play"/"pause" only) */
+    .music-pill {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 85;
+      background: var(--black);
+      color: var(--white);
+      border: 1px solid rgba(244, 245, 247, 0.18);
+      border-radius: var(--radius-btn);
+      padding: 6px 12px 6px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(11, 10, 12, 0.25);
+    }
+
+    .vinyl-disc {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, var(--red) 0 3px, #111 3px 5px, #2b2b2e 6px, #0B0A0C 12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      flex-shrink: 0;
+    }
+
+    .music-pill-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: lowercase;
+    }
+
+    /* 1. INTRO SCREEN */
     .intro-screen {
       position: fixed;
       inset: 0;
@@ -406,7 +395,7 @@
 
     .intro-logo {
       font-size: clamp(72px, 16vw, 180px);
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: -0.07em;
       line-height: 0.9;
       margin-bottom: 14px;
@@ -417,7 +406,6 @@
       font-size: clamp(0.85rem, 1.5vw, 1.05rem);
       color: var(--gray);
       margin-bottom: 18px;
-      letter-spacing: -0.01em;
     }
 
     .intro-sig-wrap {
@@ -433,7 +421,7 @@
       font-size: clamp(2.4rem, 5vw, 3.8rem);
       color: var(--red);
       clip-path: inset(0 100% 0 0);
-      animation: writeSig 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+      animation: writeSig 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
     }
 
     @keyframes writeSig {
@@ -442,35 +430,33 @@
       }
     }
 
-    .intro-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-    }
-
     .red-sweep-curtain {
       position: fixed;
       inset: 0;
       z-index: 130;
       background: var(--red);
-      transform: translateY(100%);
+      transform: translate3d(0, 100%, 0);
       pointer-events: none;
     }
 
-    /* 2. HERO SECTION */
+    /* 2. HERO (Left content + Right 58% gradasi putih ke abu muda, 3 bottom-aligned WebP cutouts) */
     .hero-sec {
-      padding: calc(var(--nav-h) + 42px) 0 68px;
+      position: relative;
+      padding-top: var(--nav-h);
       min-height: 92vh;
-      display: flex;
-      align-items: center;
+      display: grid;
+      grid-template-columns: 42% 58%;
+      align-items: stretch;
+      overflow: hidden;
+      background: var(--white);
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: clamp(28px, 5vw, 64px);
-      align-items: center;
+    .hero-left {
+      padding: clamp(40px, 6vw, 72px) clamp(20px, 3.5vw, 48px) 72px clamp(20px, 4vw, 64px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      z-index: 3;
     }
 
     .hero-badge {
@@ -494,10 +480,10 @@
     }
 
     .hero-sub {
-      margin-top: 22px;
-      font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+      margin-top: 20px;
+      font-size: clamp(0.95rem, 1.2vw, 1.08rem);
       color: var(--gray);
-      max-width: 46ch;
+      max-width: 44ch;
       line-height: 1.6;
     }
 
@@ -507,10 +493,9 @@
     }
 
     .hero-actions {
-      margin-top: 28px;
+      margin-top: 26px;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       gap: 12px;
     }
 
@@ -534,97 +519,84 @@
       color: var(--red);
     }
 
-    /* 3 Cutout/Layered Photos with 6px / 14px / 26px mouse parallax */
-    .hero-cutouts {
+    .hero-right {
       position: relative;
-      height: clamp(380px, 52vw, 540px);
-      width: 100%;
-    }
-
-    .cutout-layer {
-      position: absolute;
-      will-change: transform;
-      pointer-events: none;
-    }
-
-    .cutout-layer img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      filter: drop-shadow(0 22px 34px rgba(11, 10, 12, 0.22));
-    }
-
-    /* Small standing cutout (back-left) */
-    .cutout-small {
-      width: 34%;
-      height: 56%;
-      left: 0;
-      bottom: 6%;
-      z-index: 1;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 18px 32px rgba(11, 10, 12, 0.16);
-    }
-
-    .cutout-small img {
-      filter: grayscale(20%) contrast(1.05);
-    }
-
-    /* Medium red-accent cutout (center) */
-    .cutout-medium {
-      width: 48%;
-      height: 78%;
-      left: 22%;
-      bottom: 2%;
-      z-index: 2;
-      border-radius: 12px;
+      background: linear-gradient(180deg, #F4F5F7 0%, #E3E4E8 100%);
+      min-height: 540px;
       overflow: visible;
     }
 
-    .cutout-medium::before {
+    .hero-cutout {
+      position: absolute;
+      bottom: 0;
+      pointer-events: none;
+    }
+
+    .hero-cutout img {
+      height: 100%;
+      width: auto;
+      max-width: none;
+      display: block;
+    }
+
+    /* Elliptical soft floor shadow for full-body standing photo */
+    .hero-cutout-1 {
+      left: 4%;
+      height: 58%;
+      z-index: 1;
+    }
+
+    .hero-cutout-1::after {
       content: "";
       position: absolute;
-      inset: 14% -8% -2% -8%;
-      background: var(--red);
-      border-radius: 16px;
+      left: 15%;
+      right: 15%;
+      bottom: -4px;
+      height: 14px;
+      background: radial-gradient(ellipse at center, rgba(11, 10, 12, 0.24) 0%, transparent 72%);
       z-index: -1;
     }
 
-    .cutout-medium img {
-      border-radius: 12px;
-      box-shadow: 0 22px 40px rgba(11, 10, 12, 0.24);
+    .hero-cutout-2 {
+      left: 24%;
+      height: 70%;
+      z-index: 2;
     }
 
-    /* Large close-up cutout (front-right) */
-    .cutout-large {
-      width: 52%;
-      height: 90%;
-      right: 0;
-      bottom: 0;
+    .hero-cutout-2::after {
+      content: "";
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      bottom: -4px;
+      height: 16px;
+      background: radial-gradient(ellipse at center, rgba(11, 10, 12, 0.22) 0%, transparent 72%);
+      z-index: -1;
+    }
+
+    .hero-cutout-3 {
+      right: -4%;
+      height: 92%;
       z-index: 3;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 26px 48px rgba(11, 10, 12, 0.28);
     }
 
-    /* 3. CROSSING MARQUEE RIBBONS */
+    /* 3. MARQUEE (Overlapping bottom of hero photos) */
     .marquee-stage {
       position: relative;
-      padding: 64px 0 84px;
+      margin-top: -42px;
+      padding: 20px 0 68px;
       overflow: hidden;
-      background: var(--white);
+      z-index: 10;
     }
 
     .ribbon {
       position: relative;
       width: 116%;
       left: -8%;
-      padding: 15px 0;
+      padding: 14px 0;
       overflow: hidden;
       user-select: none;
       touch-action: pan-y;
-      will-change: transform;
     }
 
     .ribbon-red {
@@ -632,7 +604,7 @@
       color: var(--white);
       transform: rotate(-4deg);
       z-index: 2;
-      box-shadow: 0 14px 30px rgba(200, 0, 30, 0.24);
+      box-shadow: 0 12px 28px rgba(200, 0, 30, 0.22);
     }
 
     .ribbon-white {
@@ -641,7 +613,7 @@
       border-top: 2px solid var(--black);
       border-bottom: 2px solid var(--black);
       transform: rotate(3deg);
-      margin-top: -12px;
+      margin-top: -10px;
       z-index: 1;
     }
 
@@ -649,11 +621,10 @@
       display: flex;
       width: max-content;
       gap: 36px;
-      font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
       font-weight: 700;
       text-transform: lowercase;
       letter-spacing: -0.02em;
-      will-change: transform;
     }
 
     .ribbon-item {
@@ -671,51 +642,22 @@
       opacity: 0.55;
     }
 
-    /* Stage 1 Preview Placeholders for Sections 7-15 (to be built in Tahap 3-5) */
-    .stage-preview-band {
-      background: var(--black);
-      color: var(--white);
-      padding: 72px 0;
-      text-align: center;
-    }
-
-    .stage-preview-band p {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--gray);
-      margin-top: 12px;
-    }
-
-    /* 4. I THINK ABOUT (Pinned Dark Red-Curtain Section) */
+    /* 4. I THINK ABOUT (All 5 lines visible, NO pin, 0.25s fade) */
     .think-sec {
       position: relative;
       background: var(--black);
       color: var(--white);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
+      padding: 88px 0;
       overflow: hidden;
-      padding: 84px 0;
     }
 
     .think-curtain {
       position: absolute;
       inset: 0;
       background:
-        repeating-linear-gradient(90deg, rgba(200, 0, 30, 0.08) 0 40px, rgba(11, 10, 12, 0.4) 40px 88px),
-        radial-gradient(circle at 75% 40%, rgba(74, 5, 16, 0.75), transparent 60%);
+        repeating-linear-gradient(90deg, rgba(200, 0, 30, 0.08) 0 40px, rgba(11, 10, 12, 0.45) 40px 88px),
+        radial-gradient(circle at 75% 40%, rgba(74, 5, 16, 0.72), transparent 62%);
       pointer-events: none;
-    }
-
-    .think-glow {
-      position: absolute;
-      width: 520px;
-      height: 520px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(200, 0, 30, 0.34) 0%, transparent 68%);
-      pointer-events: none;
-      transform: translate3d(-50%, -50%, 0);
-      will-change: transform;
     }
 
     .think-grid {
@@ -746,34 +688,20 @@
       position: relative;
       display: inline-block;
       width: fit-content;
-      font-family: var(--font-display);
-      font-size: clamp(34px, 5vw, 76px);
+      font-size: clamp(32px, 4.8vw, 72px);
       font-weight: 700;
-      letter-spacing: -0.05em;
+      letter-spacing: -0.045em;
       line-height: 1;
-      color: rgba(244, 245, 247, 0.22);
+      color: rgba(244, 245, 247, 0.24);
       padding: 4px 10px 4px 0;
       cursor: pointer;
-      transition: color 240ms ease;
-    }
-
-    .think-item::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: var(--red);
-      transform: scaleX(0);
-      transform-origin: left center;
-      z-index: -1;
-      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: color 250ms ease, background-color 250ms ease;
     }
 
     .think-item.active {
       color: var(--white);
-    }
-
-    .think-item.active::after {
-      transform: scaleX(1);
+      background: var(--red);
+      padding-left: 10px;
     }
 
     .think-counter-col {
@@ -781,55 +709,88 @@
     }
 
     .think-outline-num {
-      font-size: clamp(96px, 16vw, 220px);
-      font-weight: 800;
+      font-size: clamp(88px, 14vw, 190px);
+      font-weight: 700;
       letter-spacing: -0.06em;
       line-height: 0.85;
       color: transparent;
-      -webkit-text-stroke: 2px rgba(244, 245, 247, 0.3);
-      user-select: none;
+      -webkit-text-stroke: 2px rgba(244, 245, 247, 0.32);
+      transition: opacity 250ms ease;
     }
 
     .think-denom {
       font-family: var(--font-mono);
-      font-size: clamp(1.1rem, 2vw, 1.6rem);
+      font-size: 1.3rem;
       color: rgba(244, 245, 247, 0.45);
       margin-left: 6px;
-      vertical-align: baseline;
     }
 
     .think-desc {
       margin-top: 16px;
       font-size: 0.96rem;
-      color: rgba(244, 245, 247, 0.72);
+      color: rgba(244, 245, 247, 0.78);
       max-width: 34ch;
       margin-left: auto;
+      transition: opacity 250ms ease;
     }
 
-    /* 5. EVERY IDEA / FOLLOWS A THREAD */
+    /* 5. EVERY IDEA / FOLLOWS A THREAD (100vh Studio) */
     .thread-sec {
-      padding: 96px 0;
-      background: var(--white);
       position: relative;
+      min-height: 100vh;
+      background: var(--white);
+      padding: 80px 0 64px;
       overflow: hidden;
-    }
-
-    .thread-pill {
-      display: inline-block;
-      padding: 6px 12px;
-      border-radius: 6px;
-      background: var(--black);
-      color: var(--white);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .thread-stage {
       position: relative;
-      margin-top: 52px;
-      padding: 20px 0;
+      margin-top: 32px;
+      height: clamp(420px, 60vh, 620px);
+      width: 100%;
+    }
+
+    .thread-photo-wrap {
+      position: absolute;
+      z-index: 1;
+    }
+
+    .thread-photo-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .thread-photo-wrap::after {
+      content: "";
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: -4px;
+      height: 14px;
+      background: radial-gradient(ellipse at center, rgba(11, 10, 12, 0.2) 0%, transparent 72%);
+      z-index: -1;
+    }
+
+    .tp-1 {
+      left: 2%;
+      bottom: 8%;
+      width: 32%;
+    }
+
+    .tp-2 {
+      left: 36%;
+      bottom: 2%;
+      width: 28%;
+    }
+
+    .tp-3 {
+      right: 2%;
+      bottom: 16%;
+      width: 24%;
     }
 
     .thread-svg-layer {
@@ -838,63 +799,94 @@
       width: 100%;
       height: 100%;
       z-index: 2;
-      pointer-events: auto;
       touch-action: pan-y;
     }
 
-    .thread-nodes {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(18px, 3vw, 36px);
-      align-items: start;
+    /* Finger grip overlays on top of red thread */
+    .thread-grip {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
     }
 
-    .thread-node:nth-child(2) {
-      margin-top: 48px;
-    }
-
-    .thread-node:nth-child(3) {
-      margin-top: 16px;
-    }
-
-    .thread-photo {
+    .thread-grip img {
       width: 100%;
-      aspect-ratio: 4 / 4.6;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #e5e6ea;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 12px;
-    }
-
-    .thread-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
+      height: auto;
+      display: block;
     }
 
     .thread-label {
-      display: inline-block;
-      padding: 5px 10px;
+      position: absolute;
+      z-index: 5;
+      background: #ffffff;
+      color: var(--black);
+      border: 1px solid rgba(11, 10, 12, 0.14);
       border-radius: 6px;
-      background: var(--black);
-      color: var(--white);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-    }
-
-    .thread-hint {
-      margin-top: 18px;
+      padding: 6px 11px;
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      color: var(--gray);
+      font-weight: 600;
+      max-width: 220px;
+      box-shadow: 0 6px 16px rgba(11, 10, 12, 0.08);
     }
 
-    /* 6. ABOUT + VERLET HANGING ID CARD */
+    .thread-label-sub {
+      display: block;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 0.76rem;
+      color: var(--gray);
+      margin-top: 0;
+      transition: max-height 240ms ease, opacity 240ms ease, margin-top 240ms ease;
+    }
+
+    .thread-label:hover .thread-label-sub,
+    .thread-label.open .thread-label-sub {
+      max-height: 90px;
+      opacity: 1;
+      margin-top: 4px;
+    }
+
+    .tl-1 { left: 4%; top: 10%; }
+    .tl-2 { left: 38%; top: 4%; }
+    .tl-3 { right: 4%; top: 6%; }
+
+    /* Wireframe paper sheets on floor in front of thread-2 */
+    .wf-paper {
+      position: absolute;
+      width: 92px;
+      height: 68px;
+      background: #ffffff;
+      border: 1px solid rgba(11, 10, 12, 0.22);
+      border-radius: 4px;
+      padding: 8px;
+      z-index: 4;
+      touch-action: pan-y;
+      user-select: none;
+      box-shadow: 0 6px 14px rgba(11, 10, 12, 0.1);
+    }
+
+    .wf-paper-1 { left: 38%; bottom: 0; transform: rotate(-7deg); }
+    .wf-paper-2 { left: 46%; bottom: -6px; transform: rotate(9deg); }
+
+    .wf-line {
+      height: 4px;
+      background: rgba(11, 10, 12, 0.18);
+      margin-bottom: 5px;
+      border-radius: 2px;
+    }
+
+    .wf-box {
+      height: 22px;
+      border: 1px dashed rgba(200, 0, 30, 0.45);
+      border-radius: 2px;
+    }
+
+    /* 6. ABOUT + VERLET ID CARD (4:5 idcard.webp + 22px "GG STUDIO" strap) */
     .about-sec {
       padding: 96px 0;
       background: var(--white);
@@ -903,18 +895,15 @@
 
     .about-grid {
       display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: clamp(32px, 5vw, 68px);
+      grid-template-columns: 0.84fr 1.16fr;
+      gap: clamp(32px, 5vw, 64px);
       align-items: center;
     }
 
     .verlet-stage {
       position: relative;
-      height: 520px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
+      height: 510px;
+      overflow: visible;
     }
 
     .verlet-rope-svg {
@@ -930,14 +919,13 @@
       position: absolute;
       top: 0;
       left: 50%;
-      width: 280px;
-      height: 380px;
-      margin-left: -140px;
+      width: 264px;
+      height: 374px;
+      margin-left: -132px;
       z-index: 3;
       perspective: 1100px;
       touch-action: none;
       user-select: none;
-      will-change: transform;
     }
 
     .verlet-card-wrap::before {
@@ -945,13 +933,12 @@
       position: absolute;
       top: -10px;
       left: 50%;
-      width: 34px;
-      height: 14px;
-      margin-left: -17px;
-      background: #1b1a1e;
-      border-radius: 4px;
+      width: 30px;
+      height: 12px;
+      margin-left: -15px;
+      background: var(--black);
+      border-radius: 3px;
       z-index: 5;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
     }
 
     .verlet-card-inner {
@@ -959,7 +946,7 @@
       height: 100%;
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .verlet-card-wrap.flipped .verlet-card-inner {
@@ -970,10 +957,9 @@
       position: absolute;
       inset: 0;
       backface-visibility: hidden;
-      border-radius: 14px;
+      border-radius: 10px;
       overflow: hidden;
-      box-shadow: var(--shadow-lg);
-      padding: 16px;
+      box-shadow: 0 20px 44px rgba(11, 10, 12, 0.18);
       display: flex;
       flex-direction: column;
     }
@@ -981,27 +967,16 @@
     .id-front {
       background: #ffffff;
       border: 1px solid rgba(11, 10, 12, 0.14);
-      justify-content: space-between;
     }
 
-    .id-glare {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.45), transparent 58%);
-      opacity: 0.55;
-      z-index: 4;
-    }
-
-    .id-photo {
+    .id-photo-45 {
       width: 100%;
-      height: 210px;
-      border-radius: 8px;
+      aspect-ratio: 4 / 5;
       overflow: hidden;
-      background: var(--red);
+      background: #e5e6ea;
     }
 
-    .id-photo img {
+    .id-photo-45 img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -1009,37 +984,21 @@
       pointer-events: none;
     }
 
-    .id-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      color: var(--gray);
-      letter-spacing: 0.08em;
-    }
-
-    .id-name {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-    }
-
-    .id-role {
+    .id-front-foot {
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       font-size: 0.78rem;
-      color: var(--gray);
-      font-weight: 600;
-    }
-
-    .id-barcode {
-      height: 22px;
-      background: repeating-linear-gradient(90deg, #0B0A0C 0 2px, transparent 2px 5px, #0B0A0C 5px 8px, transparent 8px 10px, #0B0A0C 10px 11px, transparent 11px 15px);
-      opacity: 0.85;
+      font-weight: 700;
     }
 
     .id-back {
       background: var(--red);
       color: var(--white);
       transform: rotateY(180deg);
-      justify-content: space-between;
       padding: 22px;
+      justify-content: space-between;
     }
 
     .id-back-stats {
@@ -1056,17 +1015,9 @@
       font-size: 0.84rem;
     }
 
-    .verlet-caption {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--gray);
-      letter-spacing: 0.08em;
-      text-align: center;
-    }
-
     .about-copy p {
       margin-top: 18px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: #3a393e;
       line-height: 1.65;
     }
@@ -1075,13 +1026,13 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      margin-top: 24px;
+      margin-top: 22px;
     }
 
     .about-info-item {
       background: #ffffff;
       border: 1px solid rgba(11, 10, 12, 0.1);
-      border-radius: 8px;
+      border-radius: 7px;
       padding: 12px 14px;
     }
 
@@ -1090,7 +1041,7 @@
       font-size: 0.68rem;
       color: var(--red);
       text-transform: uppercase;
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .about-info-val {
@@ -1099,49 +1050,191 @@
       margin-top: 2px;
     }
 
-    @media (max-width: 900px) {
-      .think-grid,
-      .about-grid,
-      .thread-nodes {
-        grid-template-columns: 1fr;
-      }
-
-      .think-counter-col {
-        text-align: left;
-      }
-
-      .think-desc {
-        margin-left: 0;
-      }
-
-      .thread-node:nth-child(2),
-      .thread-node:nth-child(3) {
-        margin-top: 0;
-      }
-
-      .thread-svg-layer {
-        display: none;
-      }
-
-      .about-info-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* 7. WORK FAN ("work with / a reason to exist.") */
-    .work-sec {
+    /* 7. TOOLS ("what's in / my bag?") */
+    .tools-sec {
       padding: 96px 0 88px;
       background: var(--white);
+      border-top: 1px solid rgba(11, 10, 12, 0.08);
       overflow: hidden;
     }
 
-    .work-head-row {
+    .tools-filters {
       display: flex;
       flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .tool-filter-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-btn);
+      border: 1px solid rgba(11, 10, 12, 0.2);
+      background: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--gray);
+    }
+
+    .tool-filter-btn.active {
+      background: var(--black);
+      border-color: var(--black);
+      color: var(--white);
+    }
+
+    .bag-stage {
+      position: relative;
+      height: clamp(500px, 68vh, 660px);
+      margin-top: 28px;
+      display: flex;
       align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 28px;
+      justify-content: center;
+    }
+
+    .bag-wrap {
+      position: relative;
+      width: clamp(260px, 32vw, 480px);
+      aspect-ratio: 1143 / 1600;
+      user-select: none;
+    }
+
+    .bag-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .bag-back { z-index: 1; cursor: pointer; }
+
+    .bag-front {
+      z-index: 3;
+      pointer-events: none;
+      clip-path: polygon(0% 48.5%, 27.4% 48.5%, 53.3% 55.5%, 72.7% 48.5%, 100% 48.5%, 100% 100%, 0% 100%);
+    }
+
+    .bag-label-html {
+      position: absolute;
+      left: 50%;
+      top: 76.3%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      text-align: center;
+      color: var(--white);
+      pointer-events: none;
+      width: 80%;
+    }
+
+    .bag-label-script {
+      font-family: var(--font-script);
+      font-size: clamp(1.5rem, 2.5vw, 2.4rem);
+      line-height: 0.9;
+      display: block;
+    }
+
+    .bag-label-bold {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.25rem, 2.2vw, 2.1rem);
+      letter-spacing: -0.05em;
+      line-height: 0.95;
+      display: block;
+    }
+
+    .bag-label-gg {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: -0.05em;
+      margin-top: 6px;
+      display: inline-block;
+      opacity: 0.9;
+    }
+
+    .bag-icons-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .tool-tile {
+      position: absolute;
+      left: 50%;
+      top: 63.6%;
+      width: 64px;
+      height: 64px;
+      margin-left: -32px;
+      margin-top: -32px;
+      background: #ffffff;
+      border: 1px solid rgba(11, 10, 12, 0.12);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      box-shadow: 0 8px 18px rgba(11, 10, 12, 0.12);
+      pointer-events: auto;
+      touch-action: none;
+      user-select: none;
+      z-index: 2;
+      transition: opacity 220ms ease;
+    }
+
+    .tool-tile.emerged { z-index: 4; }
+    .tool-tile.dimmed { opacity: 0.18; }
+
+    .tool-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: brightness(0);
+      pointer-events: none;
+      transition: filter 180ms ease;
+    }
+
+    .tool-tile:hover img,
+    .tool-tile.active img {
+      filter: none;
+    }
+
+    .tool-text-only {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--black);
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .tool-name-tip {
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease;
+    }
+
+    .tool-tile:hover .tool-name-tip,
+    .tool-tile.active .tool-name-tip {
+      opacity: 1;
+    }
+
+    /* 8. WORK FAN (12 Projects, 7 nearest visible) */
+    .work-sec {
+      padding: 96px 0;
+      background: var(--white);
+      border-top: 1px solid rgba(11, 10, 12, 0.08);
+      overflow: hidden;
     }
 
     .work-controls {
@@ -1150,7 +1243,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-bottom: 34px;
+      margin: 28px 0 32px;
     }
 
     .filter-pills {
@@ -1167,12 +1260,6 @@
       color: var(--gray);
       font-size: 0.82rem;
       font-weight: 600;
-      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
-    }
-
-    .filter-btn:hover {
-      border-color: var(--black);
-      color: var(--black);
     }
 
     .filter-btn.active {
@@ -1186,22 +1273,15 @@
       border-radius: var(--radius-btn);
       border: 1px solid rgba(11, 10, 12, 0.2);
       background: #ffffff;
-      color: var(--black);
       font: inherit;
       font-size: 0.84rem;
       min-width: 240px;
     }
 
-    .search-input:focus {
-      outline: none;
-      border-color: var(--red);
-    }
-
     .fan-stage {
       position: relative;
-      height: 490px;
+      height: 470px;
       width: 100%;
-      perspective: 1400px;
       touch-action: pan-y;
       user-select: none;
       display: flex;
@@ -1211,22 +1291,21 @@
 
     .fan-card {
       position: absolute;
-      width: min(350px, 78vw);
-      height: 430px;
+      width: min(340px, 78vw);
+      height: 420px;
       background: #ffffff;
       border: 1px solid rgba(11, 10, 12, 0.14);
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
-      box-shadow: var(--shadow-lg);
+      box-shadow: 0 18px 40px rgba(11, 10, 12, 0.14);
       display: flex;
       flex-direction: column;
-      will-change: transform, opacity;
       transform-origin: center bottom;
     }
 
     .fan-card-cover {
       width: 100%;
-      height: 195px;
+      height: 190px;
       background: var(--black);
       position: relative;
       overflow: hidden;
@@ -1246,17 +1325,17 @@
       background: var(--red);
       color: var(--white);
       font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 700;
+      font-size: 0.66rem;
+      font-weight: 600;
       padding: 3px 8px;
       border-radius: 5px;
     }
 
     .fan-card-body {
-      padding: 16px 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
       flex: 1;
     }
 
@@ -1267,7 +1346,7 @@
     }
 
     .fan-card-title {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1.25;
@@ -1284,36 +1363,23 @@
       flex: 1;
     }
 
-    .fan-card-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 10px;
-      border-top: 1px solid rgba(11, 10, 12, 0.08);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--red);
-      font-weight: 700;
-    }
-
     .fan-nav-row {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 14px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .fan-arrow-btn {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: var(--radius-btn);
       border: 1px solid rgba(11, 10, 12, 0.22);
       background: #ffffff;
       display: grid;
       place-items: center;
       font-weight: 700;
-      transition: background-color 180ms ease, color 180ms ease;
     }
 
     .fan-arrow-btn:hover {
@@ -1329,7 +1395,7 @@
       text-align: center;
     }
 
-    /* 8. ZERO FLUFF (4 Role Cards) */
+    /* 9. ZERO FLUFF */
     .fluff-sec {
       background: var(--black);
       color: var(--white);
@@ -1339,8 +1405,8 @@
     .fluff-row {
       display: flex;
       gap: 14px;
-      margin-top: 40px;
-      min-height: 420px;
+      margin-top: 38px;
+      min-height: 380px;
     }
 
     .fluff-card {
@@ -1350,7 +1416,7 @@
       overflow: hidden;
       background: #141216;
       border: 1px solid rgba(244, 245, 247, 0.12);
-      transition: flex 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease, border-color 280ms ease;
+      transition: flex 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease, border-color 240ms ease;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -1362,9 +1428,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: top center;
-      opacity: 0.58;
-      transition: opacity 320ms ease, transform 420ms ease;
+      opacity: 0.56;
+      transition: opacity 280ms ease, transform 380ms ease;
     }
 
     .fluff-card::after {
@@ -1375,51 +1440,19 @@
       pointer-events: none;
     }
 
-    .fluff-row:hover .fluff-card {
-      opacity: 0.42;
-    }
-
-    .fluff-row .fluff-card:hover {
-      flex: 1.75;
-      opacity: 1;
-      border-color: var(--red);
-    }
-
+    .fluff-row:hover .fluff-card { opacity: 0.4; }
+    .fluff-row .fluff-card:hover { flex: 1.7; opacity: 1; border-color: var(--red); }
     .fluff-row .fluff-card:hover::after {
-      background: linear-gradient(180deg, rgba(200, 0, 30, 0.18) 0%, rgba(74, 5, 16, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(200, 0, 30, 0.2) 0%, rgba(74, 5, 16, 0.92) 100%);
     }
+    .fluff-row .fluff-card:hover img { opacity: 0.85; transform: scale(1.04); }
 
-    .fluff-row .fluff-card:hover img {
-      opacity: 0.85;
-      transform: scale(1.04);
-    }
+    .fluff-content { position: relative; z-index: 2; padding: 22px; }
+    .fluff-num { font-family: var(--font-mono); font-size: 0.74rem; color: var(--red); font-weight: 600; }
+    .fluff-title { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.04em; margin: 4px 0 6px; }
+    .fluff-desc { font-size: 0.84rem; color: rgba(244, 245, 247, 0.78); }
 
-    .fluff-content {
-      position: relative;
-      z-index: 2;
-      padding: 22px;
-    }
-
-    .fluff-num {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--red);
-      font-weight: 700;
-    }
-
-    .fluff-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      margin: 4px 0 6px;
-    }
-
-    .fluff-desc {
-      font-size: 0.84rem;
-      color: rgba(244, 245, 247, 0.78);
-    }
-
-    /* 9. PROCESS (Horizontal Scroll + Drag Synced) */
+    /* 10. PROCESS (Horizontal scroll + drag, NO pin) */
     .process-sec {
       background: var(--white);
       padding: 96px 0;
@@ -1428,7 +1461,7 @@
     }
 
     .process-viewport {
-      margin-top: 44px;
+      margin-top: 40px;
       overflow: hidden;
       touch-action: pan-y;
       user-select: none;
@@ -1436,9 +1469,8 @@
 
     .process-track {
       display: flex;
-      gap: 28px;
+      gap: 24px;
       width: max-content;
-      will-change: transform;
     }
 
     .process-step-card {
@@ -1453,47 +1485,28 @@
     .process-word {
       font-size: clamp(38px, 4.5vw, 68px);
       font-weight: 700;
-      letter-spacing: -0.06em;
+      letter-spacing: -0.045em;
       line-height: 0.95;
       margin-bottom: 14px;
     }
 
-    .process-word span {
-      color: var(--red);
-    }
+    .process-word span { color: var(--red); }
+    .process-step-num { font-family: var(--font-mono); font-size: 0.74rem; color: var(--red); font-weight: 600; margin-bottom: 6px; }
+    .process-step-card p { font-size: 0.9rem; color: var(--gray); }
 
-    .process-step-num {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--red);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .process-step-card p {
-      font-size: 0.9rem;
-      color: var(--gray);
-    }
-
-    /* 10. SERVICES ACCORDION */
+    /* 11. SERVICES ACCORDION */
     .services-sec {
       background: var(--white);
       padding: 96px 0;
       border-bottom: 1px solid rgba(11, 10, 12, 0.08);
     }
 
-    .acc-list {
-      margin-top: 40px;
-      border-top: 1px solid rgba(11, 10, 12, 0.14);
-    }
-
-    .acc-item {
-      border-bottom: 1px solid rgba(11, 10, 12, 0.14);
-    }
+    .acc-list { margin-top: 40px; border-top: 1px solid rgba(11, 10, 12, 0.14); }
+    .acc-item { border-bottom: 1px solid rgba(11, 10, 12, 0.14); }
 
     .acc-trigger {
       width: 100%;
-      padding: 26px 0;
+      padding: 24px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1502,24 +1515,22 @@
     }
 
     .acc-title {
-      font-size: clamp(26px, 3.8vw, 54px);
+      font-size: clamp(26px, 3.8vw, 52px);
       font-weight: 700;
-      letter-spacing: -0.05em;
+      letter-spacing: -0.045em;
       line-height: 1;
-      transition: color 200ms ease;
+      transition: color 180ms ease;
     }
 
     .acc-item:hover .acc-title,
-    .acc-item.open .acc-title {
-      color: var(--red);
-    }
+    .acc-item.open .acc-title { color: var(--red); }
 
     .acc-plus {
       width: 28px;
       height: 28px;
       position: relative;
       flex-shrink: 0;
-      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .acc-plus::before,
@@ -1532,36 +1543,21 @@
       transform: translate(-50%, -50%);
     }
 
-    .acc-plus::before {
-      width: 20px;
-      height: 2px;
-    }
-
-    .acc-plus::after {
-      width: 2px;
-      height: 20px;
-    }
+    .acc-plus::before { width: 20px; height: 2px; }
+    .acc-plus::after { width: 2px; height: 20px; }
 
     .acc-item:hover .acc-plus,
-    .acc-item.open .acc-plus {
-      transform: rotate(45deg);
-      color: var(--red);
-    }
+    .acc-item.open .acc-plus { transform: rotate(45deg); color: var(--red); }
 
     .acc-panel {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .acc-item:hover .acc-panel,
-    .acc-item.open .acc-panel {
-      grid-template-rows: 1fr;
-    }
-
-    .acc-panel-inner {
-      overflow: hidden;
-    }
+    .acc-item.open .acc-panel { grid-template-rows: 1fr; }
+    .acc-panel-inner { overflow: hidden; }
 
     .acc-body {
       padding: 0 0 24px;
@@ -1573,12 +1569,7 @@
       font-size: 0.94rem;
     }
 
-    .acc-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+    .acc-tags { display: flex; flex-wrap: wrap; gap: 8px; }
     .acc-tag {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -1588,7 +1579,7 @@
       color: var(--black);
     }
 
-    /* 11. KOLABORASI (Full Red + Spring Paper) */
+    /* 12. KOLABORASI */
     .collab-sec {
       background: var(--red);
       color: var(--white);
@@ -1603,23 +1594,9 @@
       align-items: center;
     }
 
-    .collab-group {
-      margin-top: 24px;
-    }
-
-    .collab-label {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      opacity: 0.85;
-      margin-bottom: 10px;
-    }
-
-    .collab-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .collab-group { margin-top: 24px; }
+    .collab-label { font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; opacity: 0.85; margin-bottom: 10px; }
+    .collab-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .collab-choice {
       padding: 9px 15px;
@@ -1628,82 +1605,35 @@
       font-size: 0.84rem;
       font-weight: 600;
       color: var(--white);
-      transition: background-color 180ms ease, color 180ms ease;
     }
 
-    .collab-choice.active {
-      background: var(--black);
-      border-color: var(--black);
-    }
+    .collab-choice.active { background: var(--black); border-color: var(--black); }
 
     .spring-paper {
       background: var(--white);
       color: var(--black);
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 32px 28px;
-      box-shadow: 0 28px 60px rgba(11, 10, 12, 0.34);
+      box-shadow: 0 24px 50px rgba(11, 10, 12, 0.3);
       transform: rotate(2.5deg);
       touch-action: none;
       user-select: none;
-      will-change: transform;
     }
 
-    .paper-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--red);
-      font-weight: 700;
-    }
+    .paper-title { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.04em; margin: 6px 0 12px; line-height: 1.05; }
+    .paper-desc { font-size: 0.92rem; color: var(--gray); margin-bottom: 22px; }
 
-    .paper-title {
-      font-size: 1.7rem;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      margin: 8px 0 12px;
-      line-height: 1.05;
-    }
-
-    .paper-desc {
-      font-size: 0.92rem;
-      color: var(--gray);
-      margin-bottom: 22px;
-    }
-
-    /* 12. SERTIFIKAT (Count-up + Pin Board + Lightbox) */
-    .certs-sec {
-      background: var(--white);
-      padding: 96px 0;
-    }
-
-    .certs-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 34px;
-    }
-
-    .cert-count-wrap {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-    }
-
-    .cert-big-num {
-      font-size: clamp(48px, 6vw, 88px);
-      font-weight: 700;
-      letter-spacing: -0.06em;
-      line-height: 0.9;
-      color: var(--red);
-    }
+    /* 13. SERTIFIKAT (Count-up + Pin Board) */
+    .certs-sec { background: var(--white); padding: 96px 0; }
+    .certs-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 34px; }
+    .cert-big-num { font-size: clamp(48px, 6vw, 88px); font-weight: 700; letter-spacing: -0.06em; line-height: 0.9; color: var(--red); }
 
     .pin-board {
       position: relative;
       min-height: 760px;
       background: #e9eaee;
       border: 1px solid rgba(11, 10, 12, 0.12);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 24px;
       overflow: hidden;
     }
@@ -1713,12 +1643,11 @@
       width: 240px;
       background: #ffffff;
       border: 1px solid rgba(11, 10, 12, 0.14);
-      border-radius: 8px;
+      border-radius: 7px;
       padding: 10px 10px 14px;
-      box-shadow: 0 12px 26px rgba(11, 10, 12, 0.14);
+      box-shadow: 0 10px 22px rgba(11, 10, 12, 0.12);
       touch-action: none;
       user-select: none;
-      will-change: transform;
     }
 
     .pin-head {
@@ -1730,61 +1659,18 @@
       margin-left: -8px;
       border-radius: 50%;
       background: var(--red);
-      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
       border: 2px solid #fff;
     }
 
-    .pin-thumb {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background: #111;
-      border-radius: 5px;
-      overflow: hidden;
-      margin-bottom: 8px;
-    }
+    .pin-thumb { width: 100%; aspect-ratio: 16 / 10; background: #111; border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+    .pin-thumb img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .pin-meta { font-family: var(--font-mono); font-size: 0.64rem; color: var(--red); font-weight: 600; }
+    .pin-title { font-size: 0.82rem; font-weight: 700; line-height: 1.25; margin-top: 2px; }
 
-    .pin-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      pointer-events: none;
-    }
-
-    .pin-meta {
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      color: var(--red);
-      font-weight: 700;
-    }
-
-    .pin-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      line-height: 1.25;
-      margin-top: 2px;
-    }
-
-    /* 13. PINTU MERAH (3D Interactive Door) */
-    .door-sec {
-      background: var(--black);
-      color: var(--white);
-      padding: 104px 0;
-      overflow: hidden;
-    }
-
-    .door-grid {
-      display: grid;
-      grid-template-columns: 1fr 0.9fr;
-      gap: 44px;
-      align-items: center;
-    }
-
-    .door-room {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      perspective: 1200px;
-    }
+    /* 14. PINTU MERAH */
+    .door-sec { background: var(--black); color: var(--white); padding: 96px 0; overflow: hidden; }
+    .door-grid { display: grid; grid-template-columns: 1fr 0.9fr; gap: 44px; align-items: center; }
+    .door-room { display: flex; flex-direction: column; align-items: center; perspective: 1200px; }
 
     .door-frame-3d {
       width: 240px;
@@ -1793,9 +1679,6 @@
       border: 4px solid #242126;
       border-bottom: none;
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .door-leaf {
@@ -1811,67 +1694,55 @@
       padding-right: 18px;
       touch-action: none;
       user-select: none;
-      will-change: transform;
     }
 
-    .door-knob {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--white);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-    }
+    .door-knob { width: 14px; height: 14px; border-radius: 50%; background: var(--white); }
 
-    /* 14. KONTAK */
+    /* 15. KONTAK (contact.png left bottom-aligned on dark-red glow) */
     .contact-sec {
-      background: var(--black);
+      background: var(--dark-red);
       color: var(--white);
-      padding: 84px 0 96px;
-      border-top: 1px solid rgba(244, 245, 247, 0.1);
+      padding: 84px 0 0;
+      position: relative;
+      overflow: hidden;
     }
 
     .contact-grid {
       display: grid;
       grid-template-columns: 0.85fr 1.15fr;
       gap: 44px;
-      align-items: center;
+      align-items: end;
     }
 
-    .contact-red-photo {
+    .contact-photo-wrap {
       position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      aspect-ratio: 4 / 4.6;
-      background: var(--dark-red);
-      box-shadow: 0 24px 60px rgba(200, 0, 30, 0.28);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
     }
 
-    .contact-red-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      mix-blend-mode: luminosity;
-      opacity: 0.88;
-    }
-
-    .contact-red-photo::after {
+    .contact-photo-wrap::before {
       content: "";
       position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(200, 0, 30, 0.24), rgba(74, 5, 16, 0.72));
-      pointer-events: none;
+      inset: 15% 10% 0 10%;
+      background: radial-gradient(circle at 50% 45%, rgba(200, 0, 30, 0.72), transparent 70%);
+      z-index: 0;
     }
 
-    .contact-rows {
-      display: grid;
-      gap: 10px;
-      margin-top: 26px;
+    .contact-photo-wrap img {
+      position: relative;
+      z-index: 1;
+      max-height: 520px;
+      width: auto;
+      display: block;
     }
+
+    .contact-info-col { padding-bottom: 84px; }
+    .contact-rows { display: grid; gap: 10px; margin-top: 26px; }
 
     .contact-row {
-      background: #141216;
-      border: 1px solid rgba(244, 245, 247, 0.14);
+      background: rgba(11, 10, 12, 0.55);
+      border: 1px solid rgba(244, 245, 247, 0.16);
       border-radius: var(--radius-btn);
       padding: 13px 16px;
       display: flex;
@@ -1880,24 +1751,14 @@
       gap: 12px;
     }
 
-    .contact-row-label {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--red);
-      text-transform: uppercase;
-    }
+    .contact-row-label { font-family: var(--font-mono); font-size: 0.68rem; color: #ff8fa0; text-transform: uppercase; }
+    .contact-row-val { font-size: 0.9rem; font-weight: 600; }
 
-    .contact-row-val {
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    /* 15. FOOTER WITH BOUNCING RED DOT */
+    /* 16. FOOTER */
     .site-footer {
-      position: relative;
       background: var(--white);
       color: var(--black);
-      padding: 56px 0 28px;
+      padding: 48px 0 28px;
       overflow: hidden;
       border-top: 1px solid rgba(11, 10, 12, 0.1);
     }
@@ -1915,35 +1776,19 @@
 
     .footer-giant {
       font-size: clamp(96px, 24vw, 310px);
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: -0.07em;
       line-height: 0.82;
       user-select: none;
-      display: inline-block;
     }
 
-    .footer-ball {
-      position: absolute;
-      width: clamp(28px, 5vw, 64px);
-      height: clamp(28px, 5vw, 64px);
-      background: var(--red);
-      border-radius: 6px;
-      bottom: 36px;
-      left: 340px;
-      touch-action: none;
-      user-select: none;
-      will-change: transform;
-      box-shadow: 0 10px 24px rgba(200, 0, 30, 0.35);
-    }
-
-    /* Modal & Lightbox */
+    /* Modals */
     .modal-backdrop,
     .lightbox-backdrop {
       position: fixed;
       inset: 0;
       z-index: 150;
-      background: rgba(11, 10, 12, 0.82);
-      backdrop-filter: blur(8px);
+      background: rgba(11, 10, 12, 0.84);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1951,26 +1796,24 @@
     }
 
     .modal-backdrop.open,
-    .lightbox-backdrop.open {
-      display: flex;
-    }
+    .lightbox-backdrop.open { display: flex; }
 
     .modal-dialog {
       width: 100%;
-      max-width: 660px;
+      max-width: 640px;
       max-height: 88vh;
       overflow-y: auto;
       background: var(--white);
       color: var(--black);
-      border-radius: 12px;
-      padding: 28px;
+      border-radius: 10px;
+      padding: 26px;
       position: relative;
     }
 
     .modal-close {
       position: absolute;
-      top: 16px;
-      right: 16px;
+      top: 14px;
+      right: 14px;
       width: 34px;
       height: 34px;
       border-radius: var(--radius-btn);
@@ -1980,20 +1823,15 @@
     }
 
     .lightbox-stage {
-      position: relative;
       max-width: 90vw;
-      max-height: 82vh;
+      max-height: 80vh;
       overflow: hidden;
-      border-radius: 10px;
+      border-radius: 8px;
       background: #141216;
       touch-action: none;
     }
 
-    .lightbox-stage img {
-      max-height: 76vh;
-      transform-origin: center center;
-      will-change: transform;
-    }
+    .lightbox-stage img { max-height: 76vh; }
 
     .lightbox-controls {
       position: fixed;
@@ -2005,57 +1843,59 @@
       z-index: 155;
     }
 
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 160;
-      padding: 10px 18px;
-      border-radius: var(--radius-btn);
-      background: var(--black);
-      color: var(--white);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: opacity 180ms ease, transform 180ms ease;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 900px) {
+    /* MOBILE 390px */
+    @media (max-width: 960px) {
+      .about-grid,
       .collab-grid,
       .door-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
+      .contact-grid { grid-template-columns: 1fr; }
 
-      .fluff-row {
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        padding-bottom: 12px;
-      }
+      .fluff-row { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+      .fluff-card { min-width: 250px; scroll-snap-align: start; }
 
-      .fluff-card {
-        min-width: 260px;
-        scroll-snap-align: start;
-      }
-
-      .process-track {
-        flex-direction: column;
-        width: 100%;
-      }
-
-      .process-step-card {
-        width: 100%;
-      }
+      .process-track { flex-direction: column; width: 100%; }
+      .process-step-card { width: 100%; }
+      .contact-info-col { padding-bottom: 48px; }
     }
 
     @media (max-width: 720px) {
+      .thread-sec { min-height: auto; padding: 64px 0; }
+      .thread-stage { height: 560px; }
+      .tp-1 { width: 44%; left: 2%; top: 10%; bottom: auto; }
+      .tp-2 { width: 44%; right: 2%; left: auto; top: 38%; bottom: auto; }
+      .tp-3 { width: 42%; left: 4%; bottom: 4%; top: auto; right: auto; }
+      .tl-1 { right: 4%; left: auto; top: 12%; }
+      .tl-2 { left: 4%; top: 44%; }
+      .tl-3 { right: 4%; bottom: 10%; top: auto; }
+      .wf-paper { display: none; }
+
+      .bag-stage {
+        height: auto;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .bag-icons-layer {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        width: 100%;
+        order: -1;
+      }
+
+      .tool-tile {
+        position: relative;
+        left: auto;
+        top: auto;
+        margin: 0 auto;
+        width: 46px;
+        height: 46px;
+        padding: 8px;
+        transform: none !important;
+      }
+
       .pin-board {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -2071,112 +1911,35 @@
       }
     }
 
-    /* Draggable Black Capsule Music Player */
-    .music-capsule {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      z-index: 85;
-      background: var(--black);
-      color: var(--white);
-      border: 1px solid rgba(244, 245, 247, 0.16);
-      border-radius: 12px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      box-shadow: var(--shadow-lg);
-      touch-action: none;
-      user-select: none;
-      will-change: transform;
-      min-width: 268px;
-    }
+    @media (max-width: 960px) {
+      .hero-sec {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
 
-    .vinyl-disc {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: radial-gradient(circle at center, var(--red) 0 5px, #111 5px 6px, #242426 7px, #111 10px, #222 14px, #0B0A0C 19px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      flex-shrink: 0;
-      touch-action: none;
-      will-change: transform;
-    }
+      .hero-left {
+        padding: 40px 24px 32px;
+      }
 
-    .music-meta {
-      flex: 1;
-      min-width: 0;
-    }
+      .hero-right {
+        height: 430px;
+        min-height: 430px;
+      }
 
-    .music-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 5px;
-    }
-
-    .music-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .music-time {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--gray);
-      flex-shrink: 0;
-    }
-
-    .music-progress-hit {
-      height: 14px;
-      display: flex;
-      align-items: center;
-      touch-action: none;
-    }
-
-    .music-progress-track {
-      width: 100%;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.16);
-      border-radius: 2px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .music-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--red);
-      pointer-events: none;
-    }
-
-    .music-play-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: var(--radius-btn);
-      background: var(--red);
-      color: var(--white);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      font-size: 0.76rem;
-    }
-
-    @media (max-width: 900px) {
-      .hero-grid {
+      .think-grid {
         grid-template-columns: 1fr;
       }
 
-      .hero-cutouts {
-        height: 380px;
+      .think-counter-col {
+        text-align: left;
+      }
+
+      .think-desc {
+        margin-left: 0;
       }
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
       .nav-links,
       .nav-cta {
         display: none;
@@ -2185,11 +1948,6 @@
       .nav-burger {
         display: grid;
       }
-
-      .music-capsule {
-        min-width: 230px;
-        padding: 8px 12px;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2197,11 +1955,6 @@
         animation-duration: 0.001ms !important;
         transition-duration: 0.001ms !important;
       }
-    }
-
-    body.simple-mode * {
-      animation: none !important;
-      transition: none !important;
     }
   </style>
 </head>
@@ -2215,31 +1968,24 @@
     </svg>
     <svg class="cur-hand-open" width="26" height="26" viewBox="0 0 24 24" fill="#FF5C93" stroke="#0B0A0C"
       stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10.5V5a2 2 0 0 0-4 0v9l-1.5-1.5a2 2 0 0 0-2.8 2.8l4.8 4.8A4 4 0 0 0 9.3 21H15a5 5 0 0 0 5-5v-5a2 2 0 0 0-2-2z" />
+      <path
+        d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10.5V5a2 2 0 0 0-4 0v9l-1.5-1.5a2 2 0 0 0-2.8 2.8l4.8 4.8A4 4 0 0 0 9.3 21H15a5 5 0 0 0 5-5v-5a2 2 0 0 0-2-2z" />
     </svg>
     <svg class="cur-hand-grab" width="24" height="24" viewBox="0 0 24 24" fill="#FF5C93" stroke="#0B0A0C"
       stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M18 11a2 2 0 0 0-2 2v-1a2 2 0 0 0-4 0v-1a2 2 0 0 0-4 0v1a2 2 0 0 0-4 0v4a5 5 0 0 0 5 5h4a5 5 0 0 0 5-5v-5a2 2 0 0 0-2-2z" />
+      <path
+        d="M18 11a2 2 0 0 0-2 2v-1a2 2 0 0 0-4 0v-1a2 2 0 0 0-4 0v1a2 2 0 0 0-4 0v4a5 5 0 0 0 5 5h4a5 5 0 0 0 5-5v-5a2 2 0 0 0-2-2z" />
     </svg>
   </div>
 
-  <!-- Right-Edge SVG Red Thread -->
-  <svg class="red-thread-rail" id="threadRail" viewBox="0 0 48 1000" preserveAspectRatio="none" aria-hidden="true">
-    <path id="redThreadPath" d="M 24 0 L 24 1000" fill="none" stroke="#C8001E" stroke-width="2"
-      stroke-linecap="round" />
-  </svg>
-
-  <!-- 1. INTRO SCREEN -->
+  <!-- 1. INTRO SCREEN (Single button: "open the studio") -->
   <div class="intro-screen" id="introScreen" role="dialog" aria-label="Studio Introduction">
     <div class="intro-logo gg-mark">GG<span class="gg-dot-sq"></span></div>
     <p class="intro-tagline">interfaces that feel effortless.</p>
     <div class="intro-sig-wrap">
       <span class="intro-sig-text">Glory Gratia</span>
     </div>
-    <div class="intro-actions">
-      <button type="button" class="btn btn-dark" id="enterStudioBtn" data-magnetic>enter the studio</button>
-      <button type="button" class="btn btn-outline" id="simpleModeBtn" data-magnetic>simple mode</button>
-    </div>
+    <button type="button" class="btn btn-dark" id="openStudioBtn">open the studio</button>
   </div>
   <div class="red-sweep-curtain" id="redSweep" aria-hidden="true"></div>
 
@@ -2255,6 +2001,7 @@
         <ul class="nav-links">
           <li><a href="#work">Work</a></li>
           <li><a href="#about">About</a></li>
+          <li><a href="#tools">Tools</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#process">Process</a></li>
           <li><a href="#certificates">Certificates</a></li>
@@ -2262,8 +2009,8 @@
       </nav>
 
       <div class="nav-right">
-        <button type="button" class="nav-sound-btn" id="navSoundBtn">Sound: Off</button>
-        <a href="#contact" class="btn btn-red nav-cta" data-magnetic>work with me</a>
+        <button type="button" class="nav-sound-btn" id="navSoundBtn" aria-label="Play or pause background music">play</button>
+        <a href="#contact" class="btn btn-red nav-cta">work with me</a>
         <button type="button" class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M4 7h16M4 12h16M4 17h16" />
@@ -2277,6 +2024,7 @@
     <ul>
       <li><a href="#work">Work</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#tools">Tools</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#process">Process</a></li>
       <li><a href="#certificates">Certificates</a></li>
@@ -2287,59 +2035,54 @@
   <main id="top">
     <!-- 2. HERO -->
     <section class="hero-sec" data-theme-sec="light">
-      <div class="container hero-grid">
-        <div>
-          <div class="hero-badge">
-            <span class="hero-badge-dot"></span>
-            <span>UI / UX Designer Intern &bull; Institut Teknologi Del</span>
-          </div>
-
-          <h1 class="ed-title">
-            interfaces that
-            <span class="line-2">feel effortless.</span>
-          </h1>
-
-          <p class="hero-sub">
-            <strong>Glory Gratia Geraldine</strong> &mdash; Final-year D3 Information Technology student crafting
-            user-centered wireframes, interactive Figma prototypes, and AI-assisted digital experiences.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-red" data-magnetic>work with me</a>
-            <a href="#work" class="btn btn-outline" data-magnetic>see the work</a>
-          </div>
-
-          <div class="hero-sig-row">
-            <span class="signature">Glory Gratia</span>
-            <div class="hero-socials">
-              <a href="https://github.com/glory2107" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a href="https://www.linkedin.com/in/glory-gratia-875221330/" target="_blank"
-                rel="noopener noreferrer">LinkedIn</a>
-              <a href="https://pin.it/5k7GMB7Fj" target="_blank" rel="noopener noreferrer">Pinterest</a>
-            </div>
-          </div>
+      <div class="hero-left">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span>UI / UX Designer Intern &bull; Institut Teknologi Del</span>
         </div>
 
-        <div class="hero-cutouts" id="heroCutouts">
-          <div class="cutout-layer cutout-small" data-depth="6">
-            <img src="assets/about-portrait.jpg" alt="Glory Gratia standing portrait"
-              onerror="this.src='https://avatars.githubusercontent.com/u/194934091?v=4';" />
+        <h1 class="ed-title">
+          interfaces that
+          <span class="line-2">feel effortless.</span>
+        </h1>
+
+        <p class="hero-sub">
+          <strong>Glory Gratia Geraldine</strong> &mdash; Final-year D3 Information Technology student crafting
+          user-centered wireframes, interactive Figma prototypes, and AI-assisted digital experiences.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-red">work with me</a>
+          <a href="#work" class="btn btn-outline">see the work</a>
+        </div>
+
+        <div class="hero-sig-row">
+          <span class="signature">Glory Gratia</span>
+          <div class="hero-socials">
+            <a href="https://github.com/glory2107" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/glory-gratia-875221330/" target="_blank"
+              rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://pin.it/5k7GMB7Fj" target="_blank" rel="noopener noreferrer">Pinterest</a>
           </div>
-          <div class="cutout-layer cutout-medium" data-depth="14">
-            <img src="assets/profile.jpeg" alt="Glory Gratia editorial portrait"
-              onerror="this.src='https://avatars.githubusercontent.com/u/194934091?v=4';" />
-          </div>
-          <div class="cutout-layer cutout-large" data-depth="26">
-            <img src="assets/about-portrait.jpg" alt="Glory Gratia close-up portrait"
-              onerror="this.src='https://avatars.githubusercontent.com/u/194934091?v=4';" />
-          </div>
+        </div>
+      </div>
+
+      <div class="hero-right" id="heroRight">
+        <div class="hero-cutout hero-cutout-1" data-depth="6">
+          <img src="assets/me/hero-1.webp" width="451" height="1234" alt="Glory Gratia standing" />
+        </div>
+        <div class="hero-cutout hero-cutout-2" data-depth="14">
+          <img src="assets/me/hero-2.webp" width="620" height="1072" alt="Glory Gratia seated in red chair" />
+        </div>
+        <div class="hero-cutout hero-cutout-3" data-depth="26">
+          <img src="assets/me/hero-3.webp" width="946" height="1213" alt="Glory Gratia portrait close-up" />
         </div>
       </div>
     </section>
 
-    <!-- 3. CROSSING MARQUEE RIBBONS -->
-    <section class="marquee-stage" data-theme-sec="light" aria-label="Capabilities marquee">
-      <div class="ribbon ribbon-red" id="ribbonRed" data-draggable>
+    <!-- 3. MARQUEE -->
+    <section class="marquee-stage" id="marqueeStage" data-theme-sec="light" aria-label="Capabilities marquee">
+      <div class="ribbon ribbon-red" id="ribbonRed" data-draggable aria-label="Draggable capabilities ribbon">
         <div class="ribbon-track" id="trackRed">
           <span class="ribbon-item">ui/ux design <span class="ribbon-sep"></span> figma prototyping <span
               class="ribbon-sep"></span> design systems <span class="ribbon-sep"></span> user research <span
@@ -2353,7 +2096,7 @@
         </div>
       </div>
 
-      <div class="ribbon ribbon-white" id="ribbonWhite" data-draggable>
+      <div class="ribbon ribbon-white" id="ribbonWhite" data-draggable aria-label="Draggable projects ribbon">
         <div class="ribbon-track" id="trackWhite">
           <span class="ribbon-item">reloop itcc 2026 <span class="ribbon-sep"></span> laporkota <span
               class="ribbon-sep"></span> project pam <span class="ribbon-sep"></span> sajitepat <span
@@ -2368,26 +2111,26 @@
       </div>
     </section>
 
-    <!-- 4. I THINK ABOUT (Pinned Dark Red-Curtain Section) -->
+    <!-- 4. I THINK ABOUT (All 5 lines visible, no pin) -->
     <section class="think-sec" id="thinkSec" data-theme-sec="dark">
       <div class="think-curtain" aria-hidden="true"></div>
-      <div class="think-glow" id="thinkGlow" aria-hidden="true"></div>
       <div class="container think-grid">
         <div>
           <div class="think-kicker">I think about</div>
           <ul class="think-list" id="thinkList">
-            <li class="think-item active" data-num="01"
+            <li class="think-item active" tabindex="0" data-num="01"
               data-desc="Every screen begins with empathy for the person actually using it.">the user.</li>
-            <li class="think-item" data-num="02"
+            <li class="think-item" tabindex="0" data-num="02"
               data-desc="Framing real friction before jumping into pixels or layouts.">the problem.</li>
-            <li class="think-item" data-num="03"
+            <li class="think-item" tabindex="0" data-num="03"
               data-desc="Structuring clear information hierarchy and intuitive user flows.">the wireframe.</li>
-            <li class="think-item" data-num="04"
+            <li class="think-item" tabindex="0" data-num="04"
               data-desc="Building clickable Figma prototypes ready for testing and handoff.">the prototype.</li>
-            <li class="think-item" data-num="05"
+            <li class="think-item" tabindex="0" data-num="05"
               data-desc="Delivering products that feel seamless from first tap to final action.">the experience.</li>
           </ul>
         </div>
+
         <div class="think-counter-col">
           <div><span class="think-outline-num" id="thinkOutlineNum">01</span><span class="think-denom">/ 05</span></div>
           <p class="think-desc" id="thinkDesc">Every screen begins with empathy for the person actually using it.</p>
@@ -2398,43 +2141,66 @@
     <!-- 5. EVERY IDEA / FOLLOWS A THREAD -->
     <section class="thread-sec" id="threadSec" data-theme-sec="light">
       <div class="container">
-        <span class="thread-pill">follow the thread</span>
         <h2 class="ed-title">
           every idea
           <span class="line-2">follows a thread.</span>
         </h2>
 
         <div class="thread-stage" id="threadStage">
-          <svg class="thread-svg-layer" id="threadSvg" viewBox="0 0 1000 420" preserveAspectRatio="none"
-            data-draggable aria-label="Interactive red string connecting studio photos">
-            <path id="ideaThreadPath" d="M 160 190 Q 330 260 500 230 Q 670 200 840 200" fill="none" stroke="#C8001E"
-              stroke-width="3" stroke-linecap="round" />
+          <div class="thread-photo-wrap tp-1" id="tp1">
+            <img src="assets/me/thread-1.webp" width="804" height="785" loading="lazy" alt="Glory Gratia — the researcher" />
+          </div>
+          <div class="thread-photo-wrap tp-2" id="tp2">
+            <img src="assets/me/thread-2.webp" width="669" height="804" loading="lazy" alt="Glory Gratia — the designer" />
+          </div>
+          <div class="thread-photo-wrap tp-3" id="tp3">
+            <img src="assets/me/thread-3.webp" width="533" height="1102" loading="lazy" alt="Glory Gratia — the builder" />
+          </div>
+
+          <svg class="thread-svg-layer" id="threadSvg" data-draggable aria-label="Interactive red thread connecting studio portraits">
+            <path id="ideaThreadPath" d="M 0 180 L 1000 180" fill="none" stroke="#C8001E" stroke-width="6"
+              stroke-linecap="round" stroke-linejoin="round" />
           </svg>
 
-          <div class="thread-nodes">
-            <article class="thread-node">
-              <div class="thread-photo">
-                <img src="assets/about-portrait.jpg" alt="Glory Gratia — the researcher"
-                  onerror="this.src='https://avatars.githubusercontent.com/u/194934091?v=4';" />
-              </div>
-              <span class="thread-label">the researcher</span>
-            </article>
-            <article class="thread-node">
-              <div class="thread-photo">
-                <img src="assets/profile.jpeg" alt="Glory Gratia — the designer"
-                  onerror="this.src='https://avatars.githubusercontent.com/u/194934091?v=4';" />
-              </div>
-              <span class="thread-label">the designer</span>
-            </article>
-            <article class="thread-node">
-              <div class="thread-photo">
-                <img src="assets/about-portrait.jpg" alt="Glory Gratia — the builder"
-                  onerror="this.src='https://avatars.githubusercontent.com/u/194934091?v=4';" />
-              </div>
-              <span class="thread-label">the builder</span>
-            </article>
+          <!-- Finger grip overlays (converted coordinates from original image) -->
+          <div class="thread-photo-wrap tp-1 thread-grip" style="clip-path: circle(22px at 90.3% 21.8%);">
+            <img src="assets/me/thread-1.webp" width="804" height="785" loading="lazy" alt="" aria-hidden="true" />
           </div>
-          <div class="thread-hint">PULL &amp; RELEASE THE RED STRING</div>
+          <div class="thread-photo-wrap tp-2 thread-grip" style="clip-path: circle(20px at 15.8% 73.4%);">
+            <img src="assets/me/thread-2.webp" width="669" height="804" loading="lazy" alt="" aria-hidden="true" />
+          </div>
+          <div class="thread-photo-wrap tp-2 thread-grip" style="clip-path: circle(20px at 91.4% 65.6%);">
+            <img src="assets/me/thread-2.webp" width="669" height="804" loading="lazy" alt="" aria-hidden="true" />
+          </div>
+          <div class="thread-photo-wrap tp-3 thread-grip" style="clip-path: circle(20px at 20.7% 49.4%);">
+            <img src="assets/me/thread-3.webp" width="533" height="1102" loading="lazy" alt="" aria-hidden="true" />
+          </div>
+
+          <!-- Labels with original text on hover/tap -->
+          <div class="thread-label tl-1" tabindex="0">
+            01 the researcher
+            <span class="thread-label-sub">Design thinking, user surveys &amp; framing real friction before opening Figma.</span>
+          </div>
+          <div class="thread-label tl-2" tabindex="0">
+            02 the designer
+            <span class="thread-label-sub">Wireframes, mockups, FigJam flows &amp; reusable Figma design systems.</span>
+          </div>
+          <div class="thread-label tl-3" tabindex="0">
+            03 the builder
+            <span class="thread-label-sub">Interactive prototypes, HTML/CSS/JS, Python &amp; AI-assisted web builds.</span>
+          </div>
+
+          <!-- Draggable CSS wireframe papers -->
+          <div class="wf-paper wf-paper-1" data-draggable aria-label="Draggable wireframe sketch 1">
+            <div class="wf-line" style="width:65%;"></div>
+            <div class="wf-line" style="width:45%;"></div>
+            <div class="wf-box"></div>
+          </div>
+          <div class="wf-paper wf-paper-2" data-draggable aria-label="Draggable wireframe sketch 2">
+            <div class="wf-line" style="width:80%;"></div>
+            <div class="wf-box"></div>
+            <div class="wf-line" style="width:50%; margin-top:5px;"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -2444,47 +2210,46 @@
       <div class="container about-grid">
         <div class="verlet-stage" id="verletStage">
           <svg class="verlet-rope-svg" id="verletRopeSvg" aria-hidden="true">
-            <path id="verletRopePath" d="M 180 0 L 180 140" fill="none" stroke="#C8001E" stroke-width="5"
+            <defs>
+              <pattern id="strapPat" width="22" height="64" patternUnits="userSpaceOnUse">
+                <rect width="22" height="64" fill="#C8001E" />
+                <text x="11" y="32" fill="#F4F5F7" font-family="Host Grotesk, sans-serif" font-size="7.5"
+                  font-weight="700" text-anchor="middle" transform="rotate(-90 11 32)">GG STUDIO</text>
+              </pattern>
+            </defs>
+            <path id="verletRopePath" d="M 180 0 L 180 120" fill="none" stroke="url(#strapPat)" stroke-width="22"
               stroke-linecap="round" />
           </svg>
 
           <div class="verlet-card-wrap" id="verletCard" data-draggable role="button" tabindex="0"
-            aria-label="Drag, throw, or tap to flip Glory Gratia ID Card">
+            aria-label="Draggable and flippable Glory Gratia ID Card">
             <div class="verlet-card-inner">
               <div class="id-face id-front">
-                <div class="id-glare" id="idGlare"></div>
-                <div class="id-photo">
-                  <img src="assets/profile.jpeg" alt="Glory Gratia Geraldine"
-                    onerror="this.src='https://avatars.githubusercontent.com/u/194934091?v=4';" />
+                <div class="id-photo-45">
+                  <img src="assets/me/idcard.webp" width="900" height="1200" loading="lazy"
+                    alt="Glory Gratia Geraldine in campus almamater" />
                 </div>
-                <div>
-                  <div class="id-kicker">GG. STUDIO &bull; ALL ACCESS PASS</div>
-                  <div class="id-name">Glory Gratia</div>
-                  <div class="id-role">UI/UX Designer &bull; D3 IT Student</div>
+                <div class="id-front-foot">
+                  <span>Glory Gratia</span>
+                  <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--red);">IT DEL</span>
                 </div>
-                <div class="id-barcode" aria-hidden="true"></div>
               </div>
 
               <div class="id-face id-back">
                 <div>
-                  <div class="id-kicker" style="color:rgba(244,245,247,0.8);">ADMIT ONE &bull; BACKSTAGE</div>
-                  <div style="font-size:1.45rem; font-weight:700; line-height:1.05; margin-top:6px;">clarity is<br />the
+                  <div style="font-family:var(--font-mono); font-size:0.68rem; opacity:0.85;">GG STUDIO &bull; PASS</div>
+                  <div style="font-size:1.35rem; font-weight:700; line-height:1.05; margin-top:6px;">clarity is<br />the
                     point.</div>
                 </div>
                 <div class="id-back-stats">
                   <div class="id-back-row"><strong>12</strong><span>Projects Built</span></div>
-                  <div class="id-back-row"><strong>12</strong><span>Verified Certificates</span></div>
+                  <div class="id-back-row"><strong>12</strong><span>Certificates</span></div>
                   <div class="id-back-row"><strong>IT Del</strong><span>5th Sem D3 IT</span></div>
                 </div>
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <span style="font-size:0.72rem; opacity:0.88;">Tapanuli Utara, ID</span>
-                  <span class="signature" style="color:#F4F5F7; font-size:1.8rem;">Glory Gratia</span>
-                </div>
+                <span class="signature" style="color:var(--white); font-size:1.9rem;">Glory Gratia</span>
               </div>
             </div>
           </div>
-
-          <div class="verlet-caption">DRAG, THROW, TAP TO FLIP</div>
         </div>
 
         <div class="about-copy">
@@ -2529,18 +2294,47 @@
       </div>
     </section>
 
-    <!-- 7. WORK FAN ("work with / a reason to exist.") -->
+    <!-- 7. TOOLS ("what's in / my bag?") -->
+    <section class="tools-sec" id="tools" data-theme-sec="light">
+      <div class="container">
+        <h2 class="ed-title">
+          what&rsquo;s in
+          <span class="line-2">my bag?</span>
+        </h2>
+
+        <div class="tools-filters" role="group" aria-label="Filter tools by category">
+          <button type="button" class="tool-filter-btn active" data-tcat="all">all</button>
+          <button type="button" class="tool-filter-btn" data-tcat="design">design</button>
+          <button type="button" class="tool-filter-btn" data-tcat="office">office</button>
+          <button type="button" class="tool-filter-btn" data-tcat="code">code</button>
+          <button type="button" class="tool-filter-btn" data-tcat="framework">framework &amp; data</button>
+          <button type="button" class="tool-filter-btn" data-tcat="ai">ai</button>
+        </div>
+
+        <div class="bag-stage" id="bagStage">
+          <div class="bag-wrap" id="bagWrap">
+            <img src="assets/me/bag.webp" width="1143" height="1600" loading="lazy" alt="Red leather tote bag"
+              class="bag-layer bag-back" id="bagBackBtn" />
+            <div class="bag-icons-layer" id="bagIconsLayer"></div>
+            <img src="assets/me/bag.webp" width="1143" height="1600" loading="lazy" alt="" aria-hidden="true"
+              class="bag-layer bag-front" />
+            <div class="bag-label-html">
+              <span class="bag-label-script">what&rsquo;s in</span>
+              <span class="bag-label-bold">my bag</span>
+              <span class="bag-label-gg">GG<span class="gg-dot-sq"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. WORK FAN -->
     <section class="work-sec" id="work" data-theme-sec="light">
       <div class="container">
-        <div class="work-head-row">
-          <h2 class="ed-title">
-            work with
-            <span class="line-2">a reason to exist.</span>
-          </h2>
-          <p style="color:var(--gray); max-width:40ch; font-size:0.92rem;">
-            Drag, throw, or use arrow keys to spin the fan. Click any project card for the full case study.
-          </p>
-        </div>
+        <h2 class="ed-title">
+          work with
+          <span class="line-2">a reason to exist.</span>
+        </h2>
 
         <div class="work-controls">
           <div class="filter-pills" role="group" aria-label="Filter projects">
@@ -2553,7 +2347,7 @@
             aria-label="Search projects" />
         </div>
 
-        <div class="fan-stage" id="fanStage" data-draggable tabindex="0" aria-label="Interactive project fan"></div>
+        <div class="fan-stage" id="fanStage" data-draggable tabindex="0" aria-label="Project showcase fan"></div>
 
         <div class="fan-nav-row">
           <button type="button" class="fan-arrow-btn" id="fanPrevBtn" aria-label="Previous project">&larr;</button>
@@ -2563,13 +2357,13 @@
       </div>
     </section>
 
-    <!-- 8. ZERO FLUFF -->
+    <!-- 9. ZERO FLUFF -->
     <section class="fluff-sec" data-theme-sec="dark">
       <div class="container">
         <h2 class="ed-title" style="color:var(--white);">zero <span class="line-2">fluff.</span></h2>
         <div class="fluff-row">
           <article class="fluff-card">
-            <img src="assets/projects/reloop.jpg" alt="The Researcher" loading="lazy" />
+            <img src="assets/projects/reloop.jpg" loading="lazy" alt="The Researcher" />
             <div class="fluff-content">
               <div class="fluff-num">01</div>
               <h3 class="fluff-title">the researcher</h3>
@@ -2577,7 +2371,7 @@
             </div>
           </article>
           <article class="fluff-card">
-            <img src="assets/projects/laporkota.jpg" alt="The Designer" loading="lazy" />
+            <img src="assets/projects/laporkota.jpg" loading="lazy" alt="The Designer" />
             <div class="fluff-content">
               <div class="fluff-num">02</div>
               <h3 class="fluff-title">the designer</h3>
@@ -2585,7 +2379,7 @@
             </div>
           </article>
           <article class="fluff-card">
-            <img src="assets/projects/proyek-pam.jpg" alt="The Prototyper" loading="lazy" />
+            <img src="assets/projects/proyek-pam.jpg" loading="lazy" alt="The Prototyper" />
             <div class="fluff-content">
               <div class="fluff-num">03</div>
               <h3 class="fluff-title">the prototyper</h3>
@@ -2593,7 +2387,7 @@
             </div>
           </article>
           <article class="fluff-card">
-            <img src="assets/projects/sajitepat.jpg" alt="The Builder" loading="lazy" />
+            <img src="assets/projects/sajitepat.jpg" loading="lazy" alt="The Builder" />
             <div class="fluff-content">
               <div class="fluff-num">04</div>
               <h3 class="fluff-title">the builder</h3>
@@ -2604,14 +2398,14 @@
       </div>
     </section>
 
-    <!-- 9. PROCESS -->
+    <!-- 10. PROCESS -->
     <section class="process-sec" id="process" data-theme-sec="light">
       <div class="container">
         <h2 class="ed-title">
           nothing random.
           <span class="line-2">every step earns its place.</span>
         </h2>
-        <div class="process-viewport" id="processViewport" data-draggable>
+        <div class="process-viewport" id="processViewport" data-draggable aria-label="Design process steps">
           <div class="process-track" id="processTrack">
             <article class="process-step-card">
               <div class="process-step-num">01</div>
@@ -2638,7 +2432,7 @@
       </div>
     </section>
 
-    <!-- 10. SERVICES ACCORDION -->
+    <!-- 11. SERVICES ACCORDION -->
     <section class="services-sec" id="services" data-theme-sec="light">
       <div class="container">
         <h2 class="ed-title">
@@ -2646,7 +2440,7 @@
           <span class="line-2">the full experience.</span>
         </h2>
 
-        <div class="acc-list" id="servicesAcc">
+        <div class="acc-list">
           <article class="acc-item open">
             <button type="button" class="acc-trigger">
               <span class="acc-title">ui/ux &amp; prototyping</span>
@@ -2658,10 +2452,8 @@
                   <p>User-centered design, design thinking, user research, wireframing, mockups, interactive prototyping,
                     design systems, and mobile app design.</p>
                   <div class="acc-tags">
-                    <span class="acc-tag">Figma</span>
-                    <span class="acc-tag">FigJam</span>
-                    <span class="acc-tag">Design System</span>
-                    <span class="acc-tag">Product Testing</span>
+                    <span class="acc-tag">Figma</span><span class="acc-tag">FigJam</span><span
+                      class="acc-tag">Design System</span><span class="acc-tag">Product Testing</span>
                   </div>
                 </div>
               </div>
@@ -2679,9 +2471,8 @@
                   <p>Leveraging ChatGPT, Google Gemini, Claude, Google Stitch, and v0 by Vercel with structured prompt
                     writing to accelerate exploration and front-end generation.</p>
                   <div class="acc-tags">
-                    <span class="acc-tag">v0 by Vercel</span>
-                    <span class="acc-tag">Google Stitch</span>
-                    <span class="acc-tag">HTML / CSS / JS</span>
+                    <span class="acc-tag">v0 by Vercel</span><span class="acc-tag">Google Stitch</span><span
+                      class="acc-tag">HTML / CSS / JS</span>
                   </div>
                 </div>
               </div>
@@ -2699,9 +2490,8 @@
                   <p>Project Manager for Library Information System (Akademi Keperawatan HKBP Balige) and System Analyst
                     &amp; QA for School Website (SMPN 1 Siantar Narumonda).</p>
                   <div class="acc-tags">
-                    <span class="acc-tag">Agile</span>
-                    <span class="acc-tag">Waterfall QA</span>
-                    <span class="acc-tag">Python &amp; SQL</span>
+                    <span class="acc-tag">Agile</span><span class="acc-tag">Waterfall QA</span><span
+                      class="acc-tag">Python &amp; SQL</span>
                   </div>
                 </div>
               </div>
@@ -2719,9 +2509,8 @@
                   <p>Public Relations Design Staff at HIMATIF (IT Del) &amp; Visualization Division Staff for campus
                     Inauguration, Dies Natalis, and Graduation events.</p>
                   <div class="acc-tags">
-                    <span class="acc-tag">HIMATIF IT Del</span>
-                    <span class="acc-tag">Visualization</span>
-                    <span class="acc-tag">Power BI</span>
+                    <span class="acc-tag">HIMATIF IT Del</span><span class="acc-tag">Visualization</span><span
+                      class="acc-tag">Power BI</span>
                   </div>
                 </div>
               </div>
@@ -2731,7 +2520,7 @@
       </div>
     </section>
 
-    <!-- 11. KOLABORASI (Full Red + Spring Paper) -->
+    <!-- 12. KOLABORASI -->
     <section class="collab-sec" data-theme-sec="dark">
       <div class="container collab-grid">
         <div>
@@ -2755,8 +2544,9 @@
           </div>
         </div>
 
-        <div class="spring-paper" id="springPaper" data-draggable>
-          <div class="paper-kicker">BRIEF SUMMARY &bull; DRAG ME</div>
+        <div class="spring-paper" id="springPaper" data-draggable aria-label="Collaboration summary sheet">
+          <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--red); font-weight:700;">BRIEF
+            SUMMARY</div>
           <h3 class="paper-title" id="paperTitle">UI/UX Designer Intern</h3>
           <p class="paper-desc" id="paperDesc">
             Ready to contribute user research, Figma wireframes, design systems, and interactive prototypes via WhatsApp
@@ -2767,22 +2557,17 @@
       </div>
     </section>
 
-    <!-- 12. SERTIFIKAT (Count-up + Pin Board) -->
+    <!-- 13. SERTIFIKAT -->
     <section class="certs-sec" id="certificates" data-theme-sec="light">
       <div class="container">
         <div class="certs-top">
-          <div>
-            <h2 class="ed-title">
-              the work is real.
-              <span class="line-2">here are the receipts.</span>
-            </h2>
-          </div>
-          <div style="display:flex; align-items:center; gap:20px;">
-            <div class="cert-count-wrap">
-              <span class="cert-big-num" id="certCountNum">0</span>
-              <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--gray);">VERIFIED<br />RECEIPTS</span>
-            </div>
-            <button type="button" class="btn btn-dark" id="tidyBoardBtn">rapikan</button>
+          <h2 class="ed-title">
+            the work is real.
+            <span class="line-2">here are the receipts.</span>
+          </h2>
+          <div style="display:flex; align-items:baseline; gap:10px;">
+            <span class="cert-big-num" id="certCountNum">0</span>
+            <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--gray);">VERIFIED<br />RECEIPTS</span>
           </div>
         </div>
 
@@ -2790,7 +2575,7 @@
       </div>
     </section>
 
-    <!-- 13. PINTU MERAH (3D Interactive Door) -->
+    <!-- 14. PINTU MERAH -->
     <section class="door-sec" data-theme-sec="dark">
       <div class="container door-grid">
         <div>
@@ -2798,16 +2583,15 @@
             that&rsquo;s the work.
             <span class="line-2">now, your turn.</span>
           </h2>
-          <p style="color:rgba(244,245,247,0.7); max-width:42ch; margin:18px 0 26px;">
-            Drag the red door open past 45&deg; &mdash; or click the button below &mdash; to step straight into my
-            contact details.
-          </p>
-          <button type="button" class="btn btn-red" id="openDoorBtn">open the red door &rarr;</button>
+          <div style="margin-top:26px;">
+            <button type="button" class="btn btn-red" id="openDoorBtn">open the red door &rarr;</button>
+          </div>
         </div>
 
         <div class="door-room">
           <div class="door-frame-3d">
-            <div class="door-leaf" id="doorLeaf" data-draggable>
+            <div class="door-leaf" id="doorLeaf" data-draggable role="button" tabindex="0"
+              aria-label="Open the red door to contact section">
               <div class="door-knob"></div>
             </div>
           </div>
@@ -2815,22 +2599,19 @@
       </div>
     </section>
 
-    <!-- 14. KONTAK -->
+    <!-- 15. KONTAK -->
     <section class="contact-sec" id="contact" data-theme-sec="dark">
       <div class="container contact-grid">
-        <div class="contact-red-photo">
-          <img src="assets/profile.jpeg" alt="Glory Gratia Geraldine"
-            onerror="this.src='https://avatars.githubusercontent.com/u/194934091?v=4';" />
+        <div class="contact-photo-wrap">
+          <img src="assets/me/contact.webp" width="600" height="1266" loading="lazy"
+            alt="Glory Gratia Geraldine standing" />
         </div>
 
-        <div>
+        <div class="contact-info-col">
           <h2 class="ed-title" style="color:var(--white);">
             got an idea?
-            <span class="line-2">let&rsquo;s design it!</span>
+            <span class="line-2" style="color:#ff8fa0;">let&rsquo;s design it!</span>
           </h2>
-          <p style="color:rgba(244,245,247,0.72); margin-top:14px; max-width:48ch;">
-            Open to UI/UX Designer internship opportunities and collaborative digital product projects.
-          </p>
 
           <div class="contact-rows">
             <div class="contact-row">
@@ -2838,7 +2619,7 @@
                 <div class="contact-row-label">Email</div>
                 <div class="contact-row-val">glorygratia21@gmail.com</div>
               </div>
-              <button type="button" class="btn btn-outline-light" id="copyEmailBtn"
+              <button type="button" class="btn btn-dark" id="copyEmailBtn"
                 style="padding:6px 12px; font-size:0.78rem;">Copy</button>
             </div>
             <div class="contact-row">
@@ -2878,17 +2659,15 @@
     </section>
   </main>
 
-  <!-- 15. FOOTER WITH BOUNCING RED DOT -->
-  <footer class="site-footer" id="siteFooter" data-theme-sec="light">
+  <!-- 16. FOOTER -->
+  <footer class="site-footer" data-theme-sec="light">
     <div class="container">
       <div class="footer-meta">
         <span>&copy; 2026 Glory Gratia Geraldine &mdash; UI/UX Designer Portfolio</span>
-        <span><a href="https://github.com/glory2107/Portfolio" target="_blank" rel="noopener noreferrer">Source Repo</a>
-          &bull; <a href="#top">Back to Top &uarr;</a></span>
+        <a href="https://github.com/glory2107/Portfolio" target="_blank" rel="noopener noreferrer">Source Repo</a>
       </div>
-      <div class="footer-giant">GG</div>
+      <div class="footer-giant">GG<span class="gg-dot-sq"></span></div>
     </div>
-    <div class="footer-ball" id="footerBall" data-draggable title="Drag and throw the red dot"></div>
   </footer>
 
   <!-- Project Detail Modal -->
@@ -2905,116 +2684,44 @@
     </div>
   </div>
 
-  <!-- Certificate Zoomable Lightbox -->
+  <!-- Certificate Lightbox -->
   <div class="lightbox-backdrop" id="certLightbox" role="dialog" aria-modal="true" aria-label="Certificate Preview">
     <div class="lightbox-stage" id="lightboxStage" data-draggable>
       <img id="lightboxImg" src="" alt="Certificate Preview" />
     </div>
     <div class="lightbox-controls">
-      <button type="button" class="btn btn-dark" id="lbZoomOut">-</button>
-      <button type="button" class="btn btn-dark" id="lbZoomIn">+</button>
-      <button type="button" class="btn btn-red" id="lbClose">Close</button>
+      <button type="button" class="btn btn-dark" id="lbZoomOut" aria-label="Zoom out">-</button>
+      <button type="button" class="btn btn-dark" id="lbZoomIn" aria-label="Zoom in">+</button>
+      <button type="button" class="btn btn-red" id="lbClose" aria-label="Close preview">Close</button>
     </div>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  </main>
-
-  <!-- Draggable Black Capsule Music Player -->
-  <div class="music-capsule" id="musicCapsule" data-draggable>
-    <div class="vinyl-disc" id="vinylDisc" data-draggable title="Drag disc to scrub"></div>
-    <div class="music-meta">
-      <div class="music-top-row">
-        <span class="music-title">Portfolio Soundtrack</span>
-        <span class="music-time" id="musicTime">0:00 / 0:00</span>
-      </div>
-      <div class="music-progress-hit" id="musicProgressHit" data-draggable>
-        <div class="music-progress-track">
-          <div class="music-progress-fill" id="musicProgressFill"></div>
-        </div>
-      </div>
-    </div>
-    <button type="button" class="music-play-btn" id="musicPlayBtn" aria-label="Play or pause music">&#9654;</button>
-  </div>
-  <audio id="bgAudio" src="assets/music.mp3" loop preload="metadata"></audio>
+  <!-- Minimal Music Player Bottom-Left -->
+  <button type="button" class="music-pill" id="musicPillBtn" aria-label="Play or pause background music">
+    <span class="vinyl-disc" id="vinylDisc" aria-hidden="true"></span>
+    <span class="music-pill-label" id="musicPillLabel">play</span>
+  </button>
+  <audio id="bgAudio" src="assets/music.mp3" loop preload="none"></audio>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 
   <script>
     (function () {
       "use strict";
 
       const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (isReduced) document.body.classList.add("simple-mode");
-
-      // Lenis smooth scroll
-      let lenis = null;
-      if (!isReduced && window.Lenis) {
-        lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-        function rafLenis(time) {
-          if (!document.body.classList.contains("simple-mode")) {
-            lenis.raf(time);
-          }
-          requestAnimationFrame(rafLenis);
-        }
-        requestAnimationFrame(rafLenis);
-      }
+      const isFinePointer = window.matchMedia("(pointer: fine)").matches;
 
       if (window.gsap && window.ScrollTrigger) {
         gsap.registerPlugin(ScrollTrigger);
       }
 
-      // Custom Pink Cursor
-      const cursorEl = document.getElementById("customCursor");
-      let curX = -100, curY = -100, targetX = -100, targetY = -100;
-      const isFinePointer = window.matchMedia("(pointer: fine)").matches;
-
-      if (isFinePointer && cursorEl) {
-        window.addEventListener("pointermove", (e) => {
-          targetX = e.clientX;
-          targetY = e.clientY;
-          cursorEl.classList.add("visible");
-          const hoverDrag = e.target.closest("[data-draggable]");
-          cursorEl.classList.toggle("is-hover-drag", Boolean(hoverDrag));
-        }, { passive: true });
-
-        window.addEventListener("pointerdown", () => cursorEl.classList.add("is-grabbing"));
-        window.addEventListener("pointerup", () => cursorEl.classList.remove("is-grabbing"));
-        window.addEventListener("mouseleave", () => cursorEl.classList.remove("visible"));
-
-        function tickCursor() {
-          curX += (targetX - curX) * 0.28;
-          curY += (targetY - curY) * 0.28;
-          cursorEl.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
-          requestAnimationFrame(tickCursor);
-        }
-        requestAnimationFrame(tickCursor);
-      }
-
-      // Magnetic Buttons (max 8px)
-      if (isFinePointer) {
-        document.querySelectorAll("[data-magnetic]").forEach((btn) => {
-          btn.addEventListener("pointermove", (e) => {
-            if (document.body.classList.contains("simple-mode")) return;
-            const r = btn.getBoundingClientRect();
-            const dx = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 8;
-            const dy = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 8;
-            btn.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
-          });
-          btn.addEventListener("pointerleave", () => {
-            btn.style.transform = "translate3d(0, 0, 0)";
-          });
-        });
-      }
-
-      // Intro Screen + Red Sweep Transition
+      // Intro Screen -> Red Sweep (0.9s)
       const introScreen = document.getElementById("introScreen");
       const redSweep = document.getElementById("redSweep");
-      function enterStudio(simple) {
-        if (simple) document.body.classList.add("simple-mode");
-        if (document.body.classList.contains("simple-mode") || !window.gsap) {
+      document.getElementById("openStudioBtn").addEventListener("click", () => {
+        if (isReduced || !window.gsap) {
           introScreen.classList.add("is-hidden");
           return;
         }
@@ -3022,11 +2729,9 @@
         tl.to(redSweep, { y: "0%", duration: 0.42, ease: "power3.inOut" })
           .add(() => introScreen.classList.add("is-hidden"))
           .to(redSweep, { y: "-100%", duration: 0.48, ease: "power3.inOut" });
-      }
-      document.getElementById("enterStudioBtn").addEventListener("click", () => enterStudio(false));
-      document.getElementById("simpleModeBtn").addEventListener("click", () => enterStudio(true));
+      });
 
-      // Sticky Navbar Dark/Light Adaptation & Mobile Drawer
+      // Navbar Dark/Light Adaptation + Mobile Drawer
       const siteNav = document.getElementById("siteNav");
       const themeSecs = Array.from(document.querySelectorAll("[data-theme-sec]"));
       function updateNavTheme() {
@@ -3055,304 +2760,151 @@
         });
       });
 
-      // Right-Edge SVG Red Thread (draws with scroll + bends near cursor)
-      const threadPath = document.getElementById("redThreadPath");
-      let threadMouseX = -999, threadMouseY = -999;
-      window.addEventListener("pointermove", (e) => {
-        threadMouseX = e.clientX;
-        threadMouseY = e.clientY;
-      }, { passive: true });
-
-      function updateThread() {
-        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const progress = Math.min(1, Math.max(0, window.scrollY / docH));
-        const endY = Math.max(40, progress * 1000);
-        const nearRight = threadMouseX > window.innerWidth - 140;
-        const bend = nearRight ? Math.max(-18, Math.min(18, (window.innerWidth - 34 - threadMouseX) * 0.25)) : 0;
-        const cy = (threadMouseY / Math.max(1, window.innerHeight)) * 1000;
-        if (Math.abs(bend) > 0.5 && cy <= endY) {
-          threadPath.setAttribute("d", `M 24 0 L 24 ${Math.max(0, cy - 80)} Q ${24 + bend} ${cy} 24 ${Math.min(endY, cy + 80)} L 24 ${endY}`);
-        } else {
-          threadPath.setAttribute("d", `M 24 0 L 24 ${endY}`);
-        }
-        requestAnimationFrame(updateThread);
-      }
-      requestAnimationFrame(updateThread);
-
-      // Hero 3 Cutout Parallax (6px, 14px, 26px)
-      const cutoutLayers = Array.from(document.querySelectorAll(".cutout-layer"));
-      if (isFinePointer) {
-        let hx = 0, hy = 0, thx = 0, thy = 0;
-        window.addEventListener("pointermove", (e) => {
-          thx = (e.clientX / window.innerWidth - 0.5) * 2;
-          thy = (e.clientY / window.innerHeight - 0.5) * 2;
-        }, { passive: true });
-
-        function tickHeroParallax() {
-          if (!document.body.classList.contains("simple-mode")) {
-            hx += (thx - hx) * 0.1;
-            hy += (thy - hy) * 0.1;
-            cutoutLayers.forEach((layer) => {
-              const depth = Number(layer.dataset.depth) || 10;
-              layer.style.transform = `translate3d(${(hx * depth).toFixed(2)}px, ${(hy * depth).toFixed(2)}px, 0)`;
-            });
-          }
-          requestAnimationFrame(tickHeroParallax);
-        }
-        requestAnimationFrame(tickHeroParallax);
-      }
-
-      // Crossing Marquee Ribbons (Scroll velocity + Pointer drag/throw with inertia)
-      function createDraggableMarquee(ribbonEl, trackEl, baseSpeed) {
-        let offset = 0;
-        let velocity = baseSpeed;
-        let isDragging = false;
-        let startX = 0, lastX = 0, moved = 0;
-        let scrollBoost = 0, lastScrollY = window.scrollY;
-
-        window.addEventListener("scroll", () => {
-          const dy = window.scrollY - lastScrollY;
-          lastScrollY = window.scrollY;
-          scrollBoost += dy * 0.08;
-        }, { passive: true });
-
-        ribbonEl.addEventListener("pointerdown", (e) => {
-          isDragging = true;
-          moved = 0;
-          startX = lastX = e.clientX;
-          ribbonEl.setPointerCapture(e.pointerId);
-        });
-
-        ribbonEl.addEventListener("pointermove", (e) => {
-          if (!isDragging) return;
-          const dx = e.clientX - lastX;
-          moved += Math.abs(dx);
-          lastX = e.clientX;
-          offset += dx;
-          velocity = dx * 0.65;
-        });
-
-        const endDrag = (e) => {
-          if (!isDragging) return;
-          isDragging = false;
-          if (ribbonEl.hasPointerCapture(e.pointerId)) {
-            ribbonEl.releasePointerCapture(e.pointerId);
-          }
-        };
-        ribbonEl.addEventListener("pointerup", endDrag);
-        ribbonEl.addEventListener("pointercancel", endDrag);
-
-        function tick() {
-          if (!document.body.classList.contains("simple-mode") && !isDragging) {
-            scrollBoost *= 0.92;
-            const targetVel = baseSpeed + (baseSpeed < 0 ? -Math.abs(scrollBoost) : Math.abs(scrollBoost));
-            velocity += (targetVel - velocity) * 0.05;
-            offset += velocity;
-          }
-          const halfW = trackEl.scrollWidth / 3;
-          if (halfW > 0) {
-            if (offset <= -halfW) offset += halfW;
-            if (offset >= 0) offset -= halfW;
-          }
-          trackEl.style.transform = `translate3d(${offset.toFixed(2)}px, 0, 0)`;
-          requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      }
-
-      createDraggableMarquee(document.getElementById("ribbonRed"), document.getElementById("trackRed"), -1.1);
-      createDraggableMarquee(document.getElementById("ribbonWhite"), document.getElementById("trackWhite"), 1.0);
-
-      // Draggable Black Capsule Music Player (Vinyl scrub, Progress scrub, Corner snap)
-      const capsule = document.getElementById("musicCapsule");
-      const vinylDisc = document.getElementById("vinylDisc");
-      const progressHit = document.getElementById("musicProgressHit");
-      const progressFill = document.getElementById("musicProgressFill");
-      const musicTime = document.getElementById("musicTime");
-      const playBtn = document.getElementById("musicPlayBtn");
-      const navSoundBtn = document.getElementById("navSoundBtn");
+      // Music Player (Syncs Navbar "play"/"pause" + Bottom-Left Pill)
       const bgAudio = document.getElementById("bgAudio");
-
+      const navSoundBtn = document.getElementById("navSoundBtn");
+      const musicPillBtn = document.getElementById("musicPillBtn");
+      const musicPillLabel = document.getElementById("musicPillLabel");
+      const vinylDisc = document.getElementById("vinylDisc");
       let isPlaying = false;
       let discAngle = 0;
-
-      function fmtTime(sec) {
-        if (!isFinite(sec)) return "0:00";
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
-        return `${m}:${s < 10 ? "0" : ""}${s}`;
-      }
 
       async function toggleMusic() {
         if (!isPlaying) {
           try {
             await bgAudio.play();
             isPlaying = true;
-            playBtn.innerHTML = "&#10074;&#10074;";
-            navSoundBtn.textContent = "Sound: On";
-          } catch (e) {
-            navSoundBtn.textContent = "Sound: Off";
-          }
+            navSoundBtn.textContent = "pause";
+            musicPillLabel.textContent = "pause";
+          } catch (e) { }
         } else {
           bgAudio.pause();
           isPlaying = false;
-          playBtn.innerHTML = "&#9654;";
-          navSoundBtn.textContent = "Sound: Off";
+          navSoundBtn.textContent = "play";
+          musicPillLabel.textContent = "play";
         }
       }
-
-      playBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        toggleMusic();
-      });
       navSoundBtn.addEventListener("click", toggleMusic);
+      musicPillBtn.addEventListener("click", toggleMusic);
 
-      bgAudio.addEventListener("timeupdate", () => {
-        const dur = bgAudio.duration || 1;
-        const pct = Math.min(100, (bgAudio.currentTime / dur) * 100);
-        progressFill.style.width = `${pct}%`;
-        musicTime.textContent = `${fmtTime(bgAudio.currentTime)} / ${fmtTime(bgAudio.duration)}`;
-      });
+      // Visibility tracking via IntersectionObserver (pause offscreen animations)
+      const visibleMap = new WeakMap();
+      const visObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => visibleMap.set(entry.target, entry.isIntersecting));
+      }, { threshold: 0.01 });
 
-      function tickVinyl() {
-        if (isPlaying && !document.body.classList.contains("simple-mode")) {
-          discAngle = (discAngle + 1.6) % 360;
-          vinylDisc.style.transform = `rotate(${discAngle}deg)`;
-        }
-        requestAnimationFrame(tickVinyl);
+      const heroRight = document.getElementById("heroRight");
+      const marqueeStage = document.getElementById("marqueeStage");
+      visObserver.observe(heroRight);
+      visObserver.observe(marqueeStage);
+
+      // Pointer state (pointermove only stores coordinates; DOM updated in single rAF)
+      let ptrX = -100, ptrY = -100, ptrActive = false;
+      let normX = 0, normY = 0;
+      const cursorEl = document.getElementById("customCursor");
+
+      if (isFinePointer) {
+        window.addEventListener("pointermove", (e) => {
+          ptrX = e.clientX;
+          ptrY = e.clientY;
+          ptrActive = true;
+          normX = (e.clientX / window.innerWidth - 0.5) * 2;
+          normY = (e.clientY / window.innerHeight - 0.5) * 2;
+          cursorEl.classList.add("visible");
+          cursorEl.classList.toggle("is-hover-drag", Boolean(e.target.closest("[data-draggable]")));
+        }, { passive: true });
+        window.addEventListener("pointerdown", () => cursorEl.classList.add("is-grabbing"), { passive: true });
+        window.addEventListener("pointerup", () => cursorEl.classList.remove("is-grabbing"), { passive: true });
+        window.addEventListener("mouseleave", () => cursorEl.classList.remove("visible"), { passive: true });
       }
-      requestAnimationFrame(tickVinyl);
 
-      // Drag progress bar to seek
-      let seekingBar = false;
-      function seekFromPointer(e) {
-        const r = progressHit.getBoundingClientRect();
-        const ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-        if (isFinite(bgAudio.duration) && bgAudio.duration > 0) {
-          bgAudio.currentTime = ratio * bgAudio.duration;
-        }
-        progressFill.style.width = `${ratio * 100}%`;
+      // Hero 3-photo parallax state
+      const cutouts = Array.from(document.querySelectorAll(".hero-cutout"));
+      let hx = 0, hy = 0;
+
+      // Marquee ribbons state (Pointer Events + setPointerCapture + inertia/spring)
+      function initRibbon(ribbonEl, trackEl, baseSpeed) {
+        const state = {
+          ribbonEl,
+          trackEl,
+          baseSpeed,
+          offset: 0,
+          velocity: baseSpeed,
+          dragging: false,
+          lastX: 0,
+          halfW: 0
+        };
+        ribbonEl.addEventListener("pointerdown", (e) => {
+          state.dragging = true;
+          state.lastX = e.clientX;
+          state.halfW = trackEl.scrollWidth / 3;
+          ribbonEl.style.willChange = "transform";
+          ribbonEl.setPointerCapture(e.pointerId);
+        });
+        ribbonEl.addEventListener("pointermove", (e) => {
+          if (!state.dragging) return;
+          const dx = e.clientX - state.lastX;
+          state.lastX = e.clientX;
+          state.offset += dx;
+          state.velocity = dx * 0.6;
+        }, { passive: true });
+        const end = (e) => {
+          if (!state.dragging) return;
+          state.dragging = false;
+          ribbonEl.style.willChange = "auto";
+          if (ribbonEl.hasPointerCapture(e.pointerId)) ribbonEl.releasePointerCapture(e.pointerId);
+        };
+        ribbonEl.addEventListener("pointerup", end);
+        ribbonEl.addEventListener("pointercancel", end);
+        return state;
       }
-      progressHit.addEventListener("pointerdown", (e) => {
-        e.stopPropagation();
-        seekingBar = true;
-        progressHit.setPointerCapture(e.pointerId);
-        seekFromPointer(e);
-      });
-      progressHit.addEventListener("pointermove", (e) => { if (seekingBar) seekFromPointer(e); });
-      progressHit.addEventListener("pointerup", (e) => {
-        seekingBar = false;
-        if (progressHit.hasPointerCapture(e.pointerId)) progressHit.releasePointerCapture(e.pointerId);
-      });
 
-      // Drag vinyl disc to scrub forward/backward
-      let scrubbingDisc = false, lastDiscX = 0;
-      vinylDisc.addEventListener("pointerdown", (e) => {
-        e.stopPropagation();
-        scrubbingDisc = true;
-        lastDiscX = e.clientX;
-        vinylDisc.setPointerCapture(e.pointerId);
-      });
-      vinylDisc.addEventListener("pointermove", (e) => {
-        if (!scrubbingDisc) return;
-        const dx = e.clientX - lastDiscX;
-        lastDiscX = e.clientX;
-        discAngle += dx * 2.2;
-        vinylDisc.style.transform = `rotate(${discAngle}deg)`;
-        if (isFinite(bgAudio.duration) && bgAudio.duration > 0) {
-          bgAudio.currentTime = Math.max(0, Math.min(bgAudio.duration, bgAudio.currentTime + dx * 0.15));
-        }
-      });
-      vinylDisc.addEventListener("pointerup", (e) => {
-        scrubbingDisc = false;
-        if (vinylDisc.hasPointerCapture(e.pointerId)) vinylDisc.releasePointerCapture(e.pointerId);
-      });
+      const ribbons = [
+        initRibbon(document.getElementById("ribbonRed"), document.getElementById("trackRed"), -1.1),
+        initRibbon(document.getElementById("ribbonWhite"), document.getElementById("trackWhite"), 1.0)
+      ];
 
-      // Drag entire capsule & snap to nearest corner (with 6px click vs drag guard)
-      let capDragging = false, capMoved = 0, capStartX = 0, capStartY = 0, capX = 0, capY = 0, capBaseX = 0, capBaseY = 0;
-      capsule.addEventListener("pointerdown", (e) => {
-        if (e.target.closest("#musicPlayBtn") || e.target.closest("#vinylDisc") || e.target.closest("#musicProgressHit")) return;
-        capDragging = true;
-        capMoved = 0;
-        capStartX = e.clientX;
-        capStartY = e.clientY;
-        capBaseX = capX;
-        capBaseY = capY;
-        capsule.setPointerCapture(e.pointerId);
-      });
-      capsule.addEventListener("pointermove", (e) => {
-        if (!capDragging) return;
-        const dx = e.clientX - capStartX;
-        const dy = e.clientY - capStartY;
-        capMoved = Math.hypot(dx, dy);
-        if (capMoved < 6) return;
-        capX = capBaseX + dx;
-        capY = capBaseY + dy;
-        capsule.style.transform = `translate3d(${capX}px, ${capY}px, 0)`;
-      });
-      capsule.addEventListener("pointerup", (e) => {
-        if (!capDragging) return;
-        capDragging = false;
-        if (capsule.hasPointerCapture(e.pointerId)) capsule.releasePointerCapture(e.pointerId);
-        if (capMoved < 6) return;
-
-        const r = capsule.getBoundingClientRect();
-        const pad = 20;
-        const maxRightX = Math.max(0, window.innerWidth - r.width - pad * 2);
-        const maxTopY = Math.min(0, -(window.innerHeight - r.height - pad * 2 - 64));
-        const snapRight = (r.left + r.width / 2) > window.innerWidth / 2;
-        const snapTop = (r.top + r.height / 2) < window.innerHeight / 2;
-        capX = snapRight ? maxRightX : 0;
-        capY = snapTop ? maxTopY : 0;
-
-        if (!document.body.classList.contains("simple-mode")) {
-          capsule.style.transition = "transform 340ms cubic-bezier(0.22, 1, 0.36, 1)";
-          capsule.style.transform = `translate3d(${capX}px, ${capY}px, 0)`;
-          setTimeout(() => { capsule.style.transition = ""; }, 360);
-        } else {
-          capsule.style.transform = `translate3d(${capX}px, ${capY}px, 0)`;
-        }
-      });
-
-      // =========================================================
-      // 4. I THINK ABOUT (Cursor Glow + ScrollTrigger Pin + Wipe)
-      // =========================================================
-      const thinkSec = document.getElementById("thinkSec");
-      const thinkGlow = document.getElementById("thinkGlow");
+      // Section 4: I Think About (ScrollTrigger scrub: 0.4, NO pin + hover/tap)
       const thinkItems = Array.from(document.querySelectorAll(".think-item"));
       const thinkOutlineNum = document.getElementById("thinkOutlineNum");
       const thinkDesc = document.getElementById("thinkDesc");
+      let activeThinkIdx = 0;
 
       function setThinkIndex(idx) {
-        const safeIdx = Math.max(0, Math.min(thinkItems.length - 1, idx));
-        thinkItems.forEach((el, i) => el.classList.toggle("active", i === safeIdx));
-        const active = thinkItems[safeIdx];
-        if (active) {
-          thinkOutlineNum.textContent = active.dataset.num;
-          thinkDesc.textContent = active.dataset.desc;
+        const safe = Math.max(0, Math.min(thinkItems.length - 1, idx));
+        if (safe === activeThinkIdx && thinkItems[safe].classList.contains("active")) return;
+        activeThinkIdx = safe;
+        thinkItems.forEach((el, i) => el.classList.toggle("active", i === safe));
+        const item = thinkItems[safe];
+        if (item) {
+          thinkOutlineNum.style.opacity = "0";
+          thinkDesc.style.opacity = "0";
+          setTimeout(() => {
+            thinkOutlineNum.textContent = item.dataset.num;
+            thinkDesc.textContent = item.dataset.desc;
+            thinkOutlineNum.style.opacity = "1";
+            thinkDesc.style.opacity = "1";
+          }, 125);
         }
       }
 
-      thinkItems.forEach((item, idx) => {
-        item.addEventListener("click", () => setThinkIndex(idx));
-        item.addEventListener("mouseenter", () => setThinkIndex(idx));
+      thinkItems.forEach((item, i) => {
+        item.addEventListener("mouseenter", () => setThinkIndex(i));
+        item.addEventListener("click", () => setThinkIndex(i));
+        item.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setThinkIndex(i);
+          }
+        });
       });
 
-      if (isFinePointer && thinkSec && thinkGlow) {
-        thinkSec.addEventListener("pointermove", (e) => {
-          if (document.body.classList.contains("simple-mode")) return;
-          const r = thinkSec.getBoundingClientRect();
-          thinkGlow.style.transform = `translate3d(${e.clientX - r.left}px, ${e.clientY - r.top}px, 0) translate3d(-50%, -50%, 0)`;
-        }, { passive: true });
-      }
-
-      if (window.gsap && window.ScrollTrigger && !document.body.classList.contains("simple-mode") && window.innerWidth >= 900) {
+      if (!isReduced && window.ScrollTrigger) {
         ScrollTrigger.create({
-          trigger: thinkSec,
-          start: "top top",
-          end: "+=1400",
-          pin: true,
-          scrub: true,
+          trigger: "#thinkSec",
+          start: "top 65%",
+          end: "bottom 35%",
+          scrub: 0.4,
           onUpdate: (self) => {
             const idx = Math.min(thinkItems.length - 1, Math.floor(self.progress * thinkItems.length));
             setThinkIndex(idx);
@@ -3361,218 +2913,238 @@
       }
 
       // =========================================================
-      // 5. EVERY IDEA / FOLLOWS A THREAD (Pluckable Red String)
+      // 5. THREAD SECTION (Hand-anchored rope + vibrate + papers)
       // =========================================================
+      const threadStage = document.getElementById("threadStage");
       const threadSvg = document.getElementById("threadSvg");
       const ideaThreadPath = document.getElementById("ideaThreadPath");
-      let ropePulling = false;
-      let ropeMidX = 500, ropeMidY = 230;
-      let ropeVelX = 0, ropeVelY = 0;
-      const ropeRestX = 500, ropeRestY = 230;
+      const tp1 = document.getElementById("tp1"), tp2 = document.getElementById("tp2"), tp3 = document.getElementById("tp3");
+      visObserver.observe(threadStage);
 
-      if (threadSvg && ideaThreadPath) {
-        const len = (ideaThreadPath.getTotalLength ? ideaThreadPath.getTotalLength() : 900) + 140;
-        if (!document.body.classList.contains("simple-mode") && window.gsap && window.ScrollTrigger) {
-          ideaThreadPath.style.strokeDasharray = `${len}`;
-          ideaThreadPath.style.strokeDashoffset = `${len}`;
-          gsap.to(ideaThreadPath, {
-            strokeDashoffset: 0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "#threadSec",
-              start: "top 75%",
-              end: "center center",
-              scrub: true,
-              onLeave: () => {
-                ideaThreadPath.style.strokeDasharray = "none";
-                ideaThreadPath.style.strokeDashoffset = "0";
-              }
-            }
-          });
-        }
+      let ropePull = false, ropePullX = 0, ropePullY = 0, ropeVX = 0, ropeVY = 0;
+      let threadPoints = [];
 
-        threadSvg.addEventListener("pointerdown", (e) => {
-          ropePulling = true;
-          threadSvg.setPointerCapture(e.pointerId);
-          const r = threadSvg.getBoundingClientRect();
-          ropeMidX = ((e.clientX - r.left) / r.width) * 1000;
-          ropeMidY = ((e.clientY - r.top) / r.height) * 420;
-        });
+      function computeThreadAnchors() {
+        const sr = threadStage.getBoundingClientRect();
+        const r1 = tp1.getBoundingClientRect();
+        const r2 = tp2.getBoundingClientRect();
+        const r3 = tp3.getBoundingClientRect();
+        if (!sr.width) return;
 
-        threadSvg.addEventListener("pointermove", (e) => {
-          if (!ropePulling) return;
-          const r = threadSvg.getBoundingClientRect();
-          ropeMidX = Math.max(220, Math.min(780, ((e.clientX - r.left) / r.width) * 1000));
-          ropeMidY = Math.max(60, Math.min(380, ((e.clientY - r.top) / r.height) * 420));
-        });
-
-        const releaseRope = (e) => {
-          if (!ropePulling) return;
-          ropePulling = false;
-          if (threadSvg.hasPointerCapture(e.pointerId)) threadSvg.releasePointerCapture(e.pointerId);
-        };
-        threadSvg.addEventListener("pointerup", releaseRope);
-        threadSvg.addEventListener("pointercancel", releaseRope);
-
-        function tickIdeaThread() {
-          if (!ropePulling) {
-            const fx = (ropeRestX - ropeMidX) * 0.14;
-            const fy = (ropeRestY - ropeMidY) * 0.14;
-            ropeVelX = (ropeVelX + fx) * 0.84;
-            ropeVelY = (ropeVelY + fy) * 0.84;
-            ropeMidX += ropeVelX;
-            ropeMidY += ropeVelY;
-          }
-          ideaThreadPath.setAttribute("d", `M 160 190 Q ${ropeMidX.toFixed(1)} ${ropeMidY.toFixed(1)} 840 200`);
-          requestAnimationFrame(tickIdeaThread);
-        }
-        requestAnimationFrame(tickIdeaThread);
+        const p1 = { x: (r1.left - sr.left) + r1.width * 0.903, y: (r1.top - sr.top) + r1.height * 0.218 };
+        const p2a = { x: (r2.left - sr.left) + r2.width * 0.158, y: (r2.top - sr.top) + r2.height * 0.734 };
+        const p2b = { x: (r2.left - sr.left) + r2.width * 0.914, y: (r2.top - sr.top) + r2.height * 0.656 };
+        const p3 = { x: (r3.left - sr.left) + r3.width * 0.207, y: (r3.top - sr.top) + r3.height * 0.494 };
+        threadPoints = [
+          { x: 0, y: p1.y - 12 },
+          p1, p2a, p2b, p3,
+          { x: sr.width, y: p3.y - 18 }
+        ];
       }
+      computeThreadAnchors();
+      window.addEventListener("resize", computeThreadAnchors);
+
+      threadSvg.addEventListener("pointerdown", (e) => {
+        ropePull = true;
+        const r = threadStage.getBoundingClientRect();
+        ropePullX = e.clientX - r.left;
+        ropePullY = e.clientY - r.top;
+        threadSvg.setPointerCapture(e.pointerId);
+      });
+      threadSvg.addEventListener("pointermove", (e) => {
+        if (!ropePull) return;
+        const r = threadStage.getBoundingClientRect();
+        ropePullX = e.clientX - r.left;
+        ropePullY = e.clientY - r.top;
+      }, { passive: true });
+      const endRopePull = (e) => {
+        if (!ropePull) return;
+        ropePull = false;
+        if (threadSvg.hasPointerCapture(e.pointerId)) threadSvg.releasePointerCapture(e.pointerId);
+      };
+      threadSvg.addEventListener("pointerup", endRopePull);
+      threadSvg.addEventListener("pointercancel", endRopePull);
+
+      // Tap labels on mobile
+      document.querySelectorAll(".thread-label").forEach((lbl) => {
+        lbl.addEventListener("click", () => lbl.classList.toggle("open"));
+      });
+
+      // Draggable wireframe papers
+      document.querySelectorAll(".wf-paper").forEach((paper) => {
+        let drag = false, sx = 0, sy = 0, px = 0, py = 0, bx = 0, by = 0;
+        paper.addEventListener("pointerdown", (e) => {
+          drag = true; sx = e.clientX; sy = e.clientY; bx = px; by = py;
+          paper.style.willChange = "transform";
+          paper.setPointerCapture(e.pointerId);
+        });
+        paper.addEventListener("pointermove", (e) => {
+          if (!drag) return;
+          px = bx + (e.clientX - sx);
+          py = by + (e.clientY - sy);
+          paper.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+        }, { passive: true });
+        const end = (e) => {
+          drag = false; paper.style.willChange = "auto";
+          if (paper.hasPointerCapture(e.pointerId)) paper.releasePointerCapture(e.pointerId);
+        };
+        paper.addEventListener("pointerup", end);
+        paper.addEventListener("pointercancel", end);
+      });
 
       // =========================================================
-      // 6. VERLET HANGING ID CARD (14 Verlet Nodes + 3D Flip)
+      // 6. VERLET ID CARD (12 pts desktop, 8 pts mobile)
       // =========================================================
       const verletStage = document.getElementById("verletStage");
       const verletCard = document.getElementById("verletCard");
       const verletRopePath = document.getElementById("verletRopePath");
-      const idGlare = document.getElementById("idGlare");
+      visObserver.observe(verletStage);
 
-      if (verletStage && verletCard && verletRopePath) {
-        const N = 14;
-        const stageW = () => verletStage.clientWidth || 360;
-        const anchorX = () => stageW() / 2;
-        const anchorY = 0;
-        const segLen = 9.5;
+      const verletN = window.innerWidth <= 720 ? 8 : 12;
+      const verletSeg = window.innerWidth <= 720 ? 13 : 10.5;
+      const vPts = Array.from({ length: verletN }, (_, i) => ({ x: 180, y: i * verletSeg, ox: 180, oy: i * verletSeg }));
+      let vDrag = false, vSx = 0, vSy = 0, vMoved = 0, vTx = 180, vTy = 120;
 
-        const pts = Array.from({ length: N }, (_, i) => ({
-          x: anchorX(),
-          y: i * segLen,
-          oldX: anchorX(),
-          oldY: i * segLen
-        }));
+      verletCard.addEventListener("pointerdown", (e) => {
+        vDrag = true; vMoved = 0; vSx = e.clientX; vSy = e.clientY;
+        const r = verletStage.getBoundingClientRect();
+        vTx = e.clientX - r.left; vTy = Math.max(40, Math.min(260, e.clientY - r.top - 140));
+        verletCard.style.willChange = "transform";
+        verletCard.setPointerCapture(e.pointerId);
+      });
+      verletCard.addEventListener("pointermove", (e) => {
+        if (!vDrag) return;
+        vMoved = Math.max(vMoved, Math.hypot(e.clientX - vSx, e.clientY - vSy));
+        const r = verletStage.getBoundingClientRect();
+        vTx = Math.max(40, Math.min(r.width - 40, e.clientX - r.left));
+        vTy = Math.max(30, Math.min(250, e.clientY - r.top - 140));
+      }, { passive: true });
+      const endVerlet = (e) => {
+        if (!vDrag) return;
+        vDrag = false; verletCard.style.willChange = "auto";
+        if (verletCard.hasPointerCapture(e.pointerId)) verletCard.releasePointerCapture(e.pointerId);
+        if (vMoved < 6) verletCard.classList.toggle("flipped");
+      };
+      verletCard.addEventListener("pointerup", endVerlet);
+      verletCard.addEventListener("pointercancel", endVerlet);
+      verletCard.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); verletCard.classList.toggle("flipped"); }
+      });
 
-        let cardDragging = false;
-        let cardDragStartX = 0, cardDragStartY = 0, cardMoved = 0;
-        let dragTargetX = anchorX(), dragTargetY = (N - 1) * segLen;
+      // =========================================================
+      // 7. TOOLS ("what's in / my bag?")
+      // =========================================================
+      const TOOLS = [
+        { name: "Figma", cat: "design", svg: "figma" },
+        { name: "FigJam", cat: "design", svg: null },
+        { name: "Canva", cat: "design", svg: "canva" },
+        { name: "Microsoft Excel", cat: "office", svg: null },
+        { name: "Microsoft Word", cat: "office", svg: null },
+        { name: "HTML", cat: "code", svg: "html5" },
+        { name: "CSS", cat: "code", svg: "css3" },
+        { name: "JavaScript", cat: "code", svg: "javascript" },
+        { name: "PHP", cat: "code", svg: "php" },
+        { name: "Java", cat: "code", svg: "java" },
+        { name: "Python", cat: "code", svg: "python" },
+        { name: "Go", cat: "code", svg: "go" },
+        { name: "Laravel", cat: "framework", svg: "laravel" },
+        { name: "Vue", cat: "framework", svg: "vuedotjs" },
+        { name: "Flutter", cat: "framework", svg: "flutter" },
+        { name: "Streamlit", cat: "framework", svg: "streamlit" },
+        { name: "PostgreSQL", cat: "framework", svg: "postgresql" },
+        { name: "Jupyter", cat: "framework", svg: "jupyter" },
+        { name: "ChatGPT", cat: "ai", svg: null },
+        { name: "Gemini", cat: "ai", svg: "googlegemini" },
+        { name: "Claude", cat: "ai", svg: "anthropic" },
+        { name: "v0", cat: "ai", svg: "vercel" },
+        { name: "Google Stitch", cat: "ai", svg: null }
+      ];
 
-        verletCard.addEventListener("pointerdown", (e) => {
-          cardDragging = true;
-          cardMoved = 0;
-          cardDragStartX = e.clientX;
-          cardDragStartY = e.clientY;
-          const r = verletStage.getBoundingClientRect();
-          dragTargetX = e.clientX - r.left;
-          dragTargetY = Math.max(40, Math.min(340, e.clientY - r.top - 160));
-          verletCard.setPointerCapture(e.pointerId);
+      const bagStage = document.getElementById("bagStage");
+      const bagWrap = document.getElementById("bagWrap");
+      const bagIconsLayer = document.getElementById("bagIconsLayer");
+      visObserver.observe(bagStage);
+
+      let bagOpen = false;
+      const toolStates = TOOLS.map((t, i) => {
+        const el = document.createElement("div");
+        el.className = "tool-tile";
+        el.setAttribute("data-draggable", "");
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("aria-label", t.name);
+        el.innerHTML = t.svg
+          ? `<img src="assets/tools/${t.svg}.svg" alt="${t.name}" loading="lazy" /><span class="tool-name-tip">${t.name}</span>`
+          : `<span class="tool-text-only">${t.name}</span><span class="tool-name-tip">${t.name}</span>`;
+        bagIconsLayer.appendChild(el);
+
+        // 2-3 semicircle layers above & beside the bag
+        const layer = i < 9 ? 0 : i < 17 ? 1 : 2;
+        const idxInLayer = layer === 0 ? i : layer === 1 ? i - 9 : i - 17;
+        const countInLayer = layer === 0 ? 9 : layer === 1 ? 8 : 6;
+        const angle = -Math.PI * 0.92 + (idxInLayer / Math.max(1, countInLayer - 1)) * (Math.PI * 0.84);
+        const radius = 215 + layer * 82;
+        const targetX = Math.cos(angle) * radius;
+        const targetY = Math.sin(angle) * radius - 48;
+        const rot = ((i % 5) - 2) * 3.5;
+
+        const st = { el, cat: t.cat, x: 0, y: 0, vx: 0, vy: 0, tx: targetX, ty: targetY, rot, drag: false, sx: 0, sy: 0, bx: 0, by: 0, moved: 0, phase: i * 0.6 };
+
+        el.addEventListener("pointerdown", (e) => {
+          if (window.innerWidth <= 720) return;
+          st.drag = true; st.moved = 0; st.sx = e.clientX; st.sy = e.clientY; st.bx = st.x; st.by = st.y;
+          el.classList.add("emerged");
+          el.style.willChange = "transform";
+          el.setPointerCapture(e.pointerId);
         });
-
-        verletCard.addEventListener("pointermove", (e) => {
-          if (!cardDragging) return;
-          cardMoved = Math.max(cardMoved, Math.hypot(e.clientX - cardDragStartX, e.clientY - cardDragStartY));
-          const r = verletStage.getBoundingClientRect();
-          dragTargetX = Math.max(50, Math.min(r.width - 50, e.clientX - r.left));
-          dragTargetY = Math.max(40, Math.min(320, e.clientY - r.top - 160));
-        });
-
-        const endCardDrag = (e) => {
-          if (!cardDragging) return;
-          cardDragging = false;
-          if (verletCard.hasPointerCapture(e.pointerId)) verletCard.releasePointerCapture(e.pointerId);
-          if (cardMoved < 6) {
-            verletCard.classList.toggle("flipped");
+        el.addEventListener("pointermove", (e) => {
+          if (!st.drag) return;
+          const dx = e.clientX - st.sx, dy = e.clientY - st.sy;
+          st.moved = Math.hypot(dx, dy);
+          st.x = st.bx + dx; st.y = st.by + dy;
+        }, { passive: true });
+        const endTile = (e) => {
+          if (!st.drag) return;
+          st.drag = false; el.style.willChange = "auto";
+          if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+          if (st.moved < 6) el.classList.toggle("active");
+          // If dropped into bag mouth area, suck in briefly then pop back out
+          if (Math.abs(st.x) < 90 && st.y > -60 && st.y < 80) {
+            st.x = 0; st.y = 0;
           }
         };
-        verletCard.addEventListener("pointerup", endCardDrag);
-        verletCard.addEventListener("pointercancel", endCardDrag);
-        verletCard.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            verletCard.classList.toggle("flipped");
-          }
+        el.addEventListener("pointerup", endTile);
+        el.addEventListener("pointercancel", endTile);
+        el.addEventListener("click", () => { if (window.innerWidth <= 720) el.classList.toggle("active"); });
+        return st;
+      });
+
+      function triggerBagBurst() {
+        bagOpen = true;
+        toolStates.forEach((st, i) => {
+          st.x = 0; st.y = 0; st.vx = 0; st.vy = 0;
+          st.el.classList.remove("emerged");
+          setTimeout(() => st.el.classList.add("emerged"), 60 + i * 28);
         });
-
-        function tickVerlet() {
-          const ax = anchorX();
-          pts[0].x = ax;
-          pts[0].y = anchorY;
-
-          for (let i = 1; i < N; i++) {
-            const p = pts[i];
-            const vx = (p.x - p.oldX) * 0.965;
-            const vy = (p.y - p.oldY) * 0.965;
-            p.oldX = p.x;
-            p.oldY = p.y;
-            p.x += vx;
-            p.y += vy + 0.55;
-          }
-
-          if (cardDragging) {
-            const last = pts[N - 1];
-            last.oldX = last.x;
-            last.oldY = last.y;
-            last.x += (dragTargetX - last.x) * 0.55;
-            last.y += (dragTargetY - last.y) * 0.55;
-          }
-
-          for (let iter = 0; iter < 6; iter++) {
-            pts[0].x = ax;
-            pts[0].y = anchorY;
-            for (let i = 0; i < N - 1; i++) {
-              const p1 = pts[i];
-              const p2 = pts[i + 1];
-              const dx = p2.x - p1.x;
-              const dy = p2.y - p1.y;
-              const dist = Math.hypot(dx, dy) || 0.0001;
-              const diff = (segLen - dist) / dist;
-              if (i === 0) {
-                p2.x += dx * diff;
-                p2.y += dy * diff;
-              } else {
-                p1.x -= dx * diff * 0.5;
-                p1.y -= dy * diff * 0.5;
-                p2.x += dx * diff * 0.5;
-                p2.y += dy * diff * 0.5;
-              }
-            }
-          }
-
-          let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
-          for (let i = 1; i < N; i++) {
-            d += ` L ${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)}`;
-          }
-          verletRopePath.setAttribute("d", d);
-
-          const tail = pts[N - 1];
-          const prev = pts[N - 3];
-          const tiltRad = Math.atan2(tail.x - prev.x, tail.y - prev.y);
-          const tiltDeg = Math.max(-24, Math.min(24, (tiltRad * 180) / Math.PI * 0.65));
-          const offsetX = tail.x - ax;
-          const offsetY = tail.y;
-
-          verletCard.style.transform = `translate3d(${offsetX.toFixed(1)}px, ${offsetY.toFixed(1)}px, 0) rotate(${tiltDeg.toFixed(2)}deg)`;
-          if (idGlare) {
-            const gx = 50 + tiltDeg * 1.4;
-            idGlare.style.background = `radial-gradient(circle at ${gx.toFixed(1)}% 28%, rgba(255,255,255,0.48), transparent 58%)`;
-          }
-          requestAnimationFrame(tickVerlet);
-        }
-        requestAnimationFrame(tickVerlet);
       }
 
-      // =========================================================
-      // TOAST HELPER
-      // =========================================================
-      const toastEl = document.getElementById("toast");
-      let toastTimer = null;
-      function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      if (window.ScrollTrigger && !isReduced) {
+        ScrollTrigger.create({ trigger: "#tools", start: "top 65%", once: true, onEnter: triggerBagBurst });
+      } else {
+        triggerBagBurst();
       }
+      document.getElementById("bagBackBtn").addEventListener("click", triggerBagBurst);
+
+      document.querySelectorAll(".tool-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tool-filter-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const cat = btn.dataset.tcat;
+          toolStates.forEach((st) => st.el.classList.toggle("dimmed", cat !== "all" && st.cat !== cat));
+        });
+      });
 
       // =========================================================
-      // 7. WORK FAN (12 Real Projects, Continuous Drag + Inertia)
+      // 8. WORK FAN (12 Real Projects, 7 nearest rendered)
       // =========================================================
       const PROJECTS = [
         { id: "reloop", filter: "ux", title: "Reloop – Mobile Recommerce Application", category: "UI/UX Design · ITCC 2026", year: "2026", role: "UI/UX Designer (Team TriCraft)", imagePath: "assets/projects/reloop.jpg", summary: "Designed Reloop, a mobile recommerce application for preloved goods with two integrated transaction modes (buy/sell and rent), in a 3-person team using Figma and FigJam.", highlights: ["Addressed information asymmetry between sellers and buyers.", "Designed Checklist Accuracy score for condition transparency.", "Implemented radius filtering & escrow buyer protection."], repoUrl: "https://github.com/glory2107/UI-UX-Reloop-Mobile", figmaUrl: "https://www.figma.com/design/mNW5mI23MBtZSf5tuhZZia/Kelompok-3-HUHA?node-id=0-1&t=IJXUHoLcbmWQe53U-1" },
@@ -3591,14 +3163,12 @@
 
       const fanStage = document.getElementById("fanStage");
       const fanCounter = document.getElementById("fanCounter");
-      const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
       const projectSearch = document.getElementById("projectSearch");
+      visObserver.observe(fanStage);
 
       let filteredProjects = [...PROJECTS];
       let fanCards = [];
-      let fanPos = 0, fanTarget = 0, fanVel = 0;
-      let fanDragging = false, fanStartX = 0, fanLastX = 0, fanMoved = 0;
-      let fanTiltX = 0, fanTiltY = 0;
+      let fanPos = 0, fanTarget = 0, fanVel = 0, fanDrag = false, fanLastX = 0, fanMoved = 0;
 
       function rebuildFan() {
         const q = projectSearch.value.trim().toLowerCase();
@@ -3609,33 +3179,24 @@
           if (!q) return true;
           return [p.title, p.category, p.role, p.year, p.summary].join(" ").toLowerCase().includes(q);
         });
-
-        fanPos = 0;
-        fanTarget = 0;
-        fanVel = 0;
+        fanPos = 0; fanTarget = 0; fanVel = 0;
         fanStage.innerHTML = "";
-
-        if (filteredProjects.length === 0) {
-          fanStage.innerHTML = `<div style="color:var(--gray); font-family:var(--font-mono);">No matching projects found.</div>`;
+        if (!filteredProjects.length) {
+          fanStage.innerHTML = `<div style="color:var(--gray); font-family:var(--font-mono);">No matching projects.</div>`;
           fanCounter.textContent = "00 / 00";
           fanCards = [];
           return;
         }
-
         fanCards = filteredProjects.map((p, idx) => {
           const el = document.createElement("article");
           el.className = "fan-card";
           el.dataset.idx = String(idx);
           el.innerHTML = `
-            <div class="fan-card-cover">
-              <img src="${p.imagePath}" alt="${p.title}" loading="lazy" />
-              <span class="fan-card-cat">${p.category}</span>
-            </div>
+            <div class="fan-card-cover"><img src="${p.imagePath}" alt="${p.title}" loading="lazy" /><span class="fan-card-cat">${p.category}</span></div>
             <div class="fan-card-body">
               <div class="fan-card-year">${p.year} &bull; ${p.role}</div>
               <h3 class="fan-card-title">${p.title}</h3>
               <p class="fan-card-desc">${p.summary}</p>
-              <div class="fan-card-foot"><span>CLICK FOR CASE STUDY</span><span>#${idx + 1}</span></div>
             </div>
           `;
           fanStage.appendChild(el);
@@ -3643,39 +3204,30 @@
         });
       }
 
-      filterBtns.forEach((b) => b.addEventListener("click", () => {
-        filterBtns.forEach((x) => x.classList.remove("active"));
+      document.querySelectorAll(".filter-btn").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((x) => x.classList.remove("active"));
         b.classList.add("active");
         rebuildFan();
       }));
       projectSearch.addEventListener("input", rebuildFan);
 
       fanStage.addEventListener("pointerdown", (e) => {
-        if (filteredProjects.length === 0) return;
-        fanDragging = true;
-        fanMoved = 0;
-        fanVel = 0;
-        fanStartX = fanLastX = e.clientX;
+        if (!filteredProjects.length) return;
+        fanDrag = true; fanMoved = 0; fanVel = 0; fanLastX = e.clientX;
         fanStage.setPointerCapture(e.pointerId);
       });
-
       fanStage.addEventListener("pointermove", (e) => {
-        const r = fanStage.getBoundingClientRect();
-        fanTiltY = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 8;
-        fanTiltX = -((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 6;
-        if (!fanDragging) return;
+        if (!fanDrag) return;
         const dx = e.clientX - fanLastX;
         fanMoved += Math.abs(dx);
         fanLastX = e.clientX;
-        const stepDelta = -dx / 240;
-        fanPos += stepDelta;
+        fanPos -= dx / 240;
         fanTarget = fanPos;
-        fanVel = stepDelta * 0.85;
-      });
-
-      function endFanDrag(e) {
-        if (!fanDragging) return;
-        fanDragging = false;
+        fanVel = (-dx / 240) * 0.85;
+      }, { passive: true });
+      const endFan = (e) => {
+        if (!fanDrag) return;
+        fanDrag = false;
         if (fanStage.hasPointerCapture(e.pointerId)) fanStage.releasePointerCapture(e.pointerId);
         if (fanMoved < 6) {
           const card = e.target.closest(".fan-card");
@@ -3683,63 +3235,18 @@
           if (filteredProjects[idx]) openProjectModal(filteredProjects[idx]);
           return;
         }
-        const projected = fanPos + fanVel * 7;
-        fanTarget = Math.max(0, Math.min(filteredProjects.length - 1, Math.round(projected)));
-      }
-      fanStage.addEventListener("pointerup", endFanDrag);
-      fanStage.addEventListener("pointercancel", endFanDrag);
-
-      fanStage.addEventListener("wheel", (e) => {
-        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 4) {
-          e.preventDefault();
-          fanTarget = Math.max(0, Math.min(filteredProjects.length - 1, fanTarget + e.deltaX * 0.006));
-        }
-      }, { passive: false });
-
-      document.getElementById("fanPrevBtn").addEventListener("click", () => {
-        fanTarget = Math.max(0, Math.round(fanTarget) - 1);
-      });
-      document.getElementById("fanNextBtn").addEventListener("click", () => {
-        fanTarget = Math.min(filteredProjects.length - 1, Math.round(fanTarget) + 1);
-      });
+        fanTarget = Math.max(0, Math.min(filteredProjects.length - 1, Math.round(fanPos + fanVel * 7)));
+      };
+      fanStage.addEventListener("pointerup", endFan);
+      fanStage.addEventListener("pointercancel", endFan);
+      document.getElementById("fanPrevBtn").addEventListener("click", () => { fanTarget = Math.max(0, Math.round(fanTarget) - 1); });
+      document.getElementById("fanNextBtn").addEventListener("click", () => { fanTarget = Math.min(filteredProjects.length - 1, Math.round(fanTarget) + 1); });
       fanStage.addEventListener("keydown", (e) => {
         if (e.key === "ArrowLeft") fanTarget = Math.max(0, Math.round(fanTarget) - 1);
         if (e.key === "ArrowRight") fanTarget = Math.min(filteredProjects.length - 1, Math.round(fanTarget) + 1);
       });
-
-      function tickFan() {
-        if (!fanDragging && fanCards.length > 0) {
-          fanPos += (fanTarget - fanPos) * 0.14;
-        }
-        const maxIdx = Math.max(0, fanCards.length - 1);
-        if (fanPos < 0) fanPos *= 0.7;
-        if (fanPos > maxIdx) fanPos = maxIdx + (fanPos - maxIdx) * 0.7;
-
-        const centerIdx = Math.max(0, Math.min(maxIdx, Math.round(fanPos)));
-        if (fanCards.length > 0) {
-          fanCounter.textContent = `${String(centerIdx + 1).padStart(2, "0")} / ${String(fanCards.length).padStart(2, "0")}`;
-        }
-
-        fanCards.forEach((card, i) => {
-          const d = i - fanPos;
-          const absD = Math.abs(d);
-          const tx = d * 215;
-          const ty = absD * absD * 11;
-          const rotZ = d * 7;
-          const scale = Math.max(0.62, 1 - absD * 0.1);
-          const opacity = Math.max(0, 1 - absD * 0.22);
-          const tilt = absD < 0.4 && !fanDragging ? ` rotateX(${fanTiltX.toFixed(2)}deg) rotateY(${fanTiltY.toFixed(2)}deg)` : "";
-          card.style.zIndex = String(100 - Math.round(absD * 10));
-          card.style.opacity = opacity.toFixed(3);
-          card.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rotZ.toFixed(2)}deg) scale(${scale.toFixed(3)})${tilt}`;
-          card.style.pointerEvents = absD > 3.2 ? "none" : "auto";
-        });
-        requestAnimationFrame(tickFan);
-      }
       rebuildFan();
-      requestAnimationFrame(tickFan);
 
-      // Modal
       const projectModal = document.getElementById("projectModal");
       function openProjectModal(p) {
         document.getElementById("modalBadge").textContent = `${p.category} · ${p.year}`;
@@ -3749,8 +3256,8 @@
         document.getElementById("modalDesc").textContent = p.summary;
         document.getElementById("modalHighlights").innerHTML = p.highlights.map((h) => `<li>${h}</li>`).join("");
         const acts = [];
-        if (p.figmaUrl) acts.push(`<a class="btn btn-red" href="${p.figmaUrl}" target="_blank" rel="noopener noreferrer">Open Figma &rarr;</a>`);
-        if (p.repoUrl) acts.push(`<a class="btn btn-dark" href="${p.repoUrl}" target="_blank" rel="noopener noreferrer">View GitHub &rarr;</a>`);
+        if (p.figmaUrl) acts.push(`<a class="btn btn-red" href="${p.figmaUrl}" target="_blank" rel="noopener noreferrer">Open Figma</a>`);
+        if (p.repoUrl) acts.push(`<a class="btn btn-dark" href="${p.repoUrl}" target="_blank" rel="noopener noreferrer">View GitHub</a>`);
         document.getElementById("modalActions").innerHTML = acts.join("");
         projectModal.classList.add("open");
       }
@@ -3758,69 +3265,51 @@
       projectModal.addEventListener("click", (e) => { if (e.target === projectModal) projectModal.classList.remove("open"); });
 
       // =========================================================
-      // 9. PROCESS HORIZONTAL (Scroll + Drag Synced)
+      // 10. PROCESS (Scroll scrub: 0.4 + direct drag, NO pin)
       // =========================================================
       const processViewport = document.getElementById("processViewport");
       const processTrack = document.getElementById("processTrack");
-      let procX = 0, procScrollX = 0, procDragX = 0, procDragging = false, procStartX = 0;
+      visObserver.observe(processViewport);
+      let procX = 0, procScrollX = 0, procDragX = 0, procDrag = false, procSx = 0;
 
-      if (window.gsap && window.ScrollTrigger && !document.body.classList.contains("simple-mode") && window.innerWidth >= 900) {
+      if (window.ScrollTrigger && !isReduced && window.innerWidth >= 900) {
         ScrollTrigger.create({
           trigger: "#process",
-          start: "top top",
-          end: "+=1100",
-          pin: true,
-          scrub: true,
+          start: "top 75%",
+          end: "bottom 25%",
+          scrub: 0.4,
           onUpdate: (self) => {
             const maxShift = Math.max(0, processTrack.scrollWidth - processViewport.clientWidth);
             procScrollX = -self.progress * maxShift;
           }
         });
       }
-
       processViewport.addEventListener("pointerdown", (e) => {
         if (window.innerWidth < 900) return;
-        procDragging = true;
-        procStartX = e.clientX - procDragX;
+        procDrag = true; procSx = e.clientX - procDragX;
         processViewport.setPointerCapture(e.pointerId);
       });
       processViewport.addEventListener("pointermove", (e) => {
-        if (!procDragging) return;
-        procDragX = Math.max(-420, Math.min(220, e.clientX - procStartX));
-      });
-      processViewport.addEventListener("pointerup", (e) => {
-        procDragging = false;
-        if (processViewport.hasPointerCapture(e.pointerId)) processViewport.releasePointerCapture(e.pointerId);
-      });
-
-      function tickProcess() {
-        if (window.innerWidth >= 900) {
-          if (!procDragging) procDragX *= 0.92;
-          procX += (procScrollX + procDragX - procX) * 0.16;
-          processTrack.style.transform = `translate3d(${procX.toFixed(1)}px, 0, 0)`;
-        } else {
-          processTrack.style.transform = "none";
-        }
-        requestAnimationFrame(tickProcess);
-      }
-      requestAnimationFrame(tickProcess);
+        if (!procDrag) return;
+        procDragX = Math.max(-420, Math.min(220, e.clientX - procSx));
+      }, { passive: true });
+      const endProc = (e) => { procDrag = false; if (processViewport.hasPointerCapture(e.pointerId)) processViewport.releasePointerCapture(e.pointerId); };
+      processViewport.addEventListener("pointerup", endProc);
+      processViewport.addEventListener("pointercancel", endProc);
 
       // =========================================================
-      // 10. SERVICES ACCORDION
+      // 11. SERVICES ACCORDION
       // =========================================================
       document.querySelectorAll(".acc-trigger").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          btn.closest(".acc-item").classList.toggle("open");
-        });
+        btn.addEventListener("click", () => btn.closest(".acc-item").classList.toggle("open"));
       });
 
       // =========================================================
-      // 11. KOLABORASI + SPRING PAPER
+      // 12. KOLABORASI + SPRING PAPER
       // =========================================================
       let colType = "UI/UX Designer Intern", colChannel = "WhatsApp";
       const paperTitle = document.getElementById("paperTitle");
       const paperDesc = document.getElementById("paperDesc");
-
       document.querySelectorAll(".collab-btns").forEach((grp) => {
         grp.addEventListener("click", (e) => {
           const b = e.target.closest(".collab-choice");
@@ -3833,7 +3322,6 @@
           paperDesc.textContent = `Ready to collaborate on ${colType} via ${colChannel} (Glory Gratia Geraldine).`;
         });
       });
-
       document.getElementById("paperGoBtn").addEventListener("click", () => {
         const msg = `Halo Glory, saya tertarik berkolaborasi (${colType}).`;
         if (colChannel === "WhatsApp") window.open(`https://wa.me/6281314328583?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
@@ -3842,37 +3330,23 @@
       });
 
       const springPaper = document.getElementById("springPaper");
-      let spDragging = false, spX = 0, spY = 0, spVx = 0, spVy = 0, spStartX = 0, spStartY = 0;
+      visObserver.observe(springPaper);
+      let spDrag = false, spX = 0, spY = 0, spVx = 0, spVy = 0, spSx = 0, spSy = 0;
       springPaper.addEventListener("pointerdown", (e) => {
         if (e.target.closest("#paperGoBtn")) return;
-        spDragging = true;
-        spStartX = e.clientX - spX;
-        spStartY = e.clientY - spY;
+        spDrag = true; spSx = e.clientX - spX; spSy = e.clientY - spY;
         springPaper.setPointerCapture(e.pointerId);
       });
       springPaper.addEventListener("pointermove", (e) => {
-        if (!spDragging) return;
-        spX = e.clientX - spStartX;
-        spY = e.clientY - spStartY;
-      });
-      springPaper.addEventListener("pointerup", (e) => {
-        spDragging = false;
-        if (springPaper.hasPointerCapture(e.pointerId)) springPaper.releasePointerCapture(e.pointerId);
-      });
-      function tickPaper() {
-        if (!spDragging) {
-          spVx = (spVx - spX * 0.14) * 0.78;
-          spVy = (spVy - spY * 0.14) * 0.78;
-          spX += spVx;
-          spY += spVy;
-        }
-        springPaper.style.transform = `translate3d(${spX.toFixed(1)}px, ${spY.toFixed(1)}px, 0) rotate(${(2.5 + spX * 0.03).toFixed(2)}deg)`;
-        requestAnimationFrame(tickPaper);
-      }
-      requestAnimationFrame(tickPaper);
+        if (!spDrag) return;
+        spX = e.clientX - spSx; spY = e.clientY - spSy;
+      }, { passive: true });
+      const endPaper = (e) => { spDrag = false; if (springPaper.hasPointerCapture(e.pointerId)) springPaper.releasePointerCapture(e.pointerId); };
+      springPaper.addEventListener("pointerup", endPaper);
+      springPaper.addEventListener("pointercancel", endPaper);
 
       // =========================================================
-      // 12. SERTIFIKAT (Count-up + Draggable Pin Board + Lightbox)
+      // 13. SERTIFIKAT (Count-up + Pin Board + Lightbox)
       // =========================================================
       const CERTS = [
         { title: "UI/UX Training – You RISE", issuer: "DBS Foundation", date: "Aug 2026", img: "assets/certs/you-rise-uiux.png" },
@@ -3890,14 +3364,12 @@
       ];
 
       const certCountNum = document.getElementById("certCountNum");
-      if (window.ScrollTrigger && !document.body.classList.contains("simple-mode")) {
+      if (window.ScrollTrigger && !isReduced) {
         ScrollTrigger.create({
-          trigger: "#certificates",
-          start: "top 75%",
-          once: true,
+          trigger: "#certificates", start: "top 75%", once: true,
           onEnter: () => {
             const obj = { val: 0 };
-            gsap.to(obj, { val: 12, duration: 1.1, ease: "power2.out", onUpdate: () => certCountNum.textContent = String(Math.round(obj.val)) });
+            gsap.to(obj, { val: 12, duration: 1, ease: "power2.out", onUpdate: () => certCountNum.textContent = String(Math.round(obj.val)) });
           }
         });
       } else {
@@ -3908,28 +3380,18 @@
       let pinTopZ = 10;
       const pinItems = [];
 
-      function layoutPinBoard(animate) {
+      function layoutPinBoard() {
         const isMob = window.innerWidth <= 720;
         const bw = pinBoard.clientWidth || 1000;
         const cols = Math.max(2, Math.min(4, Math.floor((bw - 40) / 255)));
         const colW = (bw - 40) / cols;
-
         pinItems.forEach((item, i) => {
-          if (isMob) {
-            item.el.style.transform = "none";
-            return;
-          }
-          const col = i % cols;
-          const row = Math.floor(i / cols);
-          const tx = 20 + col * colW + (colW - 240) * 0.5;
-          const ty = 28 + row * 235;
-          const rot = ((i % 5) - 2) * 2.2;
-          item.x = tx;
-          item.y = ty;
-          item.rot = rot;
-          if (animate) item.el.style.transition = "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)";
-          item.el.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg)`;
-          if (animate) setTimeout(() => item.el.style.transition = "", 440);
+          if (isMob) { item.el.style.transform = "none"; return; }
+          const col = i % cols, row = Math.floor(i / cols);
+          item.x = 20 + col * colW + (colW - 240) * 0.5;
+          item.y = 28 + row * 235;
+          item.rot = ((i % 5) - 2) * 2.2;
+          item.el.style.transform = `translate3d(${item.x}px, ${item.y}px, 0) rotate(${item.rot}deg)`;
         });
       }
 
@@ -3937,187 +3399,244 @@
         const card = document.createElement("article");
         card.className = "pin-card";
         card.setAttribute("data-draggable", "");
-        card.innerHTML = `
-          <div class="pin-head"></div>
-          <div class="pin-thumb"><img src="${c.img}" alt="${c.title}" loading="lazy" /></div>
-          <div class="pin-meta">${c.issuer} &bull; ${c.date}</div>
-          <div class="pin-title">${c.title}</div>
-        `;
+        card.innerHTML = `<div class="pin-head"></div><div class="pin-thumb"><img src="${c.img}" alt="${c.title}" loading="lazy" /></div><div class="pin-meta">${c.issuer} &bull; ${c.date}</div><div class="pin-title">${c.title}</div>`;
         pinBoard.appendChild(card);
-
-        const state = { el: card, x: 0, y: 0, rot: 0 };
-        pinItems.push(state);
-
-        let dragging = false, sx = 0, sy = 0, bx = 0, by = 0, moved = 0;
+        const st = { el: card, x: 0, y: 0, rot: 0 };
+        pinItems.push(st);
+        let drag = false, sx = 0, sy = 0, bx = 0, by = 0, moved = 0;
         card.addEventListener("pointerdown", (e) => {
           if (window.innerWidth <= 720) return;
-          dragging = true;
-          moved = 0;
-          sx = e.clientX;
-          sy = e.clientY;
-          bx = state.x;
-          by = state.y;
+          drag = true; moved = 0; sx = e.clientX; sy = e.clientY; bx = st.x; by = st.y;
           card.style.zIndex = String(++pinTopZ);
           card.setPointerCapture(e.pointerId);
         });
         card.addEventListener("pointermove", (e) => {
-          if (!dragging) return;
-          const dx = e.clientX - sx;
-          const dy = e.clientY - sy;
+          if (!drag) return;
+          const dx = e.clientX - sx, dy = e.clientY - sy;
           moved = Math.hypot(dx, dy);
           if (moved < 6) return;
-          state.x = bx + dx;
-          state.y = by + dy;
-          const swing = Math.max(-10, Math.min(10, dx * 0.08));
-          card.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) rotate(${state.rot + swing}deg)`;
-        });
+          st.x = bx + dx; st.y = by + dy;
+          card.style.transform = `translate3d(${st.x}px, ${st.y}px, 0) rotate(${st.rot}deg)`;
+        }, { passive: true });
         card.addEventListener("pointerup", (e) => {
-          if (dragging && card.hasPointerCapture(e.pointerId)) card.releasePointerCapture(e.pointerId);
-          dragging = false;
+          if (drag && card.hasPointerCapture(e.pointerId)) card.releasePointerCapture(e.pointerId);
+          drag = false;
           if (moved < 6) openCertLightbox(c.img, c.title);
-          else card.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) rotate(${state.rot}deg)`;
         });
-        card.addEventListener("click", () => {
-          if (window.innerWidth <= 720) openCertLightbox(c.img, c.title);
-        });
+        card.addEventListener("click", () => { if (window.innerWidth <= 720) openCertLightbox(c.img, c.title); });
       });
+      layoutPinBoard();
+      window.addEventListener("resize", layoutPinBoard);
 
-      layoutPinBoard(false);
-      document.getElementById("tidyBoardBtn").addEventListener("click", () => layoutPinBoard(true));
-      window.addEventListener("resize", () => layoutPinBoard(false));
-
-      // Lightbox with zoom & pan
       const certLightbox = document.getElementById("certLightbox");
       const lightboxImg = document.getElementById("lightboxImg");
       const lightboxStage = document.getElementById("lightboxStage");
       let lbScale = 1, lbX = 0, lbY = 0, lbDrag = false, lbSx = 0, lbSy = 0;
-
-      function updateLightboxTransform() {
-        lightboxImg.style.transform = `translate3d(${lbX}px, ${lbY}px, 0) scale(${lbScale})`;
-      }
-      function openCertLightbox(src, alt) {
-        lbScale = 1; lbX = 0; lbY = 0;
-        lightboxImg.src = src;
-        lightboxImg.alt = alt;
-        updateLightboxTransform();
-        certLightbox.classList.add("open");
-      }
-      document.getElementById("lbZoomIn").addEventListener("click", () => { lbScale = Math.min(2.8, lbScale + 0.35); updateLightboxTransform(); });
-      document.getElementById("lbZoomOut").addEventListener("click", () => { lbScale = Math.max(0.8, lbScale - 0.35); updateLightboxTransform(); });
+      function updateLb() { lightboxImg.style.transform = `translate3d(${lbX}px, ${lbY}px, 0) scale(${lbScale})`; }
+      function openCertLightbox(src, alt) { lbScale = 1; lbX = 0; lbY = 0; lightboxImg.src = src; lightboxImg.alt = alt; updateLb(); certLightbox.classList.add("open"); }
+      document.getElementById("lbZoomIn").addEventListener("click", () => { lbScale = Math.min(2.6, lbScale + 0.35); updateLb(); });
+      document.getElementById("lbZoomOut").addEventListener("click", () => { lbScale = Math.max(0.8, lbScale - 0.35); updateLb(); });
       document.getElementById("lbClose").addEventListener("click", () => certLightbox.classList.remove("open"));
       certLightbox.addEventListener("click", (e) => { if (e.target === certLightbox) certLightbox.classList.remove("open"); });
-
       lightboxStage.addEventListener("pointerdown", (e) => { lbDrag = true; lbSx = e.clientX - lbX; lbSy = e.clientY - lbY; lightboxStage.setPointerCapture(e.pointerId); });
-      lightboxStage.addEventListener("pointermove", (e) => { if (!lbDrag) return; lbX = e.clientX - lbSx; lbY = e.clientY - lbSy; updateLightboxTransform(); });
+      lightboxStage.addEventListener("pointermove", (e) => { if (!lbDrag) return; lbX = e.clientX - lbSx; lbY = e.clientY - lbSy; updateLb(); }, { passive: true });
       lightboxStage.addEventListener("pointerup", (e) => { lbDrag = false; if (lightboxStage.hasPointerCapture(e.pointerId)) lightboxStage.releasePointerCapture(e.pointerId); });
 
       // =========================================================
-      // 13. PINTU MERAH (3D Pull-to-Open Door -> Zoom to Contact)
+      // 14. PINTU MERAH
       // =========================================================
       const doorLeaf = document.getElementById("doorLeaf");
-      let doorAngle = 0, doorDragging = false, doorStartX = 0, doorBaseAngle = 0;
-
-      function goContactThroughDoor() {
+      let doorAngle = 0, doorDrag = false, doorSx = 0, doorBase = 0;
+      function openDoorToContact() {
         doorAngle = 105;
-        doorLeaf.style.transition = "transform 500ms cubic-bezier(0.22, 1, 0.36, 1)";
+        doorLeaf.style.transition = "transform 480ms cubic-bezier(0.22, 1, 0.36, 1)";
         doorLeaf.style.transform = "rotateY(-105deg)";
         setTimeout(() => {
-          document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
-          setTimeout(() => { doorLeaf.style.transition = ""; }, 400);
-        }, 380);
+          document.getElementById("contact").scrollIntoView({ behavior: isReduced ? "auto" : "smooth" });
+          setTimeout(() => { doorLeaf.style.transition = ""; }, 360);
+        }, 320);
       }
-
       doorLeaf.addEventListener("pointerdown", (e) => {
-        doorDragging = true;
-        doorStartX = e.clientX;
-        doorBaseAngle = doorAngle;
-        doorLeaf.style.transition = "";
+        doorDrag = true; doorSx = e.clientX; doorBase = doorAngle; doorLeaf.style.transition = "";
         doorLeaf.setPointerCapture(e.pointerId);
       });
       doorLeaf.addEventListener("pointermove", (e) => {
-        if (!doorDragging) return;
-        const dx = doorStartX - e.clientX;
-        doorAngle = Math.max(0, Math.min(105, doorBaseAngle + dx * 0.45));
+        if (!doorDrag) return;
+        doorAngle = Math.max(0, Math.min(105, doorBase + (doorSx - e.clientX) * 0.45));
         doorLeaf.style.transform = `rotateY(-${doorAngle.toFixed(1)}deg)`;
-      });
+      }, { passive: true });
       doorLeaf.addEventListener("pointerup", (e) => {
-        if (!doorDragging) return;
-        doorDragging = false;
+        if (!doorDrag) return;
+        doorDrag = false;
         if (doorLeaf.hasPointerCapture(e.pointerId)) doorLeaf.releasePointerCapture(e.pointerId);
-        if (doorAngle >= 45) {
-          goContactThroughDoor();
-        } else {
+        if (doorAngle >= 45) openDoorToContact();
+        else {
           doorAngle = 0;
-          doorLeaf.style.transition = "transform 360ms cubic-bezier(0.22, 1, 0.36, 1)";
+          doorLeaf.style.transition = "transform 340ms cubic-bezier(0.22, 1, 0.36, 1)";
           doorLeaf.style.transform = "rotateY(0deg)";
         }
       });
-      document.getElementById("openDoorBtn").addEventListener("click", goContactThroughDoor);
+      document.getElementById("openDoorBtn").addEventListener("click", openDoorToContact);
+      doorLeaf.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDoorToContact(); } });
 
       // =========================================================
-      // 14. KONTAK COPY EMAIL
+      // 15. KONTAK COPY EMAIL
       // =========================================================
       document.getElementById("copyEmailBtn").addEventListener("click", () => {
-        navigator.clipboard.writeText("glorygratia21@gmail.com").then(() => showToast("Copied glorygratia21@gmail.com"));
+        navigator.clipboard.writeText("glorygratia21@gmail.com");
       });
 
       // =========================================================
-      // 15. FOOTER BOUNCING RED DOT
+      // SINGLE UNIFIED rAF LOOP (60fps target, offscreen paused)
       // =========================================================
-      const siteFooter = document.getElementById("siteFooter");
-      const footerBall = document.getElementById("footerBall");
-      let fbX = 0, fbY = 0, fbVx = 0, fbVy = 0, fbDrag = false, fbSx = 0, fbSy = 0, fbLx = 0, fbLy = 0;
+      let curX = -100, curY = -100, tickCount = 0;
+      function frame() {
+        tickCount += 0.03;
 
-      footerBall.addEventListener("pointerdown", (e) => {
-        fbDrag = true;
-        fbVx = 0; fbVy = 0;
-        fbSx = e.clientX - fbX;
-        fbSy = e.clientY - fbY;
-        fbLx = e.clientX;
-        fbLy = e.clientY;
-        footerBall.setPointerCapture(e.pointerId);
-      });
-      footerBall.addEventListener("pointermove", (e) => {
-        if (!fbDrag) return;
-        fbVx = (e.clientX - fbLx) * 0.85;
-        fbVy = (e.clientY - fbLy) * 0.85;
-        fbLx = e.clientX;
-        fbLy = e.clientY;
-        fbX = e.clientX - fbSx;
-        fbY = e.clientY - fbSy;
-      });
-      footerBall.addEventListener("pointerup", (e) => {
-        fbDrag = false;
-        if (footerBall.hasPointerCapture(e.pointerId)) footerBall.releasePointerCapture(e.pointerId);
-      });
-
-      function tickFooterBall() {
-        const fw = siteFooter.clientWidth || 1000;
-        const fh = siteFooter.clientHeight || 260;
-        const baseLeft = footerBall.offsetLeft;
-        const baseTop = footerBall.offsetTop;
-        const bw = footerBall.offsetWidth || 48;
-
-        if (!fbDrag) {
-          fbVx *= 0.985;
-          fbVy = (fbVy + 0.38) * 0.985;
-          fbX += fbVx;
-          fbY += fbVy;
-
-          const minX = -baseLeft + 10;
-          const maxX = fw - baseLeft - bw - 10;
-          const minY = -baseTop + 10;
-          const maxY = fh - baseTop - bw - 10;
-
-          if (fbX < minX) { fbX = minX; fbVx = -fbVx * 0.72; }
-          if (fbX > maxX) { fbX = maxX; fbVx = -fbVx * 0.72; }
-          if (fbY < minY) { fbY = minY; fbVy = -fbVy * 0.72; }
-          if (fbY > maxY) { fbY = maxY; fbVy = -fbVy * 0.65; if (Math.abs(fbVy) < 0.8) fbVy = 0; }
+        if (isFinePointer && ptrActive) {
+          curX += (ptrX - curX) * 0.32;
+          curY += (ptrY - curY) * 0.32;
+          cursorEl.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0)`;
         }
-        footerBall.style.transform = `translate3d(${fbX.toFixed(1)}px, ${fbY.toFixed(1)}px, 0)`;
-        requestAnimationFrame(tickFooterBall);
+
+        if (isPlaying && !isReduced) {
+          discAngle = (discAngle + 2.2) % 360;
+          vinylDisc.style.transform = `rotate(${discAngle.toFixed(1)}deg)`;
+        }
+
+        if (!isReduced && isFinePointer && visibleMap.get(heroRight)) {
+          hx += (normX - hx) * 0.12;
+          hy += (normY - hy) * 0.12;
+          for (const c of cutouts) {
+            const d = Number(c.dataset.depth) || 10;
+            c.style.transform = `translate3d(${(hx * d).toFixed(2)}px, ${(hy * d).toFixed(2)}px, 0)`;
+          }
+        }
+
+        if (!isReduced && visibleMap.get(marqueeStage)) {
+          for (const r of ribbons) {
+            if (!r.dragging) {
+              r.velocity += (r.baseSpeed - r.velocity) * 0.06;
+              r.offset += r.velocity;
+            }
+            if (!r.halfW) r.halfW = r.trackEl.scrollWidth / 3;
+            if (r.halfW > 0) {
+              if (r.offset <= -r.halfW) r.offset += r.halfW;
+              if (r.offset >= 0) r.offset -= r.halfW;
+            }
+            r.trackEl.style.transform = `translate3d(${r.offset.toFixed(1)}px, 0, 0)`;
+          }
+        }
+
+        if (visibleMap.get(threadStage) && threadPoints.length >= 6) {
+          const [p0, p1, p2a, p2b, p3, p4] = threadPoints;
+          if (!ropePull) {
+            ropeVX = (ropeVX - ropePullX * 0.0) * 0.85;
+            const targetY = (p1.y + p2a.y) * 0.5;
+            ropeVY = (ropeVY + (targetY - (ropePullY || targetY)) * 0.18) * 0.82;
+            ropePullY = (ropePullY || targetY) + ropeVY;
+          }
+          const midY = ropePull ? ropePullY : (p1.y + p2a.y) * 0.5 + ropeVY;
+          const midX = (p1.x + p2a.x) * 0.5;
+          ideaThreadPath.setAttribute("d",
+            `M ${p0.x.toFixed(1)} ${p0.y.toFixed(1)} L ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${p2a.x.toFixed(1)} ${p2a.y.toFixed(1)} L ${p2b.x.toFixed(1)} ${p2b.y.toFixed(1)} L ${p3.x.toFixed(1)} ${p3.y.toFixed(1)} L ${p4.x.toFixed(1)} ${p4.y.toFixed(1)}`
+          );
+        }
+
+        if (visibleMap.get(verletStage)) {
+          const ax = (verletStage.clientWidth || 360) / 2;
+          vPts[0].x = ax; vPts[0].y = 0;
+          for (let i = 1; i < verletN; i++) {
+            const p = vPts[i];
+            const vx = (p.x - p.ox) * 0.965, vy = (p.y - p.oy) * 0.965;
+            p.ox = p.x; p.oy = p.y; p.x += vx; p.y += vy + 0.55;
+          }
+          if (vDrag) {
+            const last = vPts[verletN - 1];
+            last.ox = last.x; last.oy = last.y;
+            last.x += (vTx - last.x) * 0.55; last.y += (vTy - last.y) * 0.55;
+          }
+          for (let it = 0; it < 5; it++) {
+            vPts[0].x = ax; vPts[0].y = 0;
+            for (let i = 0; i < verletN - 1; i++) {
+              const a = vPts[i], b = vPts[i + 1];
+              const dx = b.x - a.x, dy = b.y - a.y;
+              const dist = Math.hypot(dx, dy) || 0.001, diff = (verletSeg - dist) / dist;
+              if (i === 0) { b.x += dx * diff; b.y += dy * diff; }
+              else { a.x -= dx * diff * 0.5; a.y -= dy * diff * 0.5; b.x += dx * diff * 0.5; b.y += dy * diff * 0.5; }
+            }
+          }
+          let rd = `M ${vPts[0].x.toFixed(1)} ${vPts[0].y.toFixed(1)}`;
+          for (let i = 1; i < verletN; i++) rd += ` L ${vPts[i].x.toFixed(1)} ${vPts[i].y.toFixed(1)}`;
+          verletRopePath.setAttribute("d", rd);
+          const tail = vPts[verletN - 1], prev = vPts[verletN - 3];
+          const tilt = Math.max(-22, Math.min(22, (Math.atan2(tail.x - prev.x, tail.y - prev.y) * 180) / Math.PI * 0.65));
+          verletCard.style.transform = `translate3d(${(tail.x - ax).toFixed(1)}px, ${tail.y.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
+        }
+
+        if (visibleMap.get(bagStage) && window.innerWidth > 720 && bagOpen) {
+          for (let i = 0; i < toolStates.length; i++) {
+            const a = toolStates[i];
+            if (!a.drag) {
+              const floatY = isReduced ? 0 : Math.sin(tickCount + a.phase) * 4;
+              a.vx = (a.vx + (a.tx - a.x) * 0.12) * 0.78;
+              a.vy = (a.vy + (a.ty + floatY - a.y) * 0.12) * 0.78;
+              for (let j = i + 1; j < toolStates.length; j++) {
+                const b = toolStates[j];
+                const dx = a.x - b.x, dy = a.y - b.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist > 0 && dist < 68) {
+                  const push = (68 - dist) * 0.04;
+                  a.vx += (dx / dist) * push; a.vy += (dy / dist) * push;
+                  b.vx -= (dx / dist) * push; b.vy -= (dy / dist) * push;
+                }
+              }
+              a.x += a.vx; a.y += a.vy;
+            }
+            a.el.style.transform = `translate3d(${a.x.toFixed(1)}px, ${a.y.toFixed(1)}px, 0) rotate(${a.rot}deg)`;
+          }
+          const bagWobble = isReduced ? 0 : Math.sin(tickCount * 0.7) * 1.6;
+          bagWrap.style.transform = `rotate(${bagWobble.toFixed(2)}deg)`;
+        }
+
+        if (visibleMap.get(fanStage) && fanCards.length > 0) {
+          if (!fanDrag) fanPos += (fanTarget - fanPos) * 0.14;
+          const maxI = fanCards.length - 1;
+          if (fanPos < 0) fanPos *= 0.72;
+          if (fanPos > maxI) fanPos = maxI + (fanPos - maxI) * 0.72;
+          const cIdx = Math.max(0, Math.min(maxI, Math.round(fanPos)));
+          fanCounter.textContent = `${String(cIdx + 1).padStart(2, "0")} / ${String(fanCards.length).padStart(2, "0")}`;
+          for (let i = 0; i < fanCards.length; i++) {
+            const card = fanCards[i];
+            const d = i - fanPos, absD = Math.abs(d);
+            if (absD > 3.5) {
+              card.style.opacity = "0";
+              card.style.pointerEvents = "none";
+              continue;
+            }
+            card.style.zIndex = String(100 - Math.round(absD * 10));
+            card.style.opacity = Math.max(0, 1 - absD * 0.22).toFixed(3);
+            card.style.pointerEvents = "auto";
+            card.style.transform = `translate3d(${(d * 210).toFixed(1)}px, ${(absD * absD * 10).toFixed(1)}px, 0) rotate(${(d * 7).toFixed(2)}deg) scale(${Math.max(0.64, 1 - absD * 0.1).toFixed(3)})`;
+          }
+        }
+
+        if (visibleMap.get(processViewport) && window.innerWidth >= 900) {
+          if (!procDrag) procDragX *= 0.9;
+          procX += (procScrollX + procDragX - procX) * 0.18;
+          processTrack.style.transform = `translate3d(${procX.toFixed(1)}px, 0, 0)`;
+        }
+
+        if (visibleMap.get(springPaper) && !spDrag) {
+          spVx = (spVx - spX * 0.14) * 0.78;
+          spVy = (spVy - spY * 0.14) * 0.78;
+          spX += spVx; spY += spVy;
+          springPaper.style.transform = `translate3d(${spX.toFixed(1)}px, ${spY.toFixed(1)}px, 0) rotate(${(2.5 + spX * 0.03).toFixed(2)}deg)`;
+        }
+
+        requestAnimationFrame(frame);
       }
-      requestAnimationFrame(tickFooterBall);
+      requestAnimationFrame(frame);
     })();
   </script>
 </body>
