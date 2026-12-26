@@ -285,20 +285,6 @@
       flex-shrink: 0;
     }
 
-    .nav-sound-btn {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: var(--radius-btn);
-      border: 1px solid currentColor;
-      opacity: 0.82;
-    }
-
-    .nav-sound-btn:hover {
-      opacity: 1;
-    }
-
     .nav-cta {
       padding: 7px 14px;
       font-size: 0.8rem;
@@ -734,159 +720,7 @@
       transition: opacity 250ms ease;
     }
 
-    /* 5. EVERY IDEA / FOLLOWS A THREAD (100vh Studio) */
-    .thread-sec {
-      position: relative;
-      min-height: 100vh;
-      background: var(--white);
-      padding: 80px 0 64px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .thread-stage {
-      position: relative;
-      margin-top: 32px;
-      height: clamp(420px, 60vh, 620px);
-      width: 100%;
-    }
-
-    .thread-photo-wrap {
-      position: absolute;
-      z-index: 1;
-    }
-
-    .thread-photo-wrap img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .thread-photo-wrap::after {
-      content: "";
-      position: absolute;
-      left: 10%;
-      right: 10%;
-      bottom: -4px;
-      height: 14px;
-      background: radial-gradient(ellipse at center, rgba(11, 10, 12, 0.2) 0%, transparent 72%);
-      z-index: -1;
-    }
-
-    .tp-1 {
-      left: 2%;
-      bottom: 8%;
-      width: 32%;
-    }
-
-    .tp-2 {
-      left: 36%;
-      bottom: 2%;
-      width: 28%;
-    }
-
-    .tp-3 {
-      right: 2%;
-      bottom: 16%;
-      width: 24%;
-    }
-
-    .thread-svg-layer {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 2;
-      touch-action: pan-y;
-    }
-
-    /* Finger grip overlays on top of red thread */
-    .thread-grip {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .thread-grip img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .thread-label {
-      position: absolute;
-      z-index: 5;
-      background: #ffffff;
-      color: var(--black);
-      border: 1px solid rgba(11, 10, 12, 0.14);
-      border-radius: 6px;
-      padding: 6px 11px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      max-width: 220px;
-      box-shadow: 0 6px 16px rgba(11, 10, 12, 0.08);
-    }
-
-    .thread-label-sub {
-      display: block;
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: 0.76rem;
-      color: var(--gray);
-      margin-top: 0;
-      transition: max-height 240ms ease, opacity 240ms ease, margin-top 240ms ease;
-    }
-
-    .thread-label:hover .thread-label-sub,
-    .thread-label.open .thread-label-sub {
-      max-height: 90px;
-      opacity: 1;
-      margin-top: 4px;
-    }
-
-    .tl-1 { left: 4%; top: 10%; }
-    .tl-2 { left: 38%; top: 4%; }
-    .tl-3 { right: 4%; top: 6%; }
-
-    /* Wireframe paper sheets on floor in front of thread-2 */
-    .wf-paper {
-      position: absolute;
-      width: 92px;
-      height: 68px;
-      background: #ffffff;
-      border: 1px solid rgba(11, 10, 12, 0.22);
-      border-radius: 4px;
-      padding: 8px;
-      z-index: 4;
-      touch-action: pan-y;
-      user-select: none;
-      box-shadow: 0 6px 14px rgba(11, 10, 12, 0.1);
-    }
-
-    .wf-paper-1 { left: 38%; bottom: 0; transform: rotate(-7deg); }
-    .wf-paper-2 { left: 46%; bottom: -6px; transform: rotate(9deg); }
-
-    .wf-line {
-      height: 4px;
-      background: rgba(11, 10, 12, 0.18);
-      margin-bottom: 5px;
-      border-radius: 2px;
-    }
-
-    .wf-box {
-      height: 22px;
-      border: 1px dashed rgba(200, 0, 30, 0.45);
-      border-radius: 2px;
-    }
-
-    /* 6. ABOUT + VERLET ID CARD (4:5 idcard.webp + 22px "GG STUDIO" strap) */
+    /* 6. ABOUT + VERLET ID CARD (4:5 contact.webp + 22px "GG STUDIO" strap) */
     .about-sec {
       padding: 96px 0;
       background: var(--white);
@@ -973,14 +807,18 @@
       width: 100%;
       aspect-ratio: 4 / 5;
       overflow: hidden;
-      background: #e5e6ea;
+      background: linear-gradient(180deg, #C8001E 0%, #4A0510 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-top: 8px;
     }
 
     .id-photo-45 img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: top center;
+      object-fit: contain;
+      object-position: bottom center;
       pointer-events: none;
     }
 
@@ -1058,15 +896,28 @@
       overflow: hidden;
     }
 
+    .tools-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .tools-sidebar {
+      position: relative;
+      z-index: 6;
+    }
+
     .tools-filters {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: flex-start;
       gap: 8px;
-      margin-top: 24px;
+      margin-top: 28px;
     }
 
     .tool-filter-btn {
-      padding: 7px 14px;
+      padding: 8px 16px;
       border-radius: var(--radius-btn);
       border: 1px solid rgba(11, 10, 12, 0.2);
       background: #ffffff;
@@ -1074,6 +925,8 @@
       font-size: 0.74rem;
       font-weight: 600;
       color: var(--gray);
+      text-align: left;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
     }
 
     .tool-filter-btn.active {
@@ -1084,8 +937,9 @@
 
     .bag-stage {
       position: relative;
-      height: clamp(500px, 68vh, 660px);
-      margin-top: 28px;
+      height: clamp(500px, 64vh, 590px);
+      min-width: 0;
+      width: 100%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -1093,9 +947,10 @@
 
     .bag-wrap {
       position: relative;
-      width: clamp(260px, 32vw, 480px);
+      width: clamp(220px, 23vw, 310px);
       aspect-ratio: 1143 / 1600;
       user-select: none;
+      z-index: 2;
     }
 
     .bag-layer {
@@ -1128,7 +983,7 @@
 
     .bag-label-script {
       font-family: var(--font-script);
-      font-size: clamp(1.5rem, 2.5vw, 2.4rem);
+      font-size: clamp(1.4rem, 2.2vw, 2.1rem);
       line-height: 0.9;
       display: block;
     }
@@ -1136,7 +991,7 @@
     .bag-label-bold {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: clamp(1.25rem, 2.2vw, 2.1rem);
+      font-size: clamp(1.15rem, 1.9vw, 1.85rem);
       letter-spacing: -0.05em;
       line-height: 0.95;
       display: block;
@@ -1156,23 +1011,24 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
+      z-index: 4;
     }
 
     .tool-tile {
       position: absolute;
-      left: 50%;
-      top: 63.6%;
-      width: 64px;
-      height: 64px;
-      margin-left: -32px;
-      margin-top: -32px;
+      left: 0;
+      top: 0;
+      width: 56px;
+      height: 56px;
+      margin-left: -28px;
+      margin-top: -28px;
       background: #ffffff;
       border: 1px solid rgba(11, 10, 12, 0.12);
-      border-radius: 14px;
+      border-radius: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding: 10px;
       box-shadow: 0 8px 18px rgba(11, 10, 12, 0.12);
       pointer-events: auto;
       touch-action: none;
@@ -1196,6 +1052,24 @@
     .tool-tile:hover img,
     .tool-tile.active img {
       filter: none;
+    }
+
+    @media (max-width: 1179px) {
+      .tools-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .tools-filters {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: 20px;
+      }
+
+      .bag-stage {
+        height: clamp(480px, 60vh, 560px);
+      }
     }
 
     .tool-text-only {
@@ -1452,7 +1326,7 @@
     .fluff-title { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.04em; margin: 4px 0 6px; }
     .fluff-desc { font-size: 0.84rem; color: rgba(244, 245, 247, 0.78); }
 
-    /* 10. PROCESS (Horizontal scroll + drag, NO pin) */
+    /* 10. PROCESS (Horizontal drag / swipe / trackpad, NO ScrollTrigger) */
     .process-sec {
       background: var(--white);
       padding: 96px 0;
@@ -1465,16 +1339,22 @@
       overflow: hidden;
       touch-action: pan-y;
       user-select: none;
+      cursor: grab;
+    }
+
+    .process-viewport.is-dragging {
+      cursor: grabbing;
     }
 
     .process-track {
       display: flex;
       gap: 24px;
       width: max-content;
+      will-change: transform;
     }
 
     .process-step-card {
-      width: clamp(280px, 34vw, 420px);
+      width: clamp(270px, 34vw, 420px);
       background: #ffffff;
       border: 1px solid rgba(11, 10, 12, 0.12);
       border-radius: 10px;
@@ -1623,10 +1503,9 @@
     .paper-title { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.04em; margin: 6px 0 12px; line-height: 1.05; }
     .paper-desc { font-size: 0.92rem; color: var(--gray); margin-bottom: 22px; }
 
-    /* 13. SERTIFIKAT (Count-up + Pin Board) */
+    /* 13. SERTIFIKAT (Pin Board) */
     .certs-sec { background: var(--white); padding: 96px 0; }
     .certs-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 34px; }
-    .cert-big-num { font-size: clamp(48px, 6vw, 88px); font-weight: 700; letter-spacing: -0.06em; line-height: 0.9; color: var(--red); }
 
     .pin-board {
       position: relative;
@@ -1853,22 +1732,10 @@
       .fluff-row { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
       .fluff-card { min-width: 250px; scroll-snap-align: start; }
 
-      .process-track { flex-direction: column; width: 100%; }
-      .process-step-card { width: 100%; }
       .contact-info-col { padding-bottom: 48px; }
     }
 
     @media (max-width: 720px) {
-      .thread-sec { min-height: auto; padding: 64px 0; }
-      .thread-stage { height: 560px; }
-      .tp-1 { width: 44%; left: 2%; top: 10%; bottom: auto; }
-      .tp-2 { width: 44%; right: 2%; left: auto; top: 38%; bottom: auto; }
-      .tp-3 { width: 42%; left: 4%; bottom: 4%; top: auto; right: auto; }
-      .tl-1 { right: 4%; left: auto; top: 12%; }
-      .tl-2 { left: 4%; top: 44%; }
-      .tl-3 { right: 4%; bottom: 10%; top: auto; }
-      .wf-paper { display: none; }
-
       .bag-stage {
         height: auto;
         flex-direction: column;
@@ -1883,6 +1750,10 @@
         gap: 10px;
         width: 100%;
         order: -1;
+      }
+
+      .bag-wrap {
+        width: min(260px, 72vw);
       }
 
       .tool-tile {
@@ -2009,7 +1880,6 @@
       </nav>
 
       <div class="nav-right">
-        <button type="button" class="nav-sound-btn" id="navSoundBtn" aria-label="Play or pause background music">play</button>
         <a href="#contact" class="btn btn-red nav-cta">work with me</a>
         <button type="button" class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -2138,73 +2008,6 @@
       </div>
     </section>
 
-    <!-- 5. EVERY IDEA / FOLLOWS A THREAD -->
-    <section class="thread-sec" id="threadSec" data-theme-sec="light">
-      <div class="container">
-        <h2 class="ed-title">
-          every idea
-          <span class="line-2">follows a thread.</span>
-        </h2>
-
-        <div class="thread-stage" id="threadStage">
-          <div class="thread-photo-wrap tp-1" id="tp1">
-            <img src="assets/me/thread-1.webp" width="804" height="785" loading="lazy" alt="Glory Gratia — the researcher" />
-          </div>
-          <div class="thread-photo-wrap tp-2" id="tp2">
-            <img src="assets/me/thread-2.webp" width="669" height="804" loading="lazy" alt="Glory Gratia — the designer" />
-          </div>
-          <div class="thread-photo-wrap tp-3" id="tp3">
-            <img src="assets/me/thread-3.webp" width="533" height="1102" loading="lazy" alt="Glory Gratia — the builder" />
-          </div>
-
-          <svg class="thread-svg-layer" id="threadSvg" data-draggable aria-label="Interactive red thread connecting studio portraits">
-            <path id="ideaThreadPath" d="M 0 180 L 1000 180" fill="none" stroke="#C8001E" stroke-width="6"
-              stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-
-          <!-- Finger grip overlays (converted coordinates from original image) -->
-          <div class="thread-photo-wrap tp-1 thread-grip" style="clip-path: circle(22px at 90.3% 21.8%);">
-            <img src="assets/me/thread-1.webp" width="804" height="785" loading="lazy" alt="" aria-hidden="true" />
-          </div>
-          <div class="thread-photo-wrap tp-2 thread-grip" style="clip-path: circle(20px at 15.8% 73.4%);">
-            <img src="assets/me/thread-2.webp" width="669" height="804" loading="lazy" alt="" aria-hidden="true" />
-          </div>
-          <div class="thread-photo-wrap tp-2 thread-grip" style="clip-path: circle(20px at 91.4% 65.6%);">
-            <img src="assets/me/thread-2.webp" width="669" height="804" loading="lazy" alt="" aria-hidden="true" />
-          </div>
-          <div class="thread-photo-wrap tp-3 thread-grip" style="clip-path: circle(20px at 20.7% 49.4%);">
-            <img src="assets/me/thread-3.webp" width="533" height="1102" loading="lazy" alt="" aria-hidden="true" />
-          </div>
-
-          <!-- Labels with original text on hover/tap -->
-          <div class="thread-label tl-1" tabindex="0">
-            01 the researcher
-            <span class="thread-label-sub">Design thinking, user surveys &amp; framing real friction before opening Figma.</span>
-          </div>
-          <div class="thread-label tl-2" tabindex="0">
-            02 the designer
-            <span class="thread-label-sub">Wireframes, mockups, FigJam flows &amp; reusable Figma design systems.</span>
-          </div>
-          <div class="thread-label tl-3" tabindex="0">
-            03 the builder
-            <span class="thread-label-sub">Interactive prototypes, HTML/CSS/JS, Python &amp; AI-assisted web builds.</span>
-          </div>
-
-          <!-- Draggable CSS wireframe papers -->
-          <div class="wf-paper wf-paper-1" data-draggable aria-label="Draggable wireframe sketch 1">
-            <div class="wf-line" style="width:65%;"></div>
-            <div class="wf-line" style="width:45%;"></div>
-            <div class="wf-box"></div>
-          </div>
-          <div class="wf-paper wf-paper-2" data-draggable aria-label="Draggable wireframe sketch 2">
-            <div class="wf-line" style="width:80%;"></div>
-            <div class="wf-box"></div>
-            <div class="wf-line" style="width:50%; margin-top:5px;"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 6. ABOUT + VERLET HANGING ID CARD -->
     <section class="about-sec" id="about" data-theme-sec="light">
       <div class="container about-grid">
@@ -2226,8 +2029,8 @@
             <div class="verlet-card-inner">
               <div class="id-face id-front">
                 <div class="id-photo-45">
-                  <img src="assets/me/idcard.webp" width="900" height="1200" loading="lazy"
-                    alt="Glory Gratia Geraldine in campus almamater" />
+                  <img src="assets/me/contact.webp" width="600" height="1266" loading="lazy"
+                    alt="Glory Gratia Geraldine" />
                 </div>
                 <div class="id-front-foot">
                   <span>Glory Gratia</span>
@@ -2296,26 +2099,28 @@
 
     <!-- 7. TOOLS ("what's in / my bag?") -->
     <section class="tools-sec" id="tools" data-theme-sec="light">
-      <div class="container">
-        <h2 class="ed-title">
-          what&rsquo;s in
-          <span class="line-2">my bag?</span>
-        </h2>
+      <div class="container tools-layout">
+        <div class="tools-sidebar">
+          <h2 class="ed-title">
+            what&rsquo;s in
+            <span class="line-2">my bag?</span>
+          </h2>
 
-        <div class="tools-filters" role="group" aria-label="Filter tools by category">
-          <button type="button" class="tool-filter-btn active" data-tcat="all">all</button>
-          <button type="button" class="tool-filter-btn" data-tcat="design">design</button>
-          <button type="button" class="tool-filter-btn" data-tcat="office">office</button>
-          <button type="button" class="tool-filter-btn" data-tcat="code">code</button>
-          <button type="button" class="tool-filter-btn" data-tcat="framework">framework &amp; data</button>
-          <button type="button" class="tool-filter-btn" data-tcat="ai">ai</button>
+          <div class="tools-filters" role="group" aria-label="Filter tools by category">
+            <button type="button" class="tool-filter-btn active" data-tcat="all">all</button>
+            <button type="button" class="tool-filter-btn" data-tcat="design">design</button>
+            <button type="button" class="tool-filter-btn" data-tcat="office">office</button>
+            <button type="button" class="tool-filter-btn" data-tcat="code">code</button>
+            <button type="button" class="tool-filter-btn" data-tcat="framework">framework &amp; data</button>
+            <button type="button" class="tool-filter-btn" data-tcat="ai">ai</button>
+          </div>
         </div>
 
         <div class="bag-stage" id="bagStage">
+          <div class="bag-icons-layer" id="bagIconsLayer"></div>
           <div class="bag-wrap" id="bagWrap">
             <img src="assets/me/bag.webp" width="1143" height="1600" loading="lazy" alt="Red leather tote bag"
               class="bag-layer bag-back" id="bagBackBtn" />
-            <div class="bag-icons-layer" id="bagIconsLayer"></div>
             <img src="assets/me/bag.webp" width="1143" height="1600" loading="lazy" alt="" aria-hidden="true"
               class="bag-layer bag-front" />
             <div class="bag-label-html">
@@ -2565,10 +2370,6 @@
             the work is real.
             <span class="line-2">here are the receipts.</span>
           </h2>
-          <div style="display:flex; align-items:baseline; gap:10px;">
-            <span class="cert-big-num" id="certCountNum">0</span>
-            <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--gray);">VERIFIED<br />RECEIPTS</span>
-          </div>
         </div>
 
         <div class="pin-board" id="pinBoard"></div>
@@ -2760,9 +2561,8 @@
         });
       });
 
-      // Music Player (Syncs Navbar "play"/"pause" + Bottom-Left Pill)
+      // Music Player (Bottom-Left Pill)
       const bgAudio = document.getElementById("bgAudio");
-      const navSoundBtn = document.getElementById("navSoundBtn");
       const musicPillBtn = document.getElementById("musicPillBtn");
       const musicPillLabel = document.getElementById("musicPillLabel");
       const vinylDisc = document.getElementById("vinylDisc");
@@ -2774,17 +2574,14 @@
           try {
             await bgAudio.play();
             isPlaying = true;
-            navSoundBtn.textContent = "pause";
             musicPillLabel.textContent = "pause";
           } catch (e) { }
         } else {
           bgAudio.pause();
           isPlaying = false;
-          navSoundBtn.textContent = "play";
           musicPillLabel.textContent = "play";
         }
       }
-      navSoundBtn.addEventListener("click", toggleMusic);
       musicPillBtn.addEventListener("click", toggleMusic);
 
       // Visibility tracking via IntersectionObserver (pause offscreen animations)
@@ -2913,86 +2710,6 @@
       }
 
       // =========================================================
-      // 5. THREAD SECTION (Hand-anchored rope + vibrate + papers)
-      // =========================================================
-      const threadStage = document.getElementById("threadStage");
-      const threadSvg = document.getElementById("threadSvg");
-      const ideaThreadPath = document.getElementById("ideaThreadPath");
-      const tp1 = document.getElementById("tp1"), tp2 = document.getElementById("tp2"), tp3 = document.getElementById("tp3");
-      visObserver.observe(threadStage);
-
-      let ropePull = false, ropePullX = 0, ropePullY = 0, ropeVX = 0, ropeVY = 0;
-      let threadPoints = [];
-
-      function computeThreadAnchors() {
-        const sr = threadStage.getBoundingClientRect();
-        const r1 = tp1.getBoundingClientRect();
-        const r2 = tp2.getBoundingClientRect();
-        const r3 = tp3.getBoundingClientRect();
-        if (!sr.width) return;
-
-        const p1 = { x: (r1.left - sr.left) + r1.width * 0.903, y: (r1.top - sr.top) + r1.height * 0.218 };
-        const p2a = { x: (r2.left - sr.left) + r2.width * 0.158, y: (r2.top - sr.top) + r2.height * 0.734 };
-        const p2b = { x: (r2.left - sr.left) + r2.width * 0.914, y: (r2.top - sr.top) + r2.height * 0.656 };
-        const p3 = { x: (r3.left - sr.left) + r3.width * 0.207, y: (r3.top - sr.top) + r3.height * 0.494 };
-        threadPoints = [
-          { x: 0, y: p1.y - 12 },
-          p1, p2a, p2b, p3,
-          { x: sr.width, y: p3.y - 18 }
-        ];
-      }
-      computeThreadAnchors();
-      window.addEventListener("resize", computeThreadAnchors);
-
-      threadSvg.addEventListener("pointerdown", (e) => {
-        ropePull = true;
-        const r = threadStage.getBoundingClientRect();
-        ropePullX = e.clientX - r.left;
-        ropePullY = e.clientY - r.top;
-        threadSvg.setPointerCapture(e.pointerId);
-      });
-      threadSvg.addEventListener("pointermove", (e) => {
-        if (!ropePull) return;
-        const r = threadStage.getBoundingClientRect();
-        ropePullX = e.clientX - r.left;
-        ropePullY = e.clientY - r.top;
-      }, { passive: true });
-      const endRopePull = (e) => {
-        if (!ropePull) return;
-        ropePull = false;
-        if (threadSvg.hasPointerCapture(e.pointerId)) threadSvg.releasePointerCapture(e.pointerId);
-      };
-      threadSvg.addEventListener("pointerup", endRopePull);
-      threadSvg.addEventListener("pointercancel", endRopePull);
-
-      // Tap labels on mobile
-      document.querySelectorAll(".thread-label").forEach((lbl) => {
-        lbl.addEventListener("click", () => lbl.classList.toggle("open"));
-      });
-
-      // Draggable wireframe papers
-      document.querySelectorAll(".wf-paper").forEach((paper) => {
-        let drag = false, sx = 0, sy = 0, px = 0, py = 0, bx = 0, by = 0;
-        paper.addEventListener("pointerdown", (e) => {
-          drag = true; sx = e.clientX; sy = e.clientY; bx = px; by = py;
-          paper.style.willChange = "transform";
-          paper.setPointerCapture(e.pointerId);
-        });
-        paper.addEventListener("pointermove", (e) => {
-          if (!drag) return;
-          px = bx + (e.clientX - sx);
-          py = by + (e.clientY - sy);
-          paper.style.transform = `translate3d(${px}px, ${py}px, 0)`;
-        }, { passive: true });
-        const end = (e) => {
-          drag = false; paper.style.willChange = "auto";
-          if (paper.hasPointerCapture(e.pointerId)) paper.releasePointerCapture(e.pointerId);
-        };
-        paper.addEventListener("pointerup", end);
-        paper.addEventListener("pointercancel", end);
-      });
-
-      // =========================================================
       // 6. VERLET ID CARD (12 pts desktop, 8 pts mobile)
       // =========================================================
       const verletStage = document.getElementById("verletStage");
@@ -3066,6 +2783,9 @@
       visObserver.observe(bagStage);
 
       let bagOpen = false;
+      let bagOriginX = 0, bagOriginY = 0;
+      const TILE_HALF = 28;
+
       const toolStates = TOOLS.map((t, i) => {
         const el = document.createElement("div");
         el.className = "tool-tile";
@@ -3077,17 +2797,8 @@
           : `<span class="tool-text-only">${t.name}</span><span class="tool-name-tip">${t.name}</span>`;
         bagIconsLayer.appendChild(el);
 
-        // 2-3 semicircle layers above & beside the bag
-        const layer = i < 9 ? 0 : i < 17 ? 1 : 2;
-        const idxInLayer = layer === 0 ? i : layer === 1 ? i - 9 : i - 17;
-        const countInLayer = layer === 0 ? 9 : layer === 1 ? 8 : 6;
-        const angle = -Math.PI * 0.92 + (idxInLayer / Math.max(1, countInLayer - 1)) * (Math.PI * 0.84);
-        const radius = 215 + layer * 82;
-        const targetX = Math.cos(angle) * radius;
-        const targetY = Math.sin(angle) * radius - 48;
         const rot = ((i % 5) - 2) * 3.5;
-
-        const st = { el, cat: t.cat, x: 0, y: 0, vx: 0, vy: 0, tx: targetX, ty: targetY, rot, drag: false, sx: 0, sy: 0, bx: 0, by: 0, moved: 0, phase: i * 0.6 };
+        const st = { el, cat: t.cat, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, rot, drag: false, sx: 0, sy: 0, bx: 0, by: 0, moved: 0, phase: i * 0.6 };
 
         el.addEventListener("pointerdown", (e) => {
           if (window.innerWidth <= 720) return;
@@ -3108,8 +2819,8 @@
           if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
           if (st.moved < 6) el.classList.toggle("active");
           // If dropped into bag mouth area, suck in briefly then pop back out
-          if (Math.abs(st.x) < 90 && st.y > -60 && st.y < 80) {
-            st.x = 0; st.y = 0;
+          if (Math.hypot(st.x - bagOriginX, st.y - bagOriginY) < 90) {
+            st.x = bagOriginX; st.y = bagOriginY;
           }
         };
         el.addEventListener("pointerup", endTile);
@@ -3118,14 +2829,68 @@
         return st;
       });
 
-      function triggerBagBurst() {
-        bagOpen = true;
+      function computeBagArcs() {
+        const sw = bagStage.clientWidth;
+        const sh = bagStage.clientHeight;
+        if (!sw || !sh || window.innerWidth <= 720) return;
+
+        const bagW = bagWrap.offsetWidth || 280;
+        const bagH = bagWrap.offsetHeight || 392;
+        bagOriginX = sw / 2;
+        // Center of the two arcs slightly above the bottom of the bag body
+        bagOriginY = sh - bagH * 0.42;
+
+        const safePad = TILE_HALF + 12;
+        const maxRx = Math.max(160, sw / 2 - safePad);
+        const maxRy = Math.max(150, bagOriginY - safePad);
+
+        // Two arcs surrounding the outside of the bag: 10 inner + 13 outer
+        const innerCount = 10;
+        const outerCount = toolStates.length - innerCount;
+
+        const outerRx = Math.min(maxRx, Math.max(bagW * 0.92 + 70, maxRx * 0.96));
+        const outerRy = Math.min(maxRy, Math.max(bagH * 0.72 + 24, maxRy * 0.94));
+        const gapR = Math.min(88, Math.max(66, (outerRx - bagW * 0.56) * 0.48));
+        const innerRx = Math.max(bagW * 0.58 + 20, outerRx - gapR);
+        const innerRy = Math.max(bagH * 0.52 + 12, outerRy - Math.min(82, gapR * 0.94));
+
         toolStates.forEach((st, i) => {
-          st.x = 0; st.y = 0; st.vx = 0; st.vy = 0;
-          st.el.classList.remove("emerged");
-          setTimeout(() => st.el.classList.add("emerged"), 60 + i * 28);
+          const isInner = i < innerCount;
+          const idx = isInner ? i : i - innerCount;
+          const cnt = isInner ? innerCount : outerCount;
+          const startA = isInner ? -Math.PI * 0.94 : -Math.PI * 0.985;
+          const endA = isInner ? -Math.PI * 0.06 : -Math.PI * 0.015;
+          const angle = startA + (idx / Math.max(1, cnt - 1)) * (endA - startA);
+          const rx = isInner ? innerRx : outerRx;
+          const ry = isInner ? innerRy : outerRy;
+
+          let tx = bagOriginX + Math.cos(angle) * rx;
+          let ty = bagOriginY + Math.sin(angle) * ry;
+          // Strictly clamp within bagStage bounds so icons never overlap sidebar/edges
+          tx = Math.max(safePad, Math.min(sw - safePad, tx));
+          ty = Math.max(safePad, Math.min(sh - safePad, ty));
+          st.tx = tx;
+          st.ty = ty;
         });
       }
+
+      function triggerBagBurst() {
+        bagOpen = true;
+        computeBagArcs();
+        toolStates.forEach((st, i) => {
+          st.x = bagOriginX; st.y = bagOriginY; st.vx = 0; st.vy = 0;
+          st.el.classList.remove("emerged");
+          setTimeout(() => st.el.classList.add("emerged"), 50 + i * 24);
+        });
+      }
+
+      computeBagArcs();
+      window.addEventListener("resize", () => {
+        computeBagArcs();
+        if (window.innerWidth <= 720) {
+          toolStates.forEach((st) => { st.el.style.transform = ""; });
+        }
+      });
 
       if (window.ScrollTrigger && !isReduced) {
         ScrollTrigger.create({ trigger: "#tools", start: "top 65%", once: true, onEnter: triggerBagBurst });
@@ -3265,37 +3030,67 @@
       projectModal.addEventListener("click", (e) => { if (e.target === projectModal) projectModal.classList.remove("open"); });
 
       // =========================================================
-      // 10. PROCESS (Scroll scrub: 0.4 + direct drag, NO pin)
+      // 10. PROCESS (1:1 horizontal drag / touch / trackpad + inertia)
       // =========================================================
       const processViewport = document.getElementById("processViewport");
       const processTrack = document.getElementById("processTrack");
       visObserver.observe(processViewport);
-      let procX = 0, procScrollX = 0, procDragX = 0, procDrag = false, procSx = 0;
 
-      if (window.ScrollTrigger && !isReduced && window.innerWidth >= 900) {
-        ScrollTrigger.create({
-          trigger: "#process",
-          start: "top 75%",
-          end: "bottom 25%",
-          scrub: 0.4,
-          onUpdate: (self) => {
-            const maxShift = Math.max(0, processTrack.scrollWidth - processViewport.clientWidth);
-            procScrollX = -self.progress * maxShift;
-          }
-        });
+      let procX = 0, procVel = 0, procDrag = false, procLastX = 0, procLastTime = 0, procMaxScroll = 0;
+
+      function updateProcBounds() {
+        procMaxScroll = Math.max(0, processTrack.scrollWidth - processViewport.clientWidth);
       }
+      updateProcBounds();
+      window.addEventListener("resize", updateProcBounds);
+
       processViewport.addEventListener("pointerdown", (e) => {
-        if (window.innerWidth < 900) return;
-        procDrag = true; procSx = e.clientX - procDragX;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        updateProcBounds();
+        procDrag = true;
+        procLastX = e.clientX;
+        procLastTime = performance.now();
+        procVel = 0;
+        processViewport.classList.add("is-dragging");
         processViewport.setPointerCapture(e.pointerId);
       });
+
       processViewport.addEventListener("pointermove", (e) => {
         if (!procDrag) return;
-        procDragX = Math.max(-420, Math.min(220, e.clientX - procSx));
+        const now = performance.now();
+        const dx = e.clientX - procLastX;
+        const dt = Math.max(8, now - procLastTime);
+        procLastX = e.clientX;
+        procLastTime = now;
+
+        const minX = -procMaxScroll;
+        const atEdge = (procX > 0 && dx > 0) || (procX < minX && dx < 0);
+        procX += atEdge ? dx * 0.35 : dx;
+        procVel = procVel * 0.4 + (dx / dt) * 16 * 0.6;
+        processTrack.style.transform = `translate3d(${procX.toFixed(1)}px, 0, 0)`;
       }, { passive: true });
-      const endProc = (e) => { procDrag = false; if (processViewport.hasPointerCapture(e.pointerId)) processViewport.releasePointerCapture(e.pointerId); };
+
+      const endProc = (e) => {
+        if (!procDrag) return;
+        procDrag = false;
+        processViewport.classList.remove("is-dragging");
+        if (processViewport.hasPointerCapture(e.pointerId)) processViewport.releasePointerCapture(e.pointerId);
+      };
       processViewport.addEventListener("pointerup", endProc);
       processViewport.addEventListener("pointercancel", endProc);
+
+      // Trackpad horizontal scroll (never blocks vertical page scrolling)
+      processViewport.addEventListener("wheel", (e) => {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        updateProcBounds();
+        const minX = -procMaxScroll;
+        const dx = -e.deltaX;
+        const atEdge = (procX > 0 && dx > 0) || (procX < minX && dx < 0);
+        procX += atEdge ? dx * 0.35 : dx;
+        procVel = dx * 0.25;
+        processTrack.style.transform = `translate3d(${procX.toFixed(1)}px, 0, 0)`;
+      }, { passive: false });
 
       // =========================================================
       // 11. SERVICES ACCORDION
@@ -3346,7 +3141,7 @@
       springPaper.addEventListener("pointercancel", endPaper);
 
       // =========================================================
-      // 13. SERTIFIKAT (Count-up + Pin Board + Lightbox)
+      // 13. SERTIFIKAT (Pin Board + Lightbox)
       // =========================================================
       const CERTS = [
         { title: "UI/UX Training – You RISE", issuer: "DBS Foundation", date: "Aug 2026", img: "assets/certs/you-rise-uiux.png" },
@@ -3362,19 +3157,6 @@
         { title: "JS Algorithms & Data Structures", issuer: "freeCodeCamp", date: "Jul 2025", img: "assets/certs/freecodecamp-js.jpg" },
         { title: "Digital Marketing Certified", issuer: "HubSpot", date: "Nov 2025", img: "assets/certs/hubspot-dm.png" }
       ];
-
-      const certCountNum = document.getElementById("certCountNum");
-      if (window.ScrollTrigger && !isReduced) {
-        ScrollTrigger.create({
-          trigger: "#certificates", start: "top 75%", once: true,
-          onEnter: () => {
-            const obj = { val: 0 };
-            gsap.to(obj, { val: 12, duration: 1, ease: "power2.out", onUpdate: () => certCountNum.textContent = String(Math.round(obj.val)) });
-          }
-        });
-      } else {
-        certCountNum.textContent = "12";
-      }
 
       const pinBoard = document.getElementById("pinBoard");
       let pinTopZ = 10;
@@ -3528,21 +3310,6 @@
           }
         }
 
-        if (visibleMap.get(threadStage) && threadPoints.length >= 6) {
-          const [p0, p1, p2a, p2b, p3, p4] = threadPoints;
-          if (!ropePull) {
-            ropeVX = (ropeVX - ropePullX * 0.0) * 0.85;
-            const targetY = (p1.y + p2a.y) * 0.5;
-            ropeVY = (ropeVY + (targetY - (ropePullY || targetY)) * 0.18) * 0.82;
-            ropePullY = (ropePullY || targetY) + ropeVY;
-          }
-          const midY = ropePull ? ropePullY : (p1.y + p2a.y) * 0.5 + ropeVY;
-          const midX = (p1.x + p2a.x) * 0.5;
-          ideaThreadPath.setAttribute("d",
-            `M ${p0.x.toFixed(1)} ${p0.y.toFixed(1)} L ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${p2a.x.toFixed(1)} ${p2a.y.toFixed(1)} L ${p2b.x.toFixed(1)} ${p2b.y.toFixed(1)} L ${p3.x.toFixed(1)} ${p3.y.toFixed(1)} L ${p4.x.toFixed(1)} ${p4.y.toFixed(1)}`
-          );
-        }
-
         if (visibleMap.get(verletStage)) {
           const ax = (verletStage.clientWidth || 360) / 2;
           vPts[0].x = ax; vPts[0].y = 0;
@@ -3575,27 +3342,31 @@
         }
 
         if (visibleMap.get(bagStage) && window.innerWidth > 720 && bagOpen) {
+          const sw = bagStage.clientWidth || 800;
+          const sh = bagStage.clientHeight || 560;
+          const pad = TILE_HALF + 8;
           for (let i = 0; i < toolStates.length; i++) {
             const a = toolStates[i];
             if (!a.drag) {
-              const floatY = isReduced ? 0 : Math.sin(tickCount + a.phase) * 4;
+              const floatY = isReduced ? 0 : Math.sin(tickCount + a.phase) * 3.5;
               a.vx = (a.vx + (a.tx - a.x) * 0.12) * 0.78;
               a.vy = (a.vy + (a.ty + floatY - a.y) * 0.12) * 0.78;
               for (let j = i + 1; j < toolStates.length; j++) {
                 const b = toolStates[j];
                 const dx = a.x - b.x, dy = a.y - b.y;
                 const dist = Math.hypot(dx, dy);
-                if (dist > 0 && dist < 68) {
-                  const push = (68 - dist) * 0.04;
+                if (dist > 0 && dist < 64) {
+                  const push = (64 - dist) * 0.045;
                   a.vx += (dx / dist) * push; a.vy += (dy / dist) * push;
                   b.vx -= (dx / dist) * push; b.vy -= (dy / dist) * push;
                 }
               }
-              a.x += a.vx; a.y += a.vy;
+              a.x = Math.max(pad, Math.min(sw - pad, a.x + a.vx));
+              a.y = Math.max(pad, Math.min(sh - pad, a.y + a.vy));
             }
             a.el.style.transform = `translate3d(${a.x.toFixed(1)}px, ${a.y.toFixed(1)}px, 0) rotate(${a.rot}deg)`;
           }
-          const bagWobble = isReduced ? 0 : Math.sin(tickCount * 0.7) * 1.6;
+          const bagWobble = isReduced ? 0 : Math.sin(tickCount * 0.7) * 1.4;
           bagWrap.style.transform = `rotate(${bagWobble.toFixed(2)}deg)`;
         }
 
@@ -3621,9 +3392,23 @@
           }
         }
 
-        if (visibleMap.get(processViewport) && window.innerWidth >= 900) {
-          if (!procDrag) procDragX *= 0.9;
-          procX += (procScrollX + procDragX - procX) * 0.18;
+        if (visibleMap.get(processViewport) && !procDrag) {
+          const minX = -procMaxScroll;
+          if (Math.abs(procVel) > 0.05) {
+            procX += procVel;
+            procVel *= 0.92;
+          } else {
+            procVel = 0;
+          }
+          if (procX > 0) {
+            procX *= 0.82;
+            procVel *= 0.5;
+            if (Math.abs(procX) < 0.2) procX = 0;
+          } else if (procX < minX) {
+            procX = minX + (procX - minX) * 0.82;
+            procVel *= 0.5;
+            if (Math.abs(procX - minX) < 0.2) procX = minX;
+          }
           processTrack.style.transform = `translate3d(${procX.toFixed(1)}px, 0, 0)`;
         }
 
