@@ -540,23 +540,26 @@
 
     .hero-cutout {
       position: relative;
-      height: 94%;
+      height: 84%;
+      aspect-ratio: 4 / 5;
+      max-width: min(86%, 470px);
       z-index: 2;
       pointer-events: none;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 6px solid #FFFFFF;
+      background: #E4E5E9;
+      box-shadow: 0 28px 60px rgba(11, 10, 12, 0.24);
+      margin-bottom: 28px;
       will-change: transform;
     }
 
     .hero-cutout img {
+      width: 100%;
       height: 100%;
-      width: auto;
-      max-width: min(92%, 620px);
-      object-fit: contain;
-      object-position: bottom center;
+      object-fit: cover;
+      object-position: center top;
       display: block;
-      filter: drop-shadow(0 18px 28px rgba(11, 10, 12, 0.22));
     }
 
     /* 3. MARQUEE (Overlapping bottom of hero photos) */
@@ -801,18 +804,15 @@
       aspect-ratio: 4 / 5;
       overflow: hidden;
       background: linear-gradient(180deg, #C8001E 0%, #4A0510 100%);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-top: 8px;
     }
 
     .id-photo-45 img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      object-position: bottom center;
+      object-fit: cover;
+      object-position: center top;
       pointer-events: none;
+      display: block;
     }
 
     .id-front-foot {
@@ -1589,26 +1589,29 @@
     .contact-photo-wrap {
       position: relative;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
+      padding-bottom: 64px;
     }
 
     .contact-photo-wrap::before {
       content: "";
       position: absolute;
-      inset: 12% 8% 0 8%;
-      background: radial-gradient(circle at 50% 45%, rgba(200, 0, 30, 0.78), transparent 70%);
+      inset: 6% 4% 12% 4%;
+      background: radial-gradient(circle at 50% 48%, rgba(200, 0, 30, 0.78), transparent 68%);
       z-index: 0;
     }
 
     .contact-photo-wrap img {
       position: relative;
       z-index: 1;
-      max-height: 540px;
-      width: auto;
-      max-width: 100%;
-      object-fit: contain;
-      object-position: bottom center;
+      width: min(370px, 100%);
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 20px;
+      border: 5px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 26px 56px rgba(11, 10, 12, 0.42);
       display: block;
     }
 
@@ -1730,12 +1733,10 @@
 
       .contact-info-col { padding-bottom: 48px; }
       .contact-photo-wrap {
-        margin-bottom: 12px;
+        padding-bottom: 12px;
       }
       .contact-photo-wrap img {
-        max-height: 360px;
-        -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-        mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+        width: min(290px, 84vw);
       }
     }
 
@@ -1797,17 +1798,19 @@
       }
 
       .hero-right {
-        height: 440px;
-        min-height: 440px;
+        height: 460px;
+        min-height: 460px;
       }
 
       .hero-panel {
         width: min(74%, 360px);
-        height: 68%;
+        height: 70%;
       }
 
       .hero-cutout {
-        height: 92%;
+        height: 82%;
+        max-width: min(82%, 340px);
+        margin-bottom: 32px;
       }
 
       .think-grid {
