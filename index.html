@@ -53,6 +53,7 @@
     }
 
     @media (pointer: fine) {
+
       body,
       body a,
       body button,
@@ -528,14 +529,12 @@
       height: 68%;
       border-radius: 20px 20px 0 0;
       background:
-        repeating-linear-gradient(
-          90deg,
+        repeating-linear-gradient(90deg,
           rgba(255, 255, 255, 0.045) 0px,
           rgba(255, 255, 255, 0.015) 14px,
           rgba(0, 0, 0, 0.11) 30px,
           rgba(0, 0, 0, 0.02) 46px,
-          rgba(255, 255, 255, 0.04) 64px
-        ),
+          rgba(255, 255, 255, 0.04) 64px),
         linear-gradient(180deg, #C8001E 0%, #4A0510 100%);
       box-shadow: 0 24px 56px rgba(74, 5, 16, 0.28);
       z-index: 1;
@@ -963,7 +962,10 @@
       object-fit: contain;
     }
 
-    .bag-back { z-index: 1; cursor: pointer; }
+    .bag-back {
+      z-index: 1;
+      cursor: pointer;
+    }
 
     .bag-front {
       z-index: 3;
@@ -1039,8 +1041,13 @@
       transition: opacity 220ms ease;
     }
 
-    .tool-tile.emerged { z-index: 4; }
-    .tool-tile.dimmed { opacity: 0.18; }
+    .tool-tile.emerged {
+      z-index: 4;
+    }
+
+    .tool-tile.dimmed {
+      opacity: 0.18;
+    }
 
     .tool-tile img {
       width: 100%;
@@ -1316,17 +1323,49 @@
       pointer-events: none;
     }
 
-    .fluff-row:hover .fluff-card { opacity: 0.4; }
-    .fluff-row .fluff-card:hover { flex: 1.7; opacity: 1; border-color: var(--red); }
+    .fluff-row:hover .fluff-card {
+      opacity: 0.4;
+    }
+
+    .fluff-row .fluff-card:hover {
+      flex: 1.7;
+      opacity: 1;
+      border-color: var(--red);
+    }
+
     .fluff-row .fluff-card:hover::after {
       background: linear-gradient(180deg, rgba(200, 0, 30, 0.2) 0%, rgba(74, 5, 16, 0.92) 100%);
     }
-    .fluff-row .fluff-card:hover img { opacity: 0.85; transform: scale(1.04); }
 
-    .fluff-content { position: relative; z-index: 2; padding: 22px; }
-    .fluff-num { font-family: var(--font-mono); font-size: 0.74rem; color: var(--red); font-weight: 600; }
-    .fluff-title { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.04em; margin: 4px 0 6px; }
-    .fluff-desc { font-size: 0.84rem; color: rgba(244, 245, 247, 0.78); }
+    .fluff-row .fluff-card:hover img {
+      opacity: 0.85;
+      transform: scale(1.04);
+    }
+
+    .fluff-content {
+      position: relative;
+      z-index: 2;
+      padding: 22px;
+    }
+
+    .fluff-num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .fluff-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      margin: 4px 0 6px;
+    }
+
+    .fluff-desc {
+      font-size: 0.84rem;
+      color: rgba(244, 245, 247, 0.78);
+    }
 
     /* 10. PROCESS (Horizontal drag / swipe / trackpad, NO ScrollTrigger) */
     .process-sec {
@@ -1372,9 +1411,22 @@
       margin-bottom: 14px;
     }
 
-    .process-word span { color: var(--red); }
-    .process-step-num { font-family: var(--font-mono); font-size: 0.74rem; color: var(--red); font-weight: 600; margin-bottom: 6px; }
-    .process-step-card p { font-size: 0.9rem; color: var(--gray); }
+    .process-word span {
+      color: var(--red);
+    }
+
+    .process-step-num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--red);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .process-step-card p {
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
 
     /* 11. SERVICES ACCORDION */
     .services-sec {
@@ -1383,8 +1435,14 @@
       border-bottom: 1px solid rgba(11, 10, 12, 0.08);
     }
 
-    .acc-list { margin-top: 40px; border-top: 1px solid rgba(11, 10, 12, 0.14); }
-    .acc-item { border-bottom: 1px solid rgba(11, 10, 12, 0.14); }
+    .acc-list {
+      margin-top: 40px;
+      border-top: 1px solid rgba(11, 10, 12, 0.14);
+    }
+
+    .acc-item {
+      border-bottom: 1px solid rgba(11, 10, 12, 0.14);
+    }
 
     .acc-trigger {
       width: 100%;
@@ -1405,7 +1463,9 @@
     }
 
     .acc-item:hover .acc-title,
-    .acc-item.open .acc-title { color: var(--red); }
+    .acc-item.open .acc-title {
+      color: var(--red);
+    }
 
     .acc-plus {
       width: 28px;
@@ -1425,11 +1485,21 @@
       transform: translate(-50%, -50%);
     }
 
-    .acc-plus::before { width: 20px; height: 2px; }
-    .acc-plus::after { width: 2px; height: 20px; }
+    .acc-plus::before {
+      width: 20px;
+      height: 2px;
+    }
+
+    .acc-plus::after {
+      width: 2px;
+      height: 20px;
+    }
 
     .acc-item:hover .acc-plus,
-    .acc-item.open .acc-plus { transform: rotate(45deg); color: var(--red); }
+    .acc-item.open .acc-plus {
+      transform: rotate(45deg);
+      color: var(--red);
+    }
 
     .acc-panel {
       display: grid;
@@ -1438,8 +1508,13 @@
     }
 
     .acc-item:hover .acc-panel,
-    .acc-item.open .acc-panel { grid-template-rows: 1fr; }
-    .acc-panel-inner { overflow: hidden; }
+    .acc-item.open .acc-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .acc-panel-inner {
+      overflow: hidden;
+    }
 
     .acc-body {
       padding: 0 0 24px;
@@ -1451,7 +1526,12 @@
       font-size: 0.94rem;
     }
 
-    .acc-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .acc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .acc-tag {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -1476,9 +1556,23 @@
       align-items: center;
     }
 
-    .collab-group { margin-top: 24px; }
-    .collab-label { font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; opacity: 0.85; margin-bottom: 10px; }
-    .collab-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .collab-group {
+      margin-top: 24px;
+    }
+
+    .collab-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 10px;
+    }
+
+    .collab-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
     .collab-choice {
       padding: 9px 15px;
@@ -1489,7 +1583,10 @@
       color: var(--white);
     }
 
-    .collab-choice.active { background: var(--black); border-color: var(--black); }
+    .collab-choice.active {
+      background: var(--black);
+      border-color: var(--black);
+    }
 
     .spring-paper {
       background: var(--white);
@@ -1502,12 +1599,34 @@
       user-select: none;
     }
 
-    .paper-title { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.04em; margin: 6px 0 12px; line-height: 1.05; }
-    .paper-desc { font-size: 0.92rem; color: var(--gray); margin-bottom: 22px; }
+    .paper-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      margin: 6px 0 12px;
+      line-height: 1.05;
+    }
+
+    .paper-desc {
+      font-size: 0.92rem;
+      color: var(--gray);
+      margin-bottom: 22px;
+    }
 
     /* 13. SERTIFIKAT (Pin Board) */
-    .certs-sec { background: var(--white); padding: 96px 0; }
-    .certs-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 34px; }
+    .certs-sec {
+      background: var(--white);
+      padding: 96px 0;
+    }
+
+    .certs-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 34px;
+    }
 
     .pin-board {
       position: relative;
@@ -1543,15 +1662,57 @@
       border: 2px solid #fff;
     }
 
-    .pin-thumb { width: 100%; aspect-ratio: 16 / 10; background: #111; border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
-    .pin-thumb img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-    .pin-meta { font-family: var(--font-mono); font-size: 0.64rem; color: var(--red); font-weight: 600; }
-    .pin-title { font-size: 0.82rem; font-weight: 700; line-height: 1.25; margin-top: 2px; }
+    .pin-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #111;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .pin-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .pin-meta {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .pin-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
 
     /* 14. PINTU MERAH */
-    .door-sec { background: var(--black); color: var(--white); padding: 96px 0; overflow: hidden; }
-    .door-grid { display: grid; grid-template-columns: 1fr 0.9fr; gap: 44px; align-items: center; }
-    .door-room { display: flex; flex-direction: column; align-items: center; perspective: 1200px; }
+    .door-sec {
+      background: var(--black);
+      color: var(--white);
+      padding: 96px 0;
+      overflow: hidden;
+    }
+
+    .door-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .door-room {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      perspective: 1200px;
+    }
 
     .door-frame-3d {
       width: 240px;
@@ -1577,7 +1738,12 @@
       user-select: none;
     }
 
-    .door-knob { width: 14px; height: 14px; border-radius: 50%; background: var(--white); }
+    .door-knob {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--white);
+    }
 
     /* 15. KONTAK (almamater.webp left bottom-aligned on dark-red glow) */
     .contact-sec {
@@ -1624,8 +1790,15 @@
       display: block;
     }
 
-    .contact-info-col { padding-bottom: 84px; }
-    .contact-rows { display: grid; gap: 10px; margin-top: 26px; }
+    .contact-info-col {
+      padding-bottom: 84px;
+    }
+
+    .contact-rows {
+      display: grid;
+      gap: 10px;
+      margin-top: 26px;
+    }
 
     .contact-row {
       background: rgba(11, 10, 12, 0.55);
@@ -1638,8 +1811,17 @@
       gap: 12px;
     }
 
-    .contact-row-label { font-family: var(--font-mono); font-size: 0.68rem; color: #ff8fa0; text-transform: uppercase; }
-    .contact-row-val { font-size: 0.9rem; font-weight: 600; }
+    .contact-row-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: #ff8fa0;
+      text-transform: uppercase;
+    }
+
+    .contact-row-val {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
 
     /* 16. FOOTER */
     .site-footer {
@@ -1683,7 +1865,9 @@
     }
 
     .modal-backdrop.open,
-    .lightbox-backdrop.open { display: flex; }
+    .lightbox-backdrop.open {
+      display: flex;
+    }
 
     .modal-dialog {
       width: 100%;
@@ -1718,7 +1902,9 @@
       touch-action: none;
     }
 
-    .lightbox-stage img { max-height: 76vh; }
+    .lightbox-stage img {
+      max-height: 76vh;
+    }
 
     .lightbox-controls {
       position: fixed;
@@ -1732,18 +1918,33 @@
 
     /* MOBILE 390px */
     @media (max-width: 960px) {
+
       .about-grid,
       .collab-grid,
       .door-grid,
-      .contact-grid { grid-template-columns: 1fr; }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
 
-      .fluff-row { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
-      .fluff-card { min-width: 250px; scroll-snap-align: start; }
+      .fluff-row {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 12px;
+      }
 
-      .contact-info-col { padding-bottom: 48px; }
+      .fluff-card {
+        min-width: 250px;
+        scroll-snap-align: start;
+      }
+
+      .contact-info-col {
+        padding-bottom: 48px;
+      }
+
       .contact-photo-wrap {
         padding-bottom: 12px;
       }
+
       .contact-photo-wrap img {
         width: min(290px, 84vw);
       }
@@ -1848,6 +2049,7 @@
     }
 
     @media (max-width: 760px) {
+
       .nav-links,
       .nav-cta {
         display: none;
@@ -1864,6 +2066,23 @@
         transition-duration: 0.001ms !important;
       }
     }
+
+/* PERBAIKAN HERO, PITA, KONTAK */
+.contact-photo-wrap img { height: auto; max-height: none; }
+.contact-grid { align-items: center; }
+.contact-photo-wrap { padding-bottom: 84px; }
+
+@media (min-width: 961px) {
+  .hero-sec { height: auto; min-height: calc(100svh - 60px); }
+  .hero-left { padding-top: 36px; padding-bottom: 100px; }
+  .hero-left .ed-title { font-size: clamp(44px, min(5vw, 10.5svh), 100px); }
+  .hero-right { min-height: 480px; }
+  .hero-panel { height: 76%; width: min(82%, 640px); }
+  .hero-cutout { height: 86%; max-height: 640px; max-width: none; margin-bottom: 28px; }
+  .marquee-stage { margin-top: -64px; }
+  .think-sec { margin-top: -78px; padding-top: 168px; }
+  .contact-info-col .ed-title { font-size: clamp(44px, 5.4vw, 88px); }
+}
   </style>
 </head>
 
@@ -1977,7 +2196,8 @@
       <div class="hero-right" id="heroRight">
         <div class="hero-panel" aria-hidden="true"></div>
         <div class="hero-cutout" data-depth="10">
-          <img src="assets/me/almamater.webp" width="1280" height="1600" alt="Glory Gratia Geraldine wearing IT Del almamater" />
+          <img src="assets/me/almamater.webp" width="1280" height="1600"
+            alt="Glory Gratia Geraldine wearing IT Del almamater" />
         </div>
       </div>
     </section>
@@ -2072,7 +2292,8 @@
 
               <div class="id-face id-back">
                 <div>
-                  <div style="font-family:var(--font-mono); font-size:0.68rem; opacity:0.85;">GG STUDIO &bull; PASS</div>
+                  <div style="font-family:var(--font-mono); font-size:0.68rem; opacity:0.85;">GG STUDIO &bull; PASS
+                  </div>
                   <div style="font-size:1.35rem; font-weight:700; line-height:1.05; margin-top:6px;">clarity is<br />the
                     point.</div>
                 </div>
@@ -2286,11 +2507,12 @@
             <div class="acc-panel">
               <div class="acc-panel-inner">
                 <div class="acc-body">
-                  <p>User-centered design, design thinking, user research, wireframing, mockups, interactive prototyping,
+                  <p>User-centered design, design thinking, user research, wireframing, mockups, interactive
+                    prototyping,
                     design systems, and mobile app design.</p>
                   <div class="acc-tags">
-                    <span class="acc-tag">Figma</span><span class="acc-tag">FigJam</span><span
-                      class="acc-tag">Design System</span><span class="acc-tag">Product Testing</span>
+                    <span class="acc-tag">Figma</span><span class="acc-tag">FigJam</span><span class="acc-tag">Design
+                      System</span><span class="acc-tag">Product Testing</span>
                   </div>
                 </div>
               </div>
@@ -2507,12 +2729,16 @@
   <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-dialog">
       <button type="button" class="modal-close" id="modalClose" aria-label="Close">&times;</button>
-      <div id="modalBadge" style="font-family:var(--font-mono); font-size:0.74rem; color:var(--red); font-weight:700;"></div>
+      <div id="modalBadge" style="font-family:var(--font-mono); font-size:0.74rem; color:var(--red); font-weight:700;">
+      </div>
       <h3 id="modalTitle" style="font-size:1.45rem; font-weight:700; margin:6px 36px 4px 0;"></h3>
       <p id="modalRole" style="font-size:0.84rem; color:var(--gray); margin-bottom:14px;"></p>
-      <img id="modalImg" src="" alt="" style="width:100%; border-radius:8px; margin-bottom:14px; max-height:260px; object-fit:cover;" />
+      <img id="modalImg" src="" alt=""
+        style="width:100%; border-radius:8px; margin-bottom:14px; max-height:260px; object-fit:cover;" />
       <p id="modalDesc" style="font-size:0.92rem; margin-bottom:12px;"></p>
-      <ul id="modalHighlights" style="padding-left:18px; font-size:0.86rem; color:var(--gray); display:grid; gap:4px; margin-bottom:16px;"></ul>
+      <ul id="modalHighlights"
+        style="padding-left:18px; font-size:0.86rem; color:var(--gray); display:grid; gap:4px; margin-bottom:16px;">
+      </ul>
       <div id="modalActions" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
     </div>
   </div>
