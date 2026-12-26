@@ -429,7 +429,8 @@
     .hero-sec {
       position: relative;
       padding-top: var(--nav-h);
-      min-height: 92vh;
+      padding-bottom: 44px;
+      min-height: 90vh;
       display: grid;
       grid-template-columns: 44% 56%;
       align-items: stretch;
@@ -521,8 +522,8 @@
       left: 50%;
       transform: translateX(-50%);
       width: min(64%, 560px);
-      height: 70%;
-      border-radius: 16px 16px 0 0;
+      height: 76%;
+      border-radius: 20px;
       background:
         repeating-linear-gradient(
           90deg,
@@ -540,7 +541,7 @@
 
     .hero-cutout {
       position: relative;
-      height: 84%;
+      height: 86%;
       aspect-ratio: 4 / 5;
       max-width: min(86%, 470px);
       z-index: 2;
@@ -550,7 +551,7 @@
       border: 6px solid #FFFFFF;
       background: #E4E5E9;
       box-shadow: 0 28px 60px rgba(11, 10, 12, 0.24);
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       will-change: transform;
     }
 
@@ -562,11 +563,12 @@
       display: block;
     }
 
-    /* 3. MARQUEE (Overlapping bottom of hero photos) */
+    /* 3. MARQUEE (Clean separation below hero photo & panel — zero overlap) */
     .marquee-stage {
       position: relative;
-      margin-top: -42px;
-      padding: 20px 0 68px;
+      margin-top: 0;
+      padding: 72px 0 72px;
+      background: var(--white);
       overflow: hidden;
       z-index: 10;
     }
